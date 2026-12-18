@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAJILAK — Light &amp; Dark Colour System</title>
+<meta name="description" content="SAJILAK colour system: soft blue on white and light grey, Light by default and optional Dark, with measured contrast, roles, components and live theme switching.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--swiss:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif;--ar:"IBM Plex Sans Arabic",Inter,sans-serif}
+[data-mode=dark]{color-scheme:dark}
+/* page tokens: the same values the app uses (v13 reference style: soft blue on white and light grey) */
+.tok,:root{
+  --bg:light-dark(#F5F6F8,#0F141B);--surface:light-dark(#FFFFFF,#18202A);--elev:light-dark(#F5F6F8,#1E2733);
+  --ink:light-dark(#20242B,#F3F5F8);--ink2:light-dark(#5F646D,#A9B0BA);--ink3:light-dark(#5F646D,#A9B0BA);
+  --line:light-dark(#E6E8EC,#2A3542);--line-strong:light-dark(#76808C,#7D8EA0);
+  --primary:light-dark(#2B74D2,#438FEA);--on-primary:light-dark(#FFFFFF,#0F141B);--link:light-dark(#2867C0,#7FB2F2);--blue:#438FEA;--soft:light-dark(#EAF2FD,#1C2E45);--soft-ink:light-dark(#2867C0,#BFD8F8);
+  --coral:#438FEA;--coral-ink:light-dark(#2867C0,#9CC3F5);--coral-50:light-dark(#EAF2FD,#1C2E45);
+  --ok:light-dark(#3B5A14,#D6EBB4);--ok-bg:light-dark(#D6EBB4,#2A3A1E);--ok-fill:#438FEA;
+  --warn:light-dark(#8A4B08,#F5C26B);--warn-bg:light-dark(#FDF1DC,#3A2E1A);--warn-fill:light-dark(#B7791F,#F5C26B);
+  --err:light-dark(#B42318,#F59C92);--err-bg:light-dark(#FDE7E4,#3E2224);
+  --deep:light-dark(#20242B,#18202A)}
+.L{color-scheme:light}.D{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--swiss);-webkit-font-smoothing:antialiased;transition:background-color .35s,color .35s}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+[lang=ar]{font-family:var(--ar)}
+a{color:var(--link)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;letter-spacing:.02em}.brand b{font:600 20px var(--ar)}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.seg button{border:0;background:none;color:var(--ink2);font:500 14px var(--swiss);min-height:36px;padding:0 16px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg button[aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
+.seg svg{width:16px;height:16px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.label{font:500 12px var(--swiss);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+h1{font:300 clamp(40px,5.5vw,72px)/1.02 var(--swiss);letter-spacing:-.03em;margin:14px 0 10px}
+h1 .ar,h2 .ar{display:block;font:400 .55em/1.4 var(--ar);letter-spacing:0;color:var(--link);margin-top:8px}
+h1 .ar,h2 .ar{text-align:left}
+h2{font:300 clamp(30px,3.4vw,44px)/1.1 var(--swiss);letter-spacing:-.02em;margin:10px 0 14px}
+h3{font:500 18px var(--swiss);margin:0 0 10px}
+.lead{color:var(--ink2);max-width:68ch;font-size:18px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.hero{padding:64px 0 56px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:14px}
+.chip i{width:10px;height:10px;border-radius:50%}
+/* swatches */
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.sw{border-radius:18px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.sw .c{height:96px;display:flex;align-items:flex-end;padding:10px 12px;font:500 13px var(--swiss)}
+.sw .m{padding:10px 12px 12px;display:grid;gap:2px}
+.sw .m b{font:500 14px var(--swiss)}.sw .m code{font:500 13px ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.sw .m span{font-size:12.5px;color:var(--ink2)}
+.sw .r{font-size:12px;color:var(--ink2)}
+.sw .r em{font-style:normal;font-weight:600;color:var(--ink)}
+.pass{color:var(--ok)}.fail{color:var(--err)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.panel{border-radius:28px;padding:28px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.panel>.label{display:block;margin-bottom:14px}
+/* role table */
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface);border-radius:18px;overflow:hidden}
+th,td{text-align:start;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font:500 12px var(--swiss);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);background:var(--elev)}
+td code{font:500 13px ui-monospace,Menlo,Consolas,monospace}
+.dot{display:inline-block;width:14px;height:14px;border-radius:5px;vertical-align:-2px;margin-inline-end:8px;border:1px solid rgb(0 0 0/.08)}
+.scroll{overflow-x:auto;border-radius:18px;border:1px solid var(--line)}
+/* components */
+.comp{display:grid;gap:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;font:500 15px var(--swiss);border:1px solid transparent;cursor:pointer}
+.btn.p{background:var(--primary);color:var(--on-primary)}
+.btn.c{background:var(--soft);color:var(--soft-ink)}
+.btn.o{background:var(--surface);border-color:var(--line-strong);color:var(--ink)}
+.btn.t{background:none;color:var(--link);padding:0 8px}
+.btn.d{background:var(--elev);color:var(--ink2);border-color:var(--line)}
+.card{background:var(--surface);border-radius:20px;padding:16px;border:1px solid light-dark(rgb(32 36 43/.05),var(--line));box-shadow:light-dark(0 1px 2px rgb(32 42 48/.04),none),light-dark(0 8px 24px -14px rgb(32 42 48/.14),none)}
+.card .k{font-size:12.5px;color:var(--ink2)}.card .v{font:600 30px/1.1 var(--swiss);letter-spacing:-.02em;margin:4px 0}
+.prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:10px}.prog i{display:block;height:100%;border-radius:4px}
+.field label{display:block;font-size:13px;color:var(--ink2);margin-bottom:6px}
+.inp svg,.ehelp svg,.btn svg{width:18px;height:18px;flex:none}
+.btn{white-space:nowrap}
+.inp{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink3);font-size:15px}
+.inp.f{border-color:var(--primary);box-shadow:0 0 0 3px light-dark(rgb(43 110 135/.18),rgb(120 185 208/.25));color:var(--ink)}
+.inp.e{border-color:var(--err)}.ehelp{font-size:13px;color:var(--err);margin-top:6px;display:flex;gap:6px;align-items:center}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-radius:20px;padding:8px 6px;border:1px solid var(--line)}
+.nav span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--ink2)}
+.nav .ti{width:48px;height:30px;display:grid;place-items:center;border-radius:12px}
+.nav .on{color:var(--link);font-weight:600}.nav .on .ti{background:var(--soft);box-shadow:inset 0 -3px 0 var(--coral)}
+.nav svg,.ics svg{width:22px;height:22px}
+.ics{display:flex;gap:10px;flex-wrap:wrap}
+.ics span{width:44px;height:44px;border-radius:14px;display:grid;place-items:center}
+.st{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:13.5px;font-weight:500}
+.pill svg{width:15px;height:15px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:84px;margin-top:6px}
+.bars i{flex:1;border-radius:6px 6px 2px 2px}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--ink2);margin-top:8px}.legend span{display:inline-flex;align-items:center;gap:6px}
+/* phones */
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;justify-items:center;margin-top:30px}
+@media(max-width:1000px){.phones{grid-template-columns:1fr}}
+.ph{display:grid;gap:12px;justify-items:center}
+.iphone{position:relative;width:300px;height:640px;border-radius:52px;background:#0C1424;padding:11px;box-shadow:0 0 0 2px #46526B,0 40px 80px -30px rgb(11 31 58/.5)}
+.iphone .scr{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:var(--bg)}
+.iphone iframe{position:absolute;inset:0;border:0;width:390px;height:844px;transform:scale(.7179);transform-origin:0 0}
+.island{position:absolute;top:7px;left:50%;width:80px;height:20px;margin-left:-40px;border-radius:20px;background:#05070C;z-index:3}
+.cap{text-align:center;font-size:14px;color:var(--ink2);max-width:30ch}.cap b{display:block;color:var(--ink);font-weight:500}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font:500 11px var(--swiss);letter-spacing:.1em;text-transform:uppercase}
+.tag.before{background:var(--elev);color:var(--ink2)}.tag.after{background:var(--soft);color:var(--soft-ink)}
+/* switcher demo */
+.switch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center}
+@media(max-width:900px){.switch{grid-template-columns:1fr;justify-items:center}}
+.steps{display:grid;gap:12px;margin-top:18px}
+.steps div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px;color:var(--ink2)}
+.steps b{color:var(--ink);font-weight:500}
+.note{border-radius:18px;padding:18px 20px;background:var(--soft);color:var(--ink);font-size:15px;margin-top:24px}
+.note b{font-weight:600}
+footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><b lang="ar">سجّلك</b> SAJILAK · Colour system</div>
+  <div class="seg" role="group" aria-label="Page theme">
+    <button type="button" data-page="light" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Light</button>
+    <button type="button" data-page="dark" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Dark</button>
+  </div>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <span class="label">Reference style · Light by default · Dark optional</span>
+  <h1>Soft blue, on white.<span class="ar" lang="ar" dir="rtl">أزرق هادئ، على الأبيض.</span></h1>
+  <p class="lead">SAJILAK uses one calm medical style. A very light grey page carries white floating cards with soft shadows and almost invisible borders. Soft blue #438FEA draws every chart, icon and indicator; text is near-black #20242B with grey labels; numbers are large and light. Light mode is the default; Dark mode is a preference the person chooses — Light, Dark or System — with the same structure and meaning. The earlier navy and teal identity has been retired.</p>
+  <div class="chips"><span class="chip"><i style="background:#438FEA"></i>Soft Blue #438FEA</span><span class="chip"><i style="background:#FFFFFF;border:1px solid #76808C"></i>White #FFFFFF</span><span class="chip"><i style="background:#F5F6F8;border:1px solid #C9CDD2"></i>Light Grey #F5F6F8</span><span class="chip"><i style="background:#20242B"></i>Text #20242B</span><span class="chip"><i style="background:#92969D"></i>Grey #92969D</span></div>
+</div>
+
+<section><div class="wrap">
+  <span class="label">01 · 02 · 03 — Palettes with HEX and measured contrast</span>
+  <h2>Light and dark, side by side.<span class="ar" lang="ar" dir="rtl">الفاتح والداكن جنباً إلى جنب.</span></h2>
+  <p class="lead">Every ratio on this page is calculated in your browser from the HEX values with the WCAG 2.2 formula, not typed in. Text needs 4.5:1; icons, borders and large text need 3:1.</p>
+  <div class="two" style="margin-top:28px">
+    <div class="panel L tok"><span class="label">Light mode</span><div class="pal" id="palL"></div></div>
+    <div class="panel D tok"><span class="label">Dark mode</span><div class="pal" id="palD"></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="label">04 · 05 — Roles: primary, secondary, accent, neutral, semantic</span>
+  <h2>What each colour is for.<span class="ar" lang="ar" dir="rtl">ما وظيفة كل لون.</span></h2>
+  <p class="lead">Two reference colours are too light to carry small text: Soft Blue #438FEA measures 3.30:1 on white and Grey #92969D 2.95:1, below the 4.5:1 that WCAG requires. They stay exactly as given wherever they are graphics — chart lines, squares, bars, waveforms, icons, markers and thin leader lines, where 3:1 applies. Blue words use a deeper shade of the same hue (#2867C0), solid buttons use #2B74D2 with white text, and grey labels use #5F646D. In dark mode, buttons use #438FEA exactly, with dark text. Amber and red appear only as warning and error states, always with an icon and a word.</p>
+  <div class="scroll" style="margin-top:24px"><table id="roles"><thead><tr><th>Role</th><th>Official</th><th>Light · fill</th><th>Light · text &amp; actions</th><th>Dark</th><th>Where it is used</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="label">06 — Components in both modes</span>
+  <h2>Buttons, cards, inputs, navigation, icons.<span class="ar" lang="ar" dir="rtl">أزرار، بطاقات، حقول، تنقّل، أيقونات.</span></h2>
+  <div class="two" style="margin-top:28px" id="comps"></div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="label">07 — The same identity across screens</span>
+  <h2>Light by default, dark on request.<span class="ar" lang="ar" dir="rtl">فاتح افتراضياً، وداكن عند الطلب.</span></h2>
+  <p class="lead">These are the live app, not pictures. The structure, icons and meaning of colour stay the same in both modes.</p>
+  <div class="phones">
+    <div class="ph"><span class="tag after">Light</span><div class="iphone"><div class="scr"><span class="island" aria-hidden="true"></span><iframe title="Home, light" data-src="theme=light#home" loading="lazy" tabindex="-1"></iframe></div></div><p class="cap"><b>Home · light (default)</b>Light grey page, white floating cards.</p></div>
+    <div class="ph"><span class="tag after">Light</span><div class="iphone"><div class="scr"><span class="island" aria-hidden="true"></span><iframe title="Appearance settings, light" data-src="theme=light#appearance" loading="lazy" tabindex="-1"></iframe></div></div><p class="cap"><b>Appearance settings</b>Light, Dark or System, with live preview.</p></div>
+    <div class="ph"><span class="tag after">Dark</span><div class="iphone"><div class="scr"><span class="island" aria-hidden="true"></span><iframe title="Home, dark" data-src="theme=dark#home" loading="lazy" tabindex="-1"></iframe></div></div><p class="cap"><b>Home · dark (optional)</b>Same brand, chosen by the person.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="label">08 — Theme switching</span>
+  <div class="switch">
+    <div>
+      <h2>Switch, and nothing moves but the light.<span class="ar" lang="ar" dir="rtl">بدّل، فلا يتغيّر إلا الضوء.</span></h2>
+      <p class="lead">Try it on the live phone. Layout, hierarchy and colour meaning stay fixed; only tone changes, with a short cross-fade that is skipped when reduced motion is on.</p>
+      <div class="seg" role="group" aria-label="Phone theme" style="margin-top:8px">
+        <button type="button" data-ph="light" aria-pressed="true">Light</button><button type="button" data-ph="dark" aria-pressed="false">Dark</button><button type="button" data-ph="system" aria-pressed="false">System</button>
+      </div>
+      <div class="seg" role="group" aria-label="Phone screen" style="margin-top:10px">
+        <button type="button" data-scr="home" aria-pressed="true">Home</button><button type="button" data-scr="health" aria-pressed="false">Dashboard</button><button type="button" data-scr="map-d2" aria-pressed="false">Map</button><button type="button" data-scr="emergency" aria-pressed="false">Emergency</button>
+      </div>
+      <div class="steps">
+        <div><b>In the app:</b> Settings → Appearance: Light, Dark or System. Light is the default on first open. The choice is remembered between sessions; nothing switches automatically by time of day.</div>
+        <div><b>Dark surfaces</b> step up in tones (#0F141B → #18202A → #1E2733) instead of using shadows.</div>
+        <div><b>Meaning is never colour alone:</b> statuses carry an icon and a word; chart series differ in marker shape and line style.</div>
+      </div>
+    </div>
+    <div class="ph"><div class="iphone"><div class="scr"><span class="island" aria-hidden="true"></span><iframe id="live" title="Live SAJILAK app for theme switching" loading="lazy" tabindex="-1"></iframe></div></div></div>
+  </div>
+  <div class="note"><b>What was checked.</b> An automated sweep in a desktop browser checked text contrast on 29 app screens in Arabic and 11 in English, in light and dark mode, after the switch to the soft-blue style. Every text element passes 4.5:1 (3:1 for large text) after two fixes: grey labels were darkened from #6B7079 to #5F646D, and body-map markers were given a solid background. Not done: testing on a real phone, with a screen reader, in sunlight, or with users.</div>
+</div></section>
+</main>
+<footer><div class="wrap">SAJILAK · سجّلك — colour system, prototype. <a href="index.html">Open the app</a> · <a href="medical.html">Medical screens</a> · <a href="mobile.html">App presentation</a> · <a href="identity.html">Identity board</a> · <a href="color.html">Colour science</a></div></footer>
+
+<script>
+(() => {
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const lum = h => { const [r, g, b] = hex(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  const fmt = (a, b, min) => { const v = cr(a, b); return `<em class="num">${v.toFixed(2)}</em> <span class="${v >= min ? 'pass' : 'fail'}">${v >= min ? '✓' : '✕'}</span>`; };
+  // [name, hex, role, on (bg to test against), min, textOn]
+  const L = [['Background', '#F5F6F8', 'Page background (Light Grey)', null], ['Cards', '#FFFFFF', 'Floating cards, sheets (White)', null], ['Soft blue tint', '#EAF2FD', 'Icon tiles, info notes, selected tab', null],
+    ['Text', '#20242B', 'Headings, numbers, body', '#FFFFFF', 4.5], ['Secondary text', '#5F646D', 'Labels, units, meta (replaces #92969D for text)', '#FFFFFF', 4.5], ['Grey · reference', '#92969D', 'Below 3:1, so never used for text or for anything that carries meaning; labels use #5F646D', '#FFFFFF', 3],
+    ['Soft Blue · graphics', '#438FEA', 'Charts, glucose squares, waveform, bars, icons, markers', '#FFFFFF', 3], ['Blue · button', '#2B74D2', 'Solid buttons (white text)', '#FFFFFF', 4.5], ['Blue · text', '#2867C0', 'Links, selected words', '#FFFFFF', 4.5],
+    ['On blue tint', '#2867C0', 'Text and icons on #EAF2FD', '#EAF2FD', 4.5], ['Positive · Soft Green', '#3B5A14', 'Text on #D6EBB4 (in range)', '#D6EBB4', 4.5],
+    ['Border · strong', '#76808C', 'Inputs, outlines', '#FFFFFF', 3], ['Warning', '#8A4B08', 'Due soon (functional only)', '#FFFFFF', 4.5], ['Error', '#B42318', 'Missed, allergy, emergency (functional only)', '#FFFFFF', 4.5]];
+  const D = [['Background', '#0F141B', 'Page background', null], ['Cards', '#18202A', 'Floating cards, sheets', null], ['Raised', '#1E2733', 'Inputs, segmented controls', null],
+    ['Text', '#F3F5F8', 'Headings, numbers, body', '#18202A', 4.5], ['Secondary text', '#A9B0BA', 'Labels, units, meta', '#18202A', 4.5],
+    ['Soft Blue · button', '#438FEA', 'Reference blue as button fill, dark text', '#0F141B', 4.5], ['Soft Blue · graphics', '#438FEA', 'Charts, icons, markers', '#18202A', 3], ['Blue · text', '#7FB2F2', 'Links, selected words', '#18202A', 4.5],
+    ['On blue tint', '#BFD8F8', 'Text on #1C2E45 tiles', '#1C2E45', 4.5], ['Soft Green · text', '#D6EBB4', 'Positive results', '#2A3A1E', 4.5],
+    ['Border', '#2A3542', 'Dividers', null], ['Border · strong', '#7D8EA0', 'Inputs, outlines', '#18202A', 3],
+    ['Warning', '#F5C26B', 'Due soon', '#18202A', 4.5], ['Error', '#F59C92', 'Missed, allergy, emergency', '#18202A', 4.5]];
+  const sw = (list, el) => { el.innerHTML = list.map(([n, h, role, on, min]) => { const tx = lum(h) > .35 ? '#20242B' : '#FFFFFF';
+    return `<div class="sw"><div class="c" style="background:${h};color:${tx}">${n}</div><div class="m"><code>${h}</code><span>${role}</span>${on ? `<span class="r">on <code style="font-size:11.5px">${on}</code> · ${fmt(h, on, min)}</span>` : `<span class="r">surface</span>`}</div></div>`; }).join(''); };
+  sw(L, document.getElementById('palL')); sw(D, document.getElementById('palD'));
+  const R = [['Soft Blue (primary)', '#438FEA', '#438FEA', '#2867C0 text · #2B74D2 button', '#438FEA fill · #7FB2F2 text', 'Every chart and icon: glucose squares, calorie line, heart waveform, blood-pressure capsules, medication bars, markers, active tab, progress'],
+    ['White', '#FFFFFF', '#FFFFFF', '—', '#18202A', 'Floating cards and sheets'],
+    ['Light Grey', '#F5F6F8', '#F5F6F8', '—', '#0F141B', 'Page background, segmented controls'],
+    ['Text', '#20242B', '#20242B', '#20242B', '#F3F5F8', 'Headings, large numbers, body text'],
+    ['Grey', '#92969D', '#92969D (decorative only)', '#5F646D for text', '#A9B0BA', 'Kept as the reference value; text and meaningful marks use darker shades'],
+    ['Blue tint', '—', '#EAF2FD', '#2867C0 on it', '#1C2E45', 'Icon tiles, information notes, selected tab'],
+    ['Soft Green', '#D6EBB4', '#D6EBB4', '#3B5A14 on it', '#2A3A1E · #D6EBB4 text', 'Positive health indicators: in range, completed'],
+    ['Warning (functional)', '—', '#FDF1DC', '#8A4B08', '#F5C26B', 'Due soon, above range — status only, always with icon and word'],
+    ['Error (functional)', '—', '#FDE7E4', '#B42318', '#F59C92', 'Missed dose, allergies, emergency — status only, always with icon and word']];
+  const dot = c => /^#/.test(c) ? `<span class="dot" style="background:${c.slice(0, 7)}"></span>` : '';
+  document.querySelector('#roles tbody').innerHTML = R.map(r => `<tr><td><b style="font-weight:500">${r[0]}</b></td>${r.slice(1, 5).map(c => `<td>${dot(c)}<code>${c}</code></td>`).join('')}<td style="color:var(--ink2)">${r[5]}</td></tr>`).join('');
+  const I = { pill: '<path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7z"/><path d="m8.5 8.5 7 7"/>', cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', doc: '<path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>', fam: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M14 20c0-2 1.5-4 4-4s3 1.5 3 4"/>', heart: '<path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/>', pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', check: '<path d="M5 12l5 5 9-10"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', warn: '<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>' };
+  const ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+  const comp = mode => `<div class="panel tok ${mode === 'light' ? 'L' : 'D'}"><span class="label">${mode === 'light' ? 'Light mode' : 'Dark mode'}</span><div class="comp">
+    <div><h3>Buttons</h3><div class="row"><span class="btn p">${ic('cal')}Book now</span><span class="btn c">Log activity</span><span class="btn o">View profile</span><span class="btn t">See all</span><span class="btn d">Disabled</span></div></div>
+    <div class="row" style="align-items:stretch"><div class="card" style="flex:1;min-width:150px"><div class="k">Treatment progress</div><div class="v">67%</div><div class="k">Vitamin D3 · day 61 of 91</div><div class="prog"><i style="width:67%;background:var(--coral)"></i></div></div>
+      <div class="card" style="flex:1;min-width:150px"><div class="k">Blood pressure · 7 days</div><div class="bars" aria-hidden="true">${[70, 82, 64, 90, 76, 86, 72].map((h, i) => `<i style="height:${h}%;background:var(--blue);opacity:${i === 6 ? 1 : .4}"></i>`).join('')}</div><div class="legend"><span><i class="dot" style="background:var(--blue);margin:0"></i>Today</span><span><i class="dot" style="background:var(--blue);opacity:.55;margin:0"></i>Earlier</span></div></div></div>
+    <div><h3>Status — icon + word</h3><div class="st"><span class="pill" style="background:var(--ok-bg);color:var(--ok)">${ic('check')}Taken</span><span class="pill" style="background:var(--warn-bg);color:var(--warn)">${ic('clock')}Due soon</span><span class="pill" style="background:var(--err-bg);color:var(--err)">${ic('warn')}Missed dose</span><span class="pill" style="background:var(--soft);color:var(--soft-ink)">${ic('info')}New result</span><span class="pill" style="background:var(--coral-50);color:var(--coral-ink)">${ic('heart')}Active</span></div></div>
+    <div class="field"><label>Search</label><div class="inp">${ic('search')}Find doctors, specialties or clinics</div></div>
+    <div class="field"><label>Focused</label><div class="inp f">Dr. Sami Nasser|</div></div>
+    <div class="field"><label>With an error</label><div class="inp e">Date of birth</div><div class="ehelp">${ic('warn')}Enter a date in the past</div></div>
+    <div><h3>Icons</h3><div class="ics"><span style="background:var(--soft);color:var(--soft-ink)">${ic('pill')}</span><span style="background:var(--soft);color:var(--soft-ink)">${ic('doc')}</span><span style="background:var(--coral-50);color:var(--coral-ink)">${ic('heart')}</span><span style="background:var(--ok-bg);color:var(--ok)">${ic('check')}</span><span style="background:var(--err-bg);color:var(--err)">${ic('warn')}</span><span style="background:var(--surface);color:var(--link);border:1px solid var(--line)">${ic('pin')}</span></div></div>
+    <div><h3>Navigation bar</h3><div class="nav" aria-hidden="true"><span class="on"><span class="ti">${ic('home')}</span>My health</span><span><span class="ti">${ic('doc')}</span>Records</span><span><span class="ti">${ic('pill')}</span>Health support</span><span><span class="ti">${ic('cal')}</span>Appointments</span><span><span class="ti">${ic('fam')}</span>Family</span></div></div>
+  </div></div>`;
+  document.getElementById('comps').innerHTML = comp('light') + comp('dark');
+
+  // demo state for the embedded app (fictional data), without touching the visitor's palette choice
+  const KEY = 'sajilak.v1'; let s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  Object.assign(s, { onboarded: true, active: s.active || 'me', lang: s.lang || 'en', loc: s.loc || { mode: 'gps' } }); localStorage.setItem(KEY, JSON.stringify(s));
+  document.querySelectorAll('iframe[data-src]').forEach(f => { f.src = 'index.html?' + f.dataset.src.replace('#', '&v=' + Date.now() + '#'); });
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const live = document.getElementById('live'); let scr = 'home', ph = 'light';
+  live.src = 'index.html?theme=light#home';
+  const applyPh = () => { const d = live.contentDocument; if (!d) return; const set = () => { if (ph === 'system') delete d.documentElement.dataset.theme; else d.documentElement.dataset.theme = ph; };
+    if (!reduce && d.startViewTransition) d.startViewTransition(set); else set(); };
+  live.addEventListener('load', () => setTimeout(applyPh, 200));
+  document.querySelectorAll('[data-ph]').forEach(b => b.addEventListener('click', () => { ph = b.dataset.ph; document.querySelectorAll('[data-ph]').forEach(x => x.setAttribute('aria-pressed', x === b)); applyPh(); }));
+  document.querySelectorAll('[data-scr]').forEach(b => b.addEventListener('click', () => { scr = b.dataset.scr; document.querySelectorAll('[data-scr]').forEach(x => x.setAttribute('aria-pressed', x === b)); live.contentWindow.location.hash = '#' + scr; setTimeout(applyPh, 150); }));
+  document.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => { const m = b.dataset.page; const go = () => { document.documentElement.dataset.mode = m; document.querySelectorAll('[data-page]').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+    if (!reduce && document.startViewTransition) document.startViewTransition(go); else go(); }));
+})();
+</script>
+</body>
+</html>

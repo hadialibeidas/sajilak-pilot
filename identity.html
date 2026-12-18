@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAJILAK — Brand Identity: Colour & Typography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#07566A;--petrol:#07566F;--turq:#20A5A5;--aqua:#7CCBC5;
+  --pale:#D7E9EB;--ice:#F1F3F3;--white:#FFFFFF;--lgrey:#E8EBEB;
+  --body:#3E5C63;
+  --swiss:"Helvetica Neue",Helvetica,"Inter",Arial,sans-serif;
+  --ar:"IBM Plex Sans Arabic","Helvetica Neue",Helvetica,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ice);color:var(--deep);font:400 17px/1.6 var(--swiss);-webkit-font-smoothing:antialiased}
+.ar{font-family:var(--ar);direction:rtl}
+a{color:var(--petrol)}
+:focus-visible{outline:3px solid var(--turq);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.label{font:500 12px/1.2 var(--swiss);text-transform:uppercase;letter-spacing:.14em;color:var(--body)}
+.on-dark .label{color:var(--aqua)}
+section{padding:96px 0}
+h2{font:500 clamp(30px,3.6vw,44px)/1.1 var(--swiss);letter-spacing:-.02em;margin:14px 0 18px}
+h3{font:500 20px/1.3 var(--swiss);margin:0 0 6px}
+p{margin:0 0 14px;color:var(--body);max-width:62ch}
+.on-dark p{color:rgb(255 255 255/.82)}
+.num{font-weight:300;font-variant-numeric:tabular-nums}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;color:#fff;padding:0;background:radial-gradient(70% 90% at 88% 0%,rgb(32 165 165/.9) 0%,rgb(32 165 165/0) 60%),radial-gradient(60% 70% at 0% 110%,rgb(124 203 197/.25) 0%,rgb(124 203 197/0) 65%),var(--deep)}
+.hero .blob{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+.hero .b1{width:520px;height:520px;inset-inline-end:-140px;top:-160px;background:rgb(124 203 197/.14)}
+.hero .b2{width:320px;height:320px;inset-inline-start:-90px;bottom:-140px;background:rgb(255 255 255/.06)}
+.hero .wrap{position:relative;min-height:640px;display:grid;grid-template-rows:auto 1fr auto;padding-top:40px;padding-bottom:48px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.lock{display:flex;align-items:center;gap:14px}
+.lock svg{width:46px;height:46px}
+.lock .w{display:grid;line-height:1.05}
+.lock .w b{font:500 22px var(--ar)}
+.lock .w span{font:500 11px var(--swiss);letter-spacing:.32em}
+.topbar nav{display:flex;gap:22px;flex-wrap:wrap}
+.topbar nav a{color:#fff;text-decoration:none;font-size:14px;opacity:.85}
+.topbar nav a:hover{opacity:1;text-decoration:underline}
+.hero h1{align-self:end;font:300 clamp(48px,7.2vw,104px)/.98 var(--swiss);letter-spacing:-.035em;margin:80px 0 0;max-width:12ch}
+.hero .sub{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-top:40px;border-top:1px solid rgb(255 255 255/.22);padding-top:22px}
+.hero .sub p{color:rgb(255 255 255/.85);margin:0;max-width:52ch}
+.hero .sub .ar{font-size:20px;color:#fff}
+
+/* SWATCHES */
+.grid{display:grid;gap:20px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}}
+@media(max-width:560px){.g4,.g2{grid-template-columns:1fr}.wrap{padding:0 20px}section{padding:64px 0}}
+.sw{border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--lgrey)}
+.sw .chip{height:220px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.sw .chip .hex{font:300 34px/1 var(--swiss);letter-spacing:-.01em}
+.sw .meta{padding:18px 20px 20px;display:grid;gap:4px}
+.sw .meta b{font-weight:500}
+.sw .meta span{font-size:14px;color:var(--body)}
+.sw .meta .cr{font-size:13px;font-variant-numeric:tabular-nums}
+.sec .chip{height:150px}
+.note{margin-top:22px;padding:16px 20px;border-radius:16px;background:var(--pale);color:var(--deep);font-size:15px;max-width:none}
+.note b{font-weight:500}
+
+/* GRADIENTS */
+.gr{border-radius:22px;height:260px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+.gr span{font-size:14px;opacity:.9}
+.gr b{font:300 26px/1.1 var(--swiss)}
+.gr.light{color:var(--deep)}
+
+/* TYPE */
+.dark{background:var(--deep);color:#fff}
+.dark h2{color:#fff}
+.tfam{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end}
+@media(max-width:900px){.tfam{grid-template-columns:1fr}}
+.bigaa{font:300 clamp(160px,22vw,300px)/.8 var(--swiss);letter-spacing:-.05em;margin:0}
+.weights{display:grid;gap:0;border-top:1px solid rgb(255 255 255/.2)}
+.weights div{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid rgb(255 255 255/.2);gap:16px}
+.weights div span:first-child{font-size:30px}
+.weights small{font-size:13px;color:var(--aqua)}
+.fstack{margin-top:26px;font-size:14px;color:rgb(255 255 255/.75)}
+.spec{background:#fff;border-radius:28px;padding:44px;border:1px solid var(--lgrey)}
+.spec .row{display:grid;grid-template-columns:160px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--lgrey);align-items:baseline}
+.spec .row:last-child{border-bottom:0}
+.spec .row .label{padding-top:8px}
+.spec .alpha{font-size:clamp(22px,2.6vw,34px);line-height:1.35;letter-spacing:.01em;overflow-wrap:anywhere}
+@media(max-width:700px){.spec{padding:24px}.spec .row{grid-template-columns:1fr;gap:6px}}
+.hier{display:grid;gap:0;margin-top:20px}
+.hier .h{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:26px 0;border-top:1px solid var(--lgrey);align-items:baseline}
+@media(max-width:700px){.hier .h{grid-template-columns:1fr;gap:6px}}
+.hier .h .m{font-size:13px;color:var(--body);line-height:1.5}
+.t-display{font:300 64px/1.02 var(--swiss);letter-spacing:-.03em}
+.t-head{font:500 34px/1.15 var(--swiss);letter-spacing:-.015em}
+.t-sub{font:400 22px/1.35 var(--swiss)}
+.t-body{font:400 17px/1.65 var(--swiss);color:var(--body);max-width:60ch}
+.t-label{font:500 12px/1.2 var(--swiss);text-transform:uppercase;letter-spacing:.14em}
+.t-num{font:300 88px/1 var(--swiss);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.t-num small{font-size:22px;letter-spacing:0;color:var(--body);margin-inline-start:6px}
+.arpair{margin-top:30px;padding:28px;border-radius:22px;background:var(--pale);display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:700px){.arpair{grid-template-columns:1fr}}
+.arpair .ar h4{font:500 30px/1.3 var(--ar);margin:6px 0}
+.arpair .ar p{font-family:var(--ar);font-size:17px;line-height:1.9}
+.arpair .en h4{font:500 30px/1.15 var(--swiss);margin:6px 0;letter-spacing:-.015em}
+
+/* APPLICATION */
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+@media(max-width:1000px){.apps{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.apps{grid-template-columns:1fr}}
+.phone{border-radius:38px;border:8px solid #0B2A31;overflow:hidden;background:var(--ice);min-height:560px;display:flex;flex-direction:column;box-shadow:0 18px 40px -24px rgb(7 86 106/.45)}
+.phone .sb{display:flex;justify-content:space-between;padding:12px 22px 4px;font:500 12px var(--swiss)}
+.ph-hero{padding:16px 20px 26px;color:#fff;background:radial-gradient(90% 90% at 100% 0%,rgb(32 165 165/.75) 0%,rgb(32 165 165/0) 60%),var(--deep)}
+.ph-hero .k{font:500 10.5px var(--swiss);text-transform:uppercase;letter-spacing:.14em;color:var(--aqua)}
+.ph-hero h5{font:300 30px/1.1 var(--swiss);letter-spacing:-.02em;margin:10px 0 16px}
+.ph-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;font:500 14px var(--swiss);border:0}
+.ph-btn.w{background:#fff;color:var(--deep)}
+.ph-btn.p{background:var(--deep);color:#fff;width:100%}
+.ph-body{padding:16px;display:grid;gap:12px}
+.card{background:#fff;border-radius:18px;padding:16px;border:1px solid var(--lgrey)}
+.card .lab{font:500 10.5px var(--swiss);text-transform:uppercase;letter-spacing:.12em;color:var(--body)}
+.card .big{font:300 40px/1 var(--swiss);letter-spacing:-.03em;margin:8px 0 2px}
+.card .big small{font-size:14px;color:var(--body);letter-spacing:0}
+.bar{height:8px;border-radius:4px;background:var(--lgrey);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:75%;background:var(--turq);border-radius:4px}
+.pillrow{display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:6px 12px;border-radius:999px;background:var(--pale);color:var(--deep);font:500 12.5px var(--swiss)}
+.line{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--lgrey);font-size:14px}
+.line:first-of-type{border-top:0}
+.line b{font-weight:500}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--turq);display:inline-block;margin-inline-end:8px}
+.ph-pale{background:var(--pale);padding:18px 20px}
+.ph-pale h5{font:500 20px/1.25 var(--swiss);margin:6px 0 4px}
+.ph-pale p{font-size:13.5px;margin:0}
+.ph-ar{direction:rtl;font-family:var(--ar)}
+.ph-ar .ph-hero h5{font:400 26px/1.35 var(--ar);letter-spacing:0}
+.ph-ar .k,.ph-ar .lab{text-transform:none;letter-spacing:0;font-family:var(--ar);font-size:12px}
+.ph-ar .card .big,.ph-ar .ph-btn{font-family:var(--ar)}
+.cap{margin-top:12px;font-size:14px;color:var(--body)}
+
+/* DO/DON'T */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:800px){.rules{grid-template-columns:1fr}}
+.rules ul{margin:0;padding-inline-start:20px;color:var(--body)}
+.rules li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border-radius:18px;overflow:hidden}
+th,td{text-align:start;padding:12px 16px;border-bottom:1px solid var(--lgrey)}
+th{font:500 12px var(--swiss);text-transform:uppercase;letter-spacing:.1em;color:var(--body);background:#F7F9F9}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ok{color:#2E6B52;font-weight:500}.lim{color:#8A5A00;font-weight:500}
+.scroll{overflow-x:auto;border-radius:18px;border:1px solid var(--lgrey)}
+footer{background:var(--deep);color:#fff;padding:48px 0}
+footer p{color:rgb(255 255 255/.8);margin:0}
+</style>
+</head>
+<body>
+
+<header class="hero on-dark">
+  <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="lock" aria-label="SAJILAK, سجلك">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="26" y="15" width="5" height="15" rx="2.5" fill="#fff"/><rect x="33" y="12" width="5" height="18" rx="2.5" fill="#fff"/><rect x="40" y="8" width="5" height="22" rx="2.5" fill="#7CCBC5"/><path d="M45 34H24c0 9.5-18 10.5-18-2" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+        <div class="w"><b class="ar">سجلك</b><span>SAJILAK</span></div>
+      </div>
+      <nav aria-label="Sections"><a href="#colour">Colour</a><a href="#gradients">Gradients</a><a href="#type">Typography</a><a href="#application">Application</a><a href="index.html">Open the app</a></nav>
+    </div>
+    <h1>Clarity you can trust.</h1>
+    <div class="sub"><p><span class="label">Brand identity · Colour &amp; typography · 2026</span><br>A deep-teal, Swiss-typographic identity for a bilingual personal and family health record. Scientific without being cold; calm without being clinical.</p><p class="ar">كل تفاصيل صحتك، مترابطة.</p></div>
+  </div>
+</header>
+
+<main>
+<section id="colour"><div class="wrap">
+  <span class="label">01 — Primary palette</span>
+  <h2>Four teals, one temperature.</h2>
+  <p>The primaries run from a near-ink deep teal to a soft aqua. Deep Teal carries backgrounds and text, Petrol Blue carries the brand marks and links, Turquoise is the only accent, and Soft Aqua lights up dark surfaces.</p>
+  <div class="grid g4" style="margin-top:34px">
+    <div class="sw"><div class="chip" style="background:#07566A;color:#fff"><span class="label" style="color:#7CCBC5">Primary backgrounds · text</span><span class="hex">#07566A</span></div><div class="meta"><b>Deep Medical Teal</b><span>RGB 7 86 106</span><span class="cr">White on it 8.2 : 1 · AA/AAA text</span></div></div>
+    <div class="sw"><div class="chip" style="background:#07566F;color:#fff"><span class="label" style="color:#7CCBC5">Brand elements · links</span><span class="hex">#07566F</span></div><div class="meta"><b>Dark Petrol Blue</b><span>RGB 7 86 111</span><span class="cr">White on it 8.2 : 1 · AA/AAA text</span></div></div>
+    <div class="sw"><div class="chip" style="background:#20A5A5;color:#07566A"><span class="label" style="color:#07566A">Highlights · accents</span><span class="hex">#20A5A5</span></div><div class="meta"><b>Turquoise</b><span>RGB 32 165 165</span><span class="cr">On white 3.0 : 1 · icons, charts, large text only</span></div></div>
+    <div class="sw"><div class="chip" style="background:#7CCBC5;color:#07566A"><span class="label" style="color:#07566A">Dark-theme primary</span><span class="hex">#7CCBC5</span></div><div class="meta"><b>Soft Aqua</b><span>RGB 124 203 197</span><span class="cr">On Deep Teal 4.4 : 1 · on #0A1C21 9.3 : 1</span></div></div>
+  </div>
+
+  <span class="label" style="display:block;margin-top:72px">02 — Secondary palette</span>
+  <h2>Quiet surfaces.</h2>
+  <div class="grid g4 sec" style="margin-top:28px">
+    <div class="sw"><div class="chip" style="background:#D7E9EB"><span class="hex">#D7E9EB</span></div><div class="meta"><b>Pale Blue</b><span>Secondary sections, selected states</span><span class="cr">Deep Teal on it 6.6 : 1</span></div></div>
+    <div class="sw"><div class="chip" style="background:#F1F3F3"><span class="hex">#F1F3F3</span></div><div class="meta"><b>Soft Ice Grey</b><span>App background</span><span class="cr">Deep Teal on it 7.4 : 1</span></div></div>
+    <div class="sw"><div class="chip" style="background:#FFFFFF;border-bottom:1px solid #E8EBEB"><span class="hex">#FFFFFF</span></div><div class="meta"><b>Pure White</b><span>Cards and content</span><span class="cr">Deep Teal on it 8.2 : 1</span></div></div>
+    <div class="sw"><div class="chip" style="background:#E8EBEB"><span class="hex">#E8EBEB</span></div><div class="meta"><b>Light Grey</b><span>Dividers, tracks, inactive fills</span><span class="cr">Decorative only (1.2 : 1 on white)</span></div></div>
+  </div>
+  <p class="note"><b>Honest notes on the given palette.</b> Deep Teal #07566A and Petrol Blue #07566F differ by 5 points of blue only; side by side they read as one colour (contrast between them 1.0 : 1), so they are never used to tell two things apart. Turquoise on white is exactly 3.0 : 1, so it never carries body text or white button labels; buttons are Deep Teal. Interface borders that must be seen (inputs, switches) use #728A90 (3.65 : 1 on white), a derived grey-teal not in the original set. The reference image mentioned in the brief was not attached, so this board is built from the written palette and rules only.</p>
+</div></section>
+
+<section id="gradients" style="background:#fff"><div class="wrap">
+  <span class="label">03 — Gradients</span>
+  <h2>Light falling on teal.</h2>
+  <p>Gradients are directional light, not decoration: one soft source in a corner, fading into a solid field where text sits. Never more than one gradient per screen.</p>
+  <div class="grid g3" style="margin-top:30px">
+    <div class="gr" style="background:linear-gradient(135deg,#07566A 0%,#20A5A5 100%)"><span>Gradient 01</span><b>Deep Teal → Turquoise</b></div>
+    <div class="gr" style="background:linear-gradient(135deg,#07566F 0%,#07566A 100%)"><span>Gradient 02</span><b>Petrol Blue → Deep Teal</b></div>
+    <div class="gr light" style="background:linear-gradient(135deg,#7CCBC5 0%,#D7E9EB 100%)"><span>Gradient 03</span><b>Soft Aqua → Pale Blue</b></div>
+  </div>
+  <p class="cap">In the app, Gradient 01 is applied as a radial glow (Turquoise at 85 % opacity in the top corner) so headlines and buttons always sit on the solid Deep Teal end.</p>
+</div></section>
+
+<section id="type" class="dark on-dark"><div class="wrap">
+  <span class="label">04 — Typography</span>
+  <div class="tfam" style="margin-top:20px">
+    <div><p class="bigaa" aria-label="Aa">Aa</p></div>
+    <div>
+      <h2>Helvetica Neue</h2>
+      <div class="weights">
+        <div><span style="font-weight:300">Light</span><small>300 · display, numbers</small></div>
+        <div><span style="font-weight:400">Regular</span><small>400 · subheads, body</small></div>
+        <div><span style="font-weight:500">Medium</span><small>500 · headlines, labels</small></div>
+        <div><span style="font-weight:700">Bold</span><small>700 · rare emphasis</small></div>
+      </div>
+      <p class="fstack">Font stack: "Helvetica Neue", Helvetica, Inter, Arial. Helvetica Neue is a licensed system font on Apple devices; elsewhere the page falls back to Inter (loaded) as the closest open match. Arabic pairs with IBM Plex Sans Arabic.</p>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:64px"><div class="wrap">
+  <span class="label">05 — Specimen</span>
+  <div class="spec" style="margin-top:22px">
+    <div class="row"><span class="label">Light 300</span><div class="alpha" style="font-weight:300">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj<br>Kk Ll Mm Nn Oo Pp Qq Rr Ss<br>Tt Uu Vv Ww Xx Yy Zz <span class="num">0123456789</span></div></div>
+    <div class="row"><span class="label">Regular 400</span><div class="alpha" style="font-weight:400">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj<br>Kk Ll Mm Nn Oo Pp Qq Rr Ss<br>Tt Uu Vv Ww Xx Yy Zz 0123456789</div></div>
+    <div class="row"><span class="label">Medium 500</span><div class="alpha" style="font-weight:500">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj<br>Kk Ll Mm Nn Oo Pp Qq Rr Ss<br>Tt Uu Vv Ww Xx Yy Zz 0123456789</div></div>
+    <div class="row"><span class="label">Bold 700</span><div class="alpha" style="font-weight:700">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj<br>Kk Ll Mm Nn Oo Pp Qq Rr Ss<br>Tt Uu Vv Ww Xx Yy Zz 0123456789</div></div>
+    <div class="row"><span class="label">Arabic 400 / 500</span><div class="alpha ar" lang="ar">أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن هـ و ي<br><span style="font-weight:500">كل تفاصيل صحتك، مترابطة.</span> ٠١٢٣٤٥٦٧٨٩</div></div>
+  </div>
+
+  <span class="label" style="display:block;margin-top:72px">06 — Hierarchy</span>
+  <div class="hier">
+    <div class="h"><div class="m"><b>Display / Hero</b><br>Light 300 · 64/66 · −3 %</div><div class="t-display">Your health, in order.</div></div>
+    <div class="h"><div class="m"><b>Headline</b><br>Medium 500 · 34/39 · −1.5 %</div><div class="t-head">Blood test results are ready</div></div>
+    <div class="h"><div class="m"><b>Subheading</b><br>Regular 400 · 22/30</div><div class="t-sub">HbA1c, lipid panel and kidney function from City Laboratories</div></div>
+    <div class="h"><div class="m"><b>Body</b><br>Regular 400 · 17/28 · max 60 characters</div><div class="t-body">Your HbA1c fell from 7.4 % to 6.8 % since March. Your doctor will review the full panel at your appointment on Saturday. Nothing here is a diagnosis; questions go to your care team.</div></div>
+    <div class="h"><div class="m"><b>Small label</b><br>Medium 500 · 12 · uppercase · +14 %<br>(Latin only; Arabic is never tracked)</div><div class="t-label">Next appointment · Endocrinology</div></div>
+    <div class="h"><div class="m"><b>Numbers &amp; statistics</b><br>Light 300 · 88 · tabular</div><div class="t-num">6.8<small>% HbA1c</small></div></div>
+  </div>
+
+  <div class="arpair">
+    <div class="ar" lang="ar"><span class="label" style="letter-spacing:0;text-transform:none;font-family:var(--ar)">عنوان ونص بالعربية</span><h4>نتائج التحاليل جاهزة</h4><p>انخفض السكر التراكمي من ٧٫٤٪ إلى ٦٫٨٪ منذ آذار. سيراجع طبيبك النتائج كاملة في موعد السبت.</p></div>
+    <div class="en"><span class="label">Headline &amp; body, English</span><h4>Your results are ready</h4><p>HbA1c fell from 7.4 % to 6.8 % since March. Your doctor will review the full panel at Saturday’s appointment.</p></div>
+  </div>
+</div></section>
+
+<section id="application" style="background:#fff"><div class="wrap">
+  <span class="label">07 — Colour application</span>
+  <h2>How the palette behaves on screen.</h2>
+  <p>Deep Teal for the one thing that matters now, white cards for facts, Pale Blue for supporting sections, Turquoise only to show progress or draw the eye.</p>
+  <div class="apps" style="margin-top:34px">
+    <div>
+      <div class="phone" aria-label="Example: home screen in English">
+        <div class="sb" style="background:#07566A;color:#fff"><span class="num">9:41</span><span>SAJILAK</span></div>
+        <div class="ph-hero"><div class="k">Next step · 8:00 AM</div><h5>Did you take Vitamin D3?</h5><span class="ph-btn w">I took it</span></div>
+        <div class="ph-body">
+          <div class="card"><div class="lab">Today’s medicines</div><div class="big num">3<small> of 4 taken</small></div><div class="bar"><i></i></div></div>
+          <div class="card"><div class="lab">Next appointment</div><div class="line"><b>Dr Sami Nasser</b><span>Sat 10:30</span></div><div class="pillrow"><span class="pill">Endocrinology</span><span class="pill">In person</span></div></div>
+        </div>
+      </div>
+      <p class="cap">Deep Teal hero with a Turquoise glow · white cards · Turquoise progress.</p>
+    </div>
+    <div>
+      <div class="phone ph-ar" aria-label="مثال: شاشة النتائج بالعربية">
+        <div class="sb" style="color:#07566A"><span class="num">9:41</span><span>سجلك</span></div>
+        <div class="ph-pale"><div class="lab" style="color:#07566A">نتائج المختبر</div><h5 style="font-family:var(--ar);font-weight:500">السكر التراكمي</h5><p>مختبرات المدينة · ١٢ كانون الأول</p></div>
+        <div class="ph-body">
+          <div class="card"><div class="lab">آخر قراءة</div><div class="big num" dir="ltr" style="font-family:var(--swiss);text-align:right">6.8<small> %</small></div><div class="bar"><i style="width:58%"></i></div></div>
+          <div class="card"><div class="line"><span><span class="dot"></span>آذار</span><b class="num" dir="ltr">7.4 %</b></div><div class="line"><span><span class="dot"></span>حزيران</span><b class="num" dir="ltr">7.1 %</b></div><div class="line"><span><span class="dot"></span>كانون الأول</span><b class="num" dir="ltr">6.8 %</b></div></div>
+          <span class="ph-btn p">اسأل طبيبك</span>
+        </div>
+      </div>
+      <p class="cap">Pale Blue section header · Deep Teal button · Light numerals.</p>
+    </div>
+    <div>
+      <div class="phone" style="background:#0A1C21;border-color:#0B2A31" aria-label="Example: dark theme">
+        <div class="sb" style="color:#EAF3F3"><span class="num">9:41</span><span>Dark</span></div>
+        <div class="ph-body">
+          <div class="card" style="background:#11292F;border-color:#24434A;color:#EAF3F3"><div class="lab" style="color:#9DB5B9">Weekly adherence</div><div class="big num" style="color:#7CCBC5">92<small style="color:#B4CACD">%</small></div><div class="bar" style="background:#1B353B"><i style="width:92%"></i></div></div>
+          <div class="card" style="background:#11292F;border-color:#24434A;color:#EAF3F3"><div class="lab" style="color:#9DB5B9">Family</div><div class="line" style="border-color:#24434A"><b>Salma · mother</b><span style="color:#7CCBC5">2 of 2</span></div><div class="line" style="border-color:#24434A"><b>Yousef · son</b><span style="color:#7CCBC5">done</span></div></div>
+          <span class="ph-btn" style="background:#7CCBC5;color:#0A1C21;width:100%">Open family</span>
+        </div>
+      </div>
+      <p class="cap">Dark theme: Soft Aqua becomes the primary (9.3 : 1 on #0A1C21).</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="label">08 — Rules</span>
+  <h2>Consistency, written down.</h2>
+  <div class="rules" style="margin-top:20px">
+    <div><h3>Do</h3><ul><li>Deep Teal for headlines, body and primary buttons on light surfaces.</li><li>White for all text on Deep Teal and Petrol.</li><li>One accent per view: Turquoise.</li><li>Generous space: 24 px card padding, 96 px between page sections.</li><li>Rounded rectangles: 16 px cards, 12 px buttons, 22–28 px panels.</li><li>Light weight only from 28 px up; below that use Regular.</li></ul></div>
+    <div><h3>Don’t</h3><ul><li>Turquoise text on white, or white text on Turquoise.</li><li>Petrol and Deep Teal side by side to mean different things.</li><li>Purple, pink, neon, or generic hospital blue.</li><li>Heavy shadows or more than one gradient per screen.</li><li>Letter-spacing or uppercase in Arabic.</li><li>Decorative or condensed type.</li></ul></div>
+  </div>
+  <div class="scroll" style="margin-top:36px"><table>
+    <thead><tr><th>Pair (measured, WCAG 2.2)</th><th>Ratio</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td>Deep Teal #07566A on White</td><td class="n">8.2 : 1</td><td class="ok">Any text</td></tr>
+      <tr><td>Deep Teal on Ice Grey #F1F3F3</td><td class="n">7.4 : 1</td><td class="ok">Any text</td></tr>
+      <tr><td>Deep Teal on Pale Blue #D7E9EB</td><td class="n">6.6 : 1</td><td class="ok">Any text</td></tr>
+      <tr><td>White on Deep Teal / Petrol</td><td class="n">8.2 : 1</td><td class="ok">Any text</td></tr>
+      <tr><td>Soft Aqua #7CCBC5 on Deep Teal</td><td class="n">4.4 : 1</td><td class="lim">Large text (24 px+), icons</td></tr>
+      <tr><td>Turquoise #20A5A5 on White</td><td class="n">3.0 : 1</td><td class="lim">Icons, charts, large text only</td></tr>
+      <tr><td>Turquoise on Ice Grey</td><td class="n">2.7 : 1</td><td class="lim">Decorative only</td></tr>
+      <tr><td>Soft Aqua on dark #0A1C21</td><td class="n">9.3 : 1</td><td class="ok">Dark-theme primary</td></tr>
+    </tbody></table></div>
+  <p class="cap">Ratios computed with the WCAG relative-luminance formula; the live app re-measures its token pairs in both themes.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p>SAJILAK · سجلك — colour &amp; typography system. Prototype identity; fictional data. <a href="index.html" style="color:#7CCBC5">Open the app</a> · <a href="brand.html" style="color:#7CCBC5">Brand &amp; product book</a></p></div></footer>
+</body>
+</html>

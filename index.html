@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>SAJILAK | سجلك</title>
+<meta name="claude:search" content="SAJILAK (سجلك) is a working bilingual Arabic and English personal and family health-records app prototype. People can explore a health timeline, lab results, medication schedules and reminders, a medicine-pack scanner, appointments, family member profiles and permissions and an AI assistant, all with fictional demo data. It opens with a short animated logo and looks like a calm paper-and-navy phone app, similar to a patient portal or medication tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101820" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="stage">
+  <aside class="rail" aria-label="About this prototype" dir="ltr" data-i18n-label="rail">
+    <div style="display:flex;align-items:center;gap:12px">
+      <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><rect x="26" y="15" width="5" height="15" rx="2.5" fill="var(--primary)"/><rect x="33" y="12" width="5" height="18" rx="2.5" fill="var(--primary)"/><rect x="40" y="8" width="5" height="22" rx="2.5" fill="var(--green-fill)"/><path d="M45 34H24c0 9.5-18 10.5-18-2" fill="none" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"/></svg>
+      <div><div style="font:700 26px/1 'IBM Plex Sans Arabic',sans-serif">سجّلك</div><div style="font:600 13px/1.4 Inter,sans-serif;letter-spacing:.22em">SAJILAK</div></div>
+    </div>
+    <h1 data-i18n="h">Every part of your health, connected.</h1>
+    <p data-i18n="p">A working prototype of a personal and family health platform. Everything in it runs; every person and result is fictional.</p>
+    <nav aria-label="Pages" data-i18n-label="nav">
+      <a href="mobile.html"><span data-i18n="mobile">App presentation: two-phone showcase</span> <span aria-hidden="true" class="rail-arr">→</span></a>
+      <a href="theme.html"><span data-i18n="theme">Colour system: light &amp; dark</span> <span aria-hidden="true" class="rail-arr">→</span></a>
+      <a href="platform.html"><span data-i18n="platform">Accessibility platform: build log</span> <span aria-hidden="true" class="rail-arr">→</span></a>
+      <a href="medical.html"><span data-i18n="medical">Medical app: three-screen presentation</span> <span aria-hidden="true" class="rail-arr">→</span></a>
+      <a href="identity.html"><span data-i18n="identity">Brand identity: colour &amp; type</span> <span aria-hidden="true" class="rail-arr">→</span></a>
+      <a href="brand.html"><span data-i18n="brand">Brand, research &amp; product book</span> <span aria-hidden="true" class="rail-arr">→</span></a>
+      <a href="showcase.html"><span data-i18n="showcase">Screen showcase</span> <span aria-hidden="true" class="rail-arr">→</span></a>
+      <a href="qa.html"><span data-i18n="qa">Design QA report</span> <span aria-hidden="true" class="rail-arr">→</span></a>
+      <button type="button" id="rail-lang" class="btn ghost" style="min-height:48px">English</button>
+    </nav>
+    <small data-i18n="note">Prototype, not for medical use. Data stays in this browser.</small>
+  </aside>
+  <div class="device"></div>
+</div>
+<script src="data.js"></script>
+<script src="qr.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

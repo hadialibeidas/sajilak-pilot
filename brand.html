@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SAJILAK brand and product book</title>
+<meta name="claude:search" content="The brand, research and product book for SAJILAK (سجلك), a bilingual personal and family health-records app prototype. It covers competitor research, brand strategy, six logo concepts and the final mark, colour and Arabic/English type systems, accessibility, personas, information architecture, technical architecture, design tokens and an honest QA and status report. A long, calm white document with live swatches and logo drawings, like a brand guidelines book.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, exact, honest: a brand book that is also a decision record
+   IDEA the printed brand guidelines folio, each section a spread
+   PICTURE the mark built large on its construction grid in the first screen
+   COLOUR Deep Tide: white and ice blue, deep teal #1F3A5F, ocean teal, soft turquoise
+   TYPE Inter + IBM Plex Sans Arabic
+   LAYOUT title + verdict left, mark on grid right; sections in two columns that stack under 760px */
+:root{color-scheme:light dark;--bg:light-dark(#F3EEE4,#13161B);--paper:light-dark(#FBF8F2,#1B1F26);--ink:light-dark(#1B2430,#EDE6D8);--ink2:light-dark(#585F69,#A9A397);--line:light-dark(#DCD3C3,#2E3440);--blue:light-dark(#1F3A5F,#A9C1E4);--blue50:light-dark(#E4E8EE,#22314A);--green:light-dark(#2E6B52,#93CDB1);--gfill:#7FB39A;--violet:light-dark(#3D6A9E,#8FB0DA);--amber:light-dark(#9A5200,#F2B266);--red:light-dark(#B3332C,#FF8F86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.ar{font-family:"IBM Plex Sans Arabic",Inter,sans-serif}
+a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.alt{background:var(--paper)}
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink2);font-size:14px;font-weight:600;padding:8px 12px;border-radius:10px}
+nav.toc a:hover{background:var(--blue50);color:var(--blue)}
+@media(max-width:900px){nav.toc{position:static}}
+html{scroll-padding-top:64px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px}
+p{max-width:68ch}
+.lead{font-size:18px;color:var(--ink2)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:20px;padding:20px;background:var(--bg)}
+.alt .card{background:var(--bg)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--blue50);color:var(--blue)}
+.tag.g{background:light-dark(#E1F3F2,#103A3B);color:var(--green)}.tag.a{background:light-dark(#FFF3E2,#2E2212);color:var(--amber)}.tag.v{background:light-dark(#F1EDFC,#231D3C);color:var(--violet)}.tag.r{background:light-dark(#FDECEA,#341A19);color:var(--red)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--ink2);font-weight:600;white-space:nowrap}
+.verdict{border-inline-start:4px solid var(--blue);padding:4px 0 4px 16px;margin:20px 0}
+.logo{aspect-ratio:1;border-radius:18px;background:var(--paper);display:grid;place-items:center;margin-bottom:12px}
+.logo svg{width:46%}
+.chosen{outline:3px solid var(--blue);outline-offset:-3px}
+.sw{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.sw .c{height:84px;display:flex;align-items:flex-end;padding:8px 10px;font-weight:700;font-size:13px}
+.sw .m{padding:8px 10px;font-size:13px;color:var(--ink2)}
+.sw .m b{color:var(--ink)}
+.dir{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0}
+.dir i{height:56px;border-radius:10px;display:block;border:1px solid var(--line)}
+.spec{font-size:clamp(40px,8vw,84px);line-height:1;font-weight:700;margin:0}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:8px 0;border-bottom:1px solid var(--line)}
+.status td:nth-child(2){white-space:nowrap}
+.misuse svg{width:60%}
+.x{position:relative}.x::after{content:"✕";position:absolute;top:8px;inset-inline-end:12px;color:var(--red);font-weight:800}
+.fig{position:relative}
+footer{color:var(--ink2);font-size:14px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--ink2);font-weight:600;flex:none;max-width:40%}}
+h1,h2{font-family:Newsreader,"Noto Naskh Arabic",Georgia,serif;font-weight:500;letter-spacing:-.012em}
+.opening-demo{display:flex;gap:12px;align-items:flex-end;margin:16px 0}.opening-demo iframe{width:300px;height:560px;border:1px solid var(--line);border-radius:20px;background:#1F3A5F}.opening-demo button{min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid currentColor;background:none;font:inherit;font-weight:600;cursor:pointer}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="toc" aria-label="Sections"><div class="scroll">
+<a href="index.html">← Open the app</a><a href="identity.html">Identity board</a><a href="#summary">Summary</a><a href="#research">Research</a><a href="#strategy">Strategy</a><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#a11y">Accessibility</a><a href="#people">Personas</a><a href="#redesign">Redesign</a><a href="#ia">Product</a><a href="#arch">Architecture</a><a href="#system">Design system</a><a href="#qa">QA &amp; status</a>
+</div></nav>
+
+<header class="band" id="summary"><div class="wrap hero">
+  <div>
+    <h1>SAJILAK is one calm place for a family’s whole health story</h1>
+    <p class="lead">This book records every decision behind the brand and the working prototype: what we studied, what we chose, why, and what is real versus simulated.</p>
+    <div class="verdict"><b>Where it stands.</b> A working bilingual web-app prototype with 40+ connected screens, native Arabic RTL and English LTR, fictional demo data, and a Claude-powered assistant and pack reader where the viewer allows them. It is <b>not production-ready</b>: there is no backend, no provider integrations and no real-user testing yet.</div>
+    <p><a href="index.html"><b>Open the app →</b></a> · <a href="showcase.html">See the screen showcase →</a></p>
+  </div>
+  <figure style="margin:0" aria-label="The SAJILAK mark on its construction grid">
+    <svg viewBox="0 0 48 48" style="width:100%;max-width:440px;display:block;margin:auto;background:var(--paper);border-radius:28px">
+      <g stroke="var(--line)" stroke-width=".15">
+        <path d="M0 8H48M0 15H48M0 30H48M0 34H48M0 42H48M6 0V48M24 0V48M26 0V48M33 0V48M40 0V48M45 0V48"/>
+        <circle cx="15" cy="33" r="9.5" fill="none" stroke-dasharray=".6 .6"/>
+      </g>
+      <rect x="26" y="15" width="5" height="15" rx="2.5" fill="var(--blue)"/><rect x="33" y="12" width="5" height="18" rx="2.5" fill="var(--blue)"/><rect x="40" y="8" width="5" height="22" rx="2.5" fill="var(--gfill)"/>
+      <path d="M45 34H24c0 9.5-18 10.5-18-2" fill="none" stroke="var(--blue)" stroke-width="5" stroke-linecap="round"/>
+      <g font-size="1.6" fill="var(--ink2)" font-family="Inter"><text x="26" y="6.5">teeth: 5u wide, 2u gap, rising 3u</text><text x="7" y="46.5">cup: one stroke, 5u, round caps</text></g>
+    </svg>
+  </figure>
+</div></header>
+
+<section class="band alt" id="research"><div class="wrap">
+  <h2>Research: 32 products, one clear gap</h2>
+  <p class="lead">Nobody in the region combines an Arabic-native health record, medication adherence and family delegation in one consented product. That is SAJILAK’s space.</p>
+  <div class="card" style="margin:16px 0"><b>Method and honesty note.</b> This is a desk review written from publicly known product information as of mid-2026, not a fresh hands-on audit of every app on 11 Dec 2026. “Known” means widely documented by the product itself; “Observed pattern” is a design reading; “Verify” means our knowledge is thin or may be out of date. No competitor visuals or identities were copied.</div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Product</th><th>Market</th><th>Category</th><th>Known strengths</th><th>Weakness / gap</th><th>Confidence</th></tr></thead>
+    <tbody id="comp"></tbody></table></div>
+  <h3 style="margin-top:28px">Opportunities we designed for</h3>
+  <div class="grid g3" style="margin-top:10px">
+    <div class="card"><span class="tag">Gap 1</span><h3 style="margin-top:8px">Arabic as the first language</h3><p>Regional apps tend to be translated, mirror poorly, and mix numeral systems. SAJILAK is designed in Arabic first, with true RTL, mirrored charts and a Latin/Arabic-Indic digit choice.</p></div>
+    <div class="card"><span class="tag g">Gap 2</span><h3 style="margin-top:8px">Medicines tied to the record</h3><p>Adherence apps (Medisafe-style) rarely know the prescription; portals rarely help you take the medicine. We link every dose to its prescription and prescriber, or label it “user-entered”.</p></div>
+    <div class="card"><span class="tag v">Gap 3</span><h3 style="margin-top:8px">Family by consent</h3><p>Proxy access exists in large portals (MyChart, NHS App) but is buried. We made guardian, caregiver and limited-sharing roles visible, scoped and revocable from the first screen.</p></div>
+    <div class="card"><span class="tag a">Gap 4</span><h3 style="margin-top:8px">Provenance everywhere</h3><p>Users can’t tell what a doctor wrote from what they typed. Every item shows provider, user-uploaded, user-entered or AI explanation.</p></div>
+    <div class="card"><span class="tag">Gap 5</span><h3 style="margin-top:8px">One action at a time</h3><p>Dashboards compete for attention. Home leads with a single next action and folds the rest away, which suits older and low-literacy users.</p></div>
+    <div class="card"><span class="tag g">Gap 6</span><h3 style="margin-top:8px">The pharmacist’s place</h3><p>Clinical pharmacists are absent from consumer apps. We added optional reviews and reconciliation, with the treating doctor keeping clinical responsibility.</p></div>
+  </div>
+  <div class="card" style="margin-top:16px"><b>About the reference images.</b> The brief mentions two attached reference images (medication management and a light-blue dashboard). No images were attached to this conversation, so we worked from their written descriptions: white surfaces with green medication accents, plus a light-blue premium dashboard with doctor cards and measurements. The later Deep Tide colour brief also referred to an attached image that did not come through; its hex values and art direction were applied as written.</div>
+</div></section>
+
+<section class="band" id="strategy"><div class="wrap">
+  <h2>Strategy: the record you hold, not the hospital’s portal</h2>
+  <div class="grid g2">
+    <div>
+      <p class="lead">SAJILAK means “your record”. The possessive is the strategy: the person, not the institution, is the owner, the organiser and the gatekeeper.</p>
+      <ul class="clean">
+        <li><b>Purpose.</b> Give every person and family continuity of their own health information.</li>
+        <li><b>Vision.</b> A region where your health story follows you between clinics, labs and pharmacies.</li>
+        <li><b>Mission.</b> Organise, explain and safely share personal health information, in Arabic and English, for every age and ability.</li>
+        <li><b>Promise.</b> Every part of your health, connected. — كل تفاصيل صحتك، مترابطة.</li>
+        <li><b>Positioning.</b> For families in the Arab world who juggle clinics, prescriptions and ageing parents, SAJILAK is the personal health record that puts everything in order and lets you decide who sees it. Unlike hospital portals, it belongs to you and spans every provider.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Values and voice</h3>
+      <table><tbody>
+        <tr><th>Value</th><th>We sound</th><th>We never sound</th></tr>
+        <tr><td>Trust</td><td>Specific, sourced</td><td>Vague or alarmist</td></tr>
+        <tr><td>Humanity</td><td>Warm, plain</td><td>Childish or clinical-cold</td></tr>
+        <tr><td>Control</td><td>“You decide”</td><td>“We’ve shared…”</td></tr>
+        <tr><td>Clarity</td><td>One idea per line</td><td>Jargon, caps, exclamation marks</td></tr>
+        <tr><td>Inclusion</td><td>Readable at 80, cool at 16</td><td>Patronising</td></tr>
+      </tbody></table></div>
+      <h3 style="margin-top:18px">Messaging pairs</h3>
+      <ul class="clean"><li><span class="ar" dir="rtl" lang="ar">كل تفاصيل صحتك، مترابطة.</span> — Every part of your health, connected.</li><li><span class="ar" dir="rtl" lang="ar">أنت تقرّر من يرى ماذا.</span> — You decide who sees what.</li><li><span class="ar" dir="rtl" lang="ar">دواء واحد، خطوة واحدة.</span> — One medicine, one step at a time.</li></ul>
+      <p class="small" style="color:var(--ink2)">Brand architecture: one master brand (SAJILAK) with descriptive feature names (Medicines, Care, Family), not sub-brands, so older users never meet a second name.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="logo"><div class="wrap">
+  <h2>Logo: six routes, one mark that writes س</h2>
+  <p class="lead">We chose “Teeth &amp; Cup” because it is the Arabic letter س rebuilt as records resting in a holding hand. It works at 16px, avoids every medical cliché, and needs no translation.</p>
+  <div class="grid g3" id="concepts" style="margin-top:16px"></div>
+  <h3 style="margin-top:32px">The final system</h3>
+  <div class="grid g3" style="margin-top:10px">
+    <div class="card"><div class="logo" style="background:#fff"><svg viewBox="0 0 48 48"><use href="#mk"/></svg></div><b>Symbol, light</b><p class="small">Deep-teal cup and teeth, one turquoise tooth for “today”.</p></div>
+    <div class="card"><div class="logo" style="background:#061A1E"><svg viewBox="0 0 48 48" style="--c1:#7FB39A;--c2:#EAF4F8"><use href="#mk"/></svg></div><b>Symbol, dark</b><p class="small">Turquoise mark on deep night teal.</p></div>
+    <div class="card"><div class="logo" style="background:#1F3A5F"><svg viewBox="0 0 48 48" style="--c1:#fff;--c2:#7FB39A"><use href="#mk"/></svg></div><b>App icon</b><p class="small">White mark on deep medical teal; corner radius per platform.</p></div>
+    <div class="card"><div class="logo"><svg viewBox="0 0 48 48" style="--c1:var(--ink);--c2:var(--ink)"><use href="#mk"/></svg></div><b>Monochrome</b><p class="small">Single ink for fax, emboss, stamps.</p></div>
+    <div class="card" style="grid-column:span 2"><div class="logo" style="aspect-ratio:auto;padding:36px 20px;gap:18px;display:flex;justify-content:center;flex-wrap:wrap"><svg viewBox="0 0 48 48" style="width:72px"><use href="#mk"/></svg><span class="ar" style="font-size:44px;font-weight:700;line-height:1">سجلك</span><span style="width:1px;height:46px;background:var(--line)"></span><span style="font-size:30px;font-weight:700;letter-spacing:.18em">SAJILAK</span></div><b>Bilingual lock-up</b><p class="small">Arabic wordmark in IBM Plex Sans Arabic Bold, English in Inter Bold tracked +18%. Arabic leads in Arabic markets; mirror the order for English-first use.</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><b>Clear space</b><p>Keep one cup-stroke width (5 units of the 48-unit grid, about 10% of the symbol) clear on all sides.</p></div>
+    <div class="card"><b>Minimum size</b><p>Symbol 16px on screen / 6mm in print. Lock-up 96px wide / 24mm. Below 24px, drop the turquoise tooth to one colour.</p></div>
+    <div class="card"><b>Small-size test</b><p style="display:flex;gap:14px;align-items:end"><svg viewBox="0 0 48 48" width="16"><use href="#mk"/></svg><svg viewBox="0 0 48 48" width="24"><use href="#mk"/></svg><svg viewBox="0 0 48 48" width="32"><use href="#mk"/></svg><svg viewBox="0 0 48 48" width="48"><use href="#mk"/></svg></p></div>
+  </div>
+  <h3 style="margin-top:24px">Incorrect use</h3>
+  <div class="grid g3 misuse" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+    <div class="card x"><div class="logo"><svg viewBox="0 0 48 48" style="transform:scaleX(-1)"><use href="#mk"/></svg></div><p class="small">Never mirror it for LTR; the letter would break.</p></div>
+    <div class="card x"><div class="logo"><svg viewBox="0 0 48 48" style="transform:scaleY(.6)"><use href="#mk"/></svg></div><p class="small">Never stretch or squash.</p></div>
+    <div class="card x"><div class="logo"><svg viewBox="0 0 48 48" style="--c1:#d6127e;--c2:#ffb400"><use href="#mk"/></svg></div><p class="small">No off-palette colours.</p></div>
+    <div class="card x"><div class="logo" style="background:repeating-linear-gradient(45deg,#7FB39A 0 8px,#1F3A5F 8px 16px)"><svg viewBox="0 0 48 48"><use href="#mk"/></svg></div><p class="small">No busy backgrounds.</p></div>
+    <div class="card x"><div class="logo"><svg viewBox="0 0 48 48"><use href="#mk"/><path d="M8 8h8M12 4v8" stroke="#BE3029" stroke-width="3"/></svg></div><p class="small">Never add crosses, hearts or pulses.</p></div>
+  </div>
+</div></section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="mk"><rect x="26" y="15" width="5" height="15" rx="2.5" style="fill:var(--c1,#1F3A5F)"/><rect x="33" y="12" width="5" height="18" rx="2.5" style="fill:var(--c1,#1F3A5F)"/><rect x="40" y="8" width="5" height="22" rx="2.5" style="fill:var(--c2,#7FB39A)"/><path d="M45 34H24c0 9.5-18 10.5-18-2" fill="none" style="stroke:var(--c1,#1F3A5F)" stroke-width="5" stroke-linecap="round"/></g></defs></svg>
+
+<section class="band" id="colour"><div class="wrap">
+  <h2>Colour: The Record Book — paper, pen ink, one sage accent</h2>
+  <p class="lead">Version 3 of the identity (December 2026). سجلك means “your record”, so the product is art-directed as a well-kept personal record book. Warm paper replaces clinical white, pen-ink blue carries trust and every primary action, and a single sage green marks what is done and healthy. Ruled hairlines replace floating cards and shadows.</p>
+  <div class="grid g3" style="margin-top:12px">
+    <div class="card chosen"><span class="tag">Current · v3</span><h3 style="margin-top:8px">The Record Book</h3><div class="dir"><i style="background:#1F3A5F"></i><i style="background:#3D6A9E"></i><i style="background:#7FB39A"></i><i style="background:#F3EEE4"></i><i style="background:#1B2430"></i></div><p class="small">Ink, paper and sage. It looks like nothing else in health apps, which are almost all white with saturated blue or teal, and it ages well: a record you keep for decades should feel like paper, not like a dashboard.</p></div>
+    <div class="card"><span class="tag a">Retired · v2</span><h3 style="margin-top:8px">Deep Tide</h3><div class="dir"><i style="background:#075B63"></i><i style="background:#168C91"></i><i style="background:#72C5C3"></i><i style="background:#D7EAF1"></i><i style="background:#EAF4F8"></i></div><p class="small">Calm and coherent, but a teal family on ice blue with rounded cards and waves is the visual language of most healthcare apps. It did not give سجلك a face of its own.</p></div>
+    <div class="card"><span class="tag a">Retired · v1</span><h3 style="margin-top:8px">Clear Blue</h3><div class="dir"><i style="background:#2A66D1"></i><i style="background:#EAF2FC"></i><i style="background:#7CC021"></i><i style="background:#5E43C2"></i><i style="background:#142229"></i></div><p class="small">The first build. Three competing hues made the app busier than the brand promise.</p></div>
+  </div>
+  <h3 style="margin-top:28px">Where each colour goes</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Screen</th><th>Treatment in the app</th></tr></thead><tbody>
+    <tr><td>Dashboard</td><td>A dated page header (large serif day number, weekday and month), then one ink-blue “next step” entry with paper-coloured buttons</td></tr>
+    <tr><td>Sections</td><td>Serif section heads ruled with a full-width ink hairline, like the headings of a ledger</td></tr>
+    <tr><td>Medicines</td><td>Paper dose entries with hairline borders; sage progress ring; deep sage “Taken” button; done doses sit on darker paper and are struck through</td></tr>
+    <tr><td>Quick actions</td><td>A ruled index strip: four cells divided by hairlines, ink line icons, no coloured tiles</td></tr>
+    <tr><td>Scanner</td><td>Night-ink camera surface #141B26 with sage frame corners and scan line</td></tr>
+    <tr><td>Records</td><td>Ink timeline hairline; status and category tags as small square “stamps”</td></tr>
+    <tr><td>Selection</td><td>Chips, days and time slots invert to ink on paper when chosen</td></tr>
+    <tr><td>Navigation</td><td>Paper bar under one ink rule; the active tab is marked by a short ink bar, like an index tab</td></tr>
+    <tr><td>Presentation only</td><td>Ruled-paper lines on the splash, the desktop stage and the showcase — never behind working content</td></tr>
+  </tbody></table></div>
+  <h3 style="margin-top:28px">Final palette, with contrast measured live on this page</h3>
+  <div class="grid" id="swatches" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin-top:10px"></div>
+  <div class="card" style="margin-top:16px"><b>Rules.</b> Contrast is measured against Paper #F3EEE4, the app's ground. Every text pairing passes WCAG AA (4.5:1) in light and dark themes, measured in the browser on 16 Dec 2026: secondary text #585F69 on paper, ink blue on its tint, sage green on its tint, amber and red on theirs; paper text on the ink-blue entry measures 10.8:1. Sage #7FB39A is a fill only and never text. Amber and red are reserved for warnings and errors and are never decorative. Status never relies on colour alone: every status carries an icon and a word. No gradients and no shadows on working surfaces. The dark theme is “night desk”: ink #13161B ground with paper-coloured text, defined per token in <code>app.css</code>.</div>
+</div></section>
+
+<section class="band alt" id="type"><div class="wrap">
+  <h2>Type: a book serif for the voice, a clear sans for the facts</h2>
+  <div class="grid g2" style="margin-bottom:14px">
+    <div class="card"><p class="spec ar" dir="rtl" lang="ar" style="font-family:'Noto Naskh Arabic',serif;font-weight:700">سجلّي الطبي</p><p><b>Noto Naskh Arabic — the voice (v3).</b> Naskh is the hand Arabic books and records have been written in for a thousand years; it makes سجلك read as <em>a record you keep</em>. Used only for titles, section heads and the next-step question, at 19px and up, weight 700, line height 1.5. Amiri was considered and rejected: its tall ascenders and flourishes crowd a phone screen.</p></div>
+    <div class="card"><p class="spec" style="font-family:Newsreader,Georgia,serif;font-weight:500">My medical record</p><p><b>Newsreader — the Latin partner (v3).</b> A screen-drawn editorial serif with optical sizes; at display size it is calm rather than literary and matches Naskh's stroke contrast. Weight 500, tracking −0.012em. Serif never carries data, controls or body text.</p></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><p class="spec ar" dir="rtl" lang="ar">سجلك ١٢٣</p><p><b>IBM Plex Sans Arabic</b> — open counters, a true Naskh-influenced rhythm without calligraphic flourish, matched weights to Plex Latin, and good hinting at 13–16px. Noto Sans Arabic was close but narrower and less warm at heading sizes.</p></div>
+    <div class="card"><p class="spec">Aa 6.4%</p><p><b>Inter</b> — tall x-height, tabular figures (<code>tnum</code>) for doses and lab values, clear 1/l/I. Chosen over Plex Latin for numeral legibility in dense medical data.</p></div>
+  </div>
+  <div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Role</th><th>Size / line</th><th>Weight</th><th>Use</th></tr></thead><tbody>
+    <tr><td>Display (serif)</td><td>30–46 / 1.05</td><td>500 Latin · 700 Arabic</td><td>Onboarding, splash wordmark, the home day number</td></tr>
+    <tr><td>Heading (serif)</td><td>19–30 / 1.15 (1.5 Arabic)</td><td>500–600 Latin · 700 Arabic</td><td>Screen titles, next-step question</td></tr>
+    <tr><td>Section (serif)</td><td>19 / 1.3</td><td>500 Latin · 700 Arabic</td><td>Section heads, ruled with an ink hairline</td></tr>
+    <tr><td>Body</td><td>16 / 1.5</td><td>400–600</td><td>All reading text; never below 13</td></tr>
+    <tr><td>Medical data</td><td>19–40 / 1</td><td>650, tabular</td><td>Unit in Secondary 12px on the same baseline</td></tr>
+    <tr><td>Label / caption</td><td>13 / 1.4</td><td>500–600</td><td>Meta lines, sources, dates</td></tr>
+    <tr><td>Button</td><td>16 / 1</td><td>700</td><td>52px tall primary, 40px small</td></tr>
+    <tr><td>Error</td><td>14 / 1.4</td><td>500 + icon</td><td>Below the field, linked by aria-describedby</td></tr>
+  </tbody></table></div>
+  <p>Text scales with the in-app setting (100%, 115%, 130%) on top of the system setting. Arabic copy was written in Modern Standard Arabic first and not translated from English; numerals default to Latin digits for medical precision, with Arabic-Indic digits one tap away.</p>
+  <h3>Art direction history</h3><p class="small">Version 3 (The Record Book) moves headings to Noto Naskh Arabic and Newsreader. The version 2 rules below still apply to the sans-serif data and interface layer.</p><h3>Version 2 rules (December 2026 design review)</h3>
+  <ul>
+    <li><b>Large titles on tab roots.</b> Home, Records, Medicines, Care and Family open with a 27px title (25px Arabic). Screens with a back button keep the compact 19px title, so depth is visible from type alone.</li>
+    <li><b>Optical tracking, Latin only.</b> English headings tighten as they grow (−0.022em on titles, −0.012em on section heads) and use Inter's single-storey "a" (cv11) for a softer voice. Arabic is never letter-spaced; it gets more line height (1.35–1.4 on headings) instead.</li>
+    <li><b>One medical figure.</b> Every measurement is set as a 19px tabular figure with its unit in 12px on the same baseline (130/81 mmHg), aligned to the row's trailing edge in both directions.</li>
+    <li><b>Medicine rows.</b> Name alone on the first line; strength (in ink) and the prescription's instructions beneath. Dose times never break.</li>
+    <li><b>Balanced breaks.</b> Headings use balanced wrapping and paragraphs avoid single-word last lines.</li>
+    <li><b>Everything scales.</b> Meta lines, captions, units and dose details now follow the in-app text size too, not only body text.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="a11y"><div class="wrap">
+  <h2>Accessibility: built in, audited, not yet tested with people</h2>
+  <p class="lead">WCAG 2.2 AA is the target. What is implemented is listed here; what is verified is in the QA section, and it is not the same list.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Seeing</h3><p>Semantic headings and landmarks, labelled icon buttons, live announcements on screen change, four text sizes up to 150%, high-contrast mode rebuilt for the Record Book palette (near-black ink, 2px borders, underlined links), dark theme, charts described in words, “Listen” read-aloud on records, labs and medicines.</p></div>
+    <div class="card"><h3>Hearing</h3><p>No information is audio-only. Reminders have a visual banner option, vibration and sound are separate switches.</p></div>
+    <div class="card"><h3>Moving</h3><p>44–56px targets, no gesture-only actions, a messages-with-Undo rule (they never time out), full keyboard path with a focus ring that changes colour on dark cards.</p></div>
+    <div class="card"><h3>Thinking and reading</h3><p>Comfortable reading switch (WCAG 1.4.12 line and word spacing, plain headings; Arabic gets spacing but never letter-spacing). Simplified home that keeps only the next step, medicines and next appointment, with a visible way back.</p></div>
+    <div class="card"><h3>Older adults</h3><p>Large next-action card, few words per line, no jargon, caregiver roles for a trusted helper, display options offered on the very first screen.</p></div>
+    <div class="card"><h3>Dignity</h3><p>No one is asked about a disability or a diagnosis to get any option. Options are named for what they do, not for who “needs” them, and one button resets them all.</p></div>
+  </div>
+  <h3 style="margin-top:28px">December 2026 audit: what was checked, and how</h3>
+  <table class="stack"><thead><tr><th>Check</th><th>Method</th><th>Result</th></tr></thead><tbody>
+    <tr><td>Focus ring on the dark “next step” card</td><td>Real Tab key presses in a browser</td><td>Was invisible (ink on ink). Fixed: paper-coloured ring, 3px offset.</td></tr>
+    <tr><td>Messages with Undo (WCAG 2.2.1)</td><td>Marked a dose taken, waited 8 s</td><td>Used to vanish after 5 s. Fixed: stays until closed, with a labelled close button.</td></tr>
+    <tr><td>Charts for screen readers</td><td>DOM check on 46 screens</td><td>Two charts exposed raw graphics. Fixed: hidden graphics, full text description (range, latest value, unit).</td></tr>
+    <tr><td>Reflow at 320px with 150% text, high contrast, reading and simplified on</td><td>Script over 46 screens, Arabic and English</td><td>One status tag ran off-screen. Fixed: tags wrap.</td></tr>
+    <tr><td>Text contrast, high-contrast mode</td><td>Computed colours, 10 screens, light and dark</td><td>All text ≥ 4.5:1 in both; in light, everything but two avatar initials ≥ 7:1. Notification badge failed in dark (1.6:1). Fixed.</td></tr>
+    <tr><td>Display panel by keyboard only</td><td>Enter, Tab, Space</td><td>Opens as a dialog, focus stays on the chosen option, changes apply at once.</td></tr>
+  </tbody></table></div>
+  <p class="lead" style="margin-top:18px"><b>Not done, so not claimed:</b> no testing with VoiceOver, TalkBack or NVDA; no testing on real phones; no sessions with disabled people or older adults; no new competitor research in this round. These are the next steps before any launch, and the automated checks above do not replace them.</p>
+</div></section>
+
+<section class="band alt" id="people"><div class="wrap">
+  <h2>Personas: designed for 16, 45 and 80 at once</h2>
+  <p class="lead">Proto-personas built from desk research and common regional patterns. They are hypotheses to test with real people, not research findings.</p>
+  <div class="grid g3" id="personas" style="margin-top:12px"></div>
+</div></section>
+
+<section class="band" id="ia"><div class="wrap">
+  <h2>Product: five tabs, every journey under three taps</h2>
+  <div class="grid g2">
+    <div>
+      <h3>Information architecture</h3>
+      <ul class="clean">
+        <li><b>Home</b> — next action · today’s medicines · next appointment · measurements · recent records · assistant → Health overview, Insights, Profile, Notifications, Search</li>
+        <li><b>Records</b> — timeline with search, filters and sort → record detail, labs, lab detail, medical history, upload, share</li>
+        <li><b>Medicines</b> — today’s schedule · active list → scanner, scan result, add, detail, reminders, weekly schedule, statistics, prescriptions (store and share, never order)</li>
+        <li><b>Care</b> — doctor directory → profile, booking, appointments, appointment detail, reschedule/cancel · past visits · clinical pharmacist (a provider, not a shop)</li>
+        <li><b>Family</b> — members → switch profile, permissions, add member</li>
+        <li><b>Outside the tabs</b> — onboarding (splash, welcome + language, intro, phone, OTP, secure sign-in, setup, login), assistant, privacy, settings, help</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Core journeys in the prototype</h3>
+      <div class="scroll"><table class="stack"><thead><tr><th>Task</th><th>Path</th><th>Taps</th></tr></thead><tbody>
+        <tr><td>Confirm a dose</td><td>Home → Taken</td><td>1</td></tr>
+        <tr><td>Read a lab result</td><td>Home → View results → result</td><td>2</td></tr>
+        <tr><td>Book an appointment</td><td>Care → doctor → Book → day, time → Confirm</td><td>5</td></tr>
+        <tr><td>Scan a medicine</td><td>Home → Scan → photo → Confirm → Add</td><td>4 + typing</td></tr>
+        <tr><td>Share a record</td><td>Records → item → Share → Share</td><td>3</td></tr>
+        <tr><td>Check a parent’s medicines</td><td>Avatar → Salma → Medicines</td><td>3</td></tr>
+        <tr><td>Revoke access</td><td>Profile → Privacy → Revoke → confirm</td><td>4</td></tr>
+        <tr><td>Create an account</td><td>Get started → 3 intro → phone → code → sign-in → name</td><td>≈8</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+  <h3 style="margin-top:24px">Requirements we held ourselves to</h3>
+  <div class="grid g3">
+    <div class="card"><b>Never invent clinical content.</b> Instructions are copied from (fictional) prescriptions; reference ranges come from the lab; general vital-sign references cite their source and say they are not personal targets.</div>
+    <div class="card"><b>No universal health score.</b> Each measurement stands alone with value, unit, time and source.</div>
+    <div class="card"><b>Permissions are enforced in the UI.</b> A caregiver viewing Salma sees medicines and appointments; records and labs show a locked state with “Request access”.</div>
+  </div>
+</div></section>
+
+<section class="band alt" id="redesign"><div class="wrap">
+  <h2>Redesign, December 2026: a health record, not a shop</h2>
+  <p class="lead">Pharmacy commerce is gone. SAJILAK keeps, explains and reminds; it never sells, orders or delivers. Medication management got deeper instead: a weekly schedule, a refill reminder you resolve yourself, and prescriptions you store and share read-only.</p>
+
+  <h3>What was removed, and what replaced it</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Removed</th><th>Replaced by</th></tr></thead><tbody>
+    <tr><td>Pharmacies list with stock, availability requests, pickup or delivery choice</td><td>Nothing. The Care tab became <b>Appointments</b>: my appointments, past visits, the clinical pharmacist (a provider), find a doctor.</td></tr>
+    <tr><td>“Send a prescription to a pharmacy”</td><td>“Share a prescription”: a read-only copy to a chosen doctor, the clinical pharmacist or a caregiver, expiring after 7 days (simulated).</td></tr>
+    <tr><td>Refill card: “Find a pharmacy”</td><td>“I got a new pack”: you enter the pack size and the count updates, with Undo.</td></tr>
+    <tr><td>Medicines menu: “Find it at a pharmacy”</td><td>“Weekly schedule”: every dose for 7 days by time, with today’s taken, skipped and missed marks.</td></tr>
+  </tbody></table></div>
+
+  <h3>Information architecture: seven pillars, five tabs</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Pillar</th><th>Where it lives</th></tr></thead><tbody>
+    <tr><td>A · My Health</td><td>Tab 1 “صحتي / My health”: one next action, today’s doses, next appointment, vitals</td></tr>
+    <tr><td>B · My Health Records</td><td>Tab 2 with a section index: medical history, allergies, vaccinations, labs, prescriptions, documents, then the timeline</td></tr>
+    <tr><td>C · Medications</td><td>Tab 3: today, list, scan, add, detail, reminders, weekly schedule, adherence, prescriptions</td></tr>
+    <tr><td>D · Appointments &amp; Providers</td><td>Tab 4 “المواعيد / Appointments”: appointments, past visits, doctors, clinical pharmacist</td></tr>
+    <tr><td>E · Family Health</td><td>Tab 5: each person has a separate profile page showing only what they agreed to share</td></tr>
+    <tr><td>F · AI Assistant</td><td>Reached from Home and records; answers are marked as AI, never as clinical records</td></tr>
+    <tr><td>G · Profile &amp; Settings</td><td>From the avatar: display &amp; accessibility, privacy, notifications, replay the opening</td></tr>
+  </tbody></table></div>
+
+  <h3>New screens and states in this round</h3>
+  <ul><li><b>Accessibility step in onboarding</b> after profile setup: text size, contrast, motion, reading comfort, simplified home. No question asks about disability or health.</li>
+  <li><b>Family member profile</b> (<code>#person-f3</code>): shared and not-shared areas shown with icon and word, today’s doses, next appointment, important information only if records are shared.</li>
+  <li><b>Weekly medication schedule</b> (<code>#schedule</code>), with an empty state that leads to “Add a medicine”.</li>
+  <li><b>Offline state</b>: an information banner, not an error; the record stays readable from the device.</li>
+  <li><b>Direct entry</b> to allergies and vaccinations (<code>#history-allergies</code>, <code>#history-vaccines</code>) with the heading focused.</li></ul>
+
+  <h3>Opening sequence “Entries”</h3>
+  <p>Two concepts were considered. <b>A · “Ink”</b>: the mark is written as one pen stroke on ruled paper. Rejected: the bars of the mark are not a single stroke, so faking one would change the logo. <b>B · “Entries”</b> (chosen): three record entries rise like lines being added to a file, then the cradle line of س draws under them and closes the letter. It builds the real mark from its real parts, so the animation explains the logo.</p>
+  <div class="opening-demo" aria-label="Opening preview"><iframe title="SAJILAK opening sequence, live" src="index.html#splash" loading="lazy"></iframe><button type="button" onclick="this.previousElementSibling.src='index.html?r='+Date.now()+'#splash'">Replay</button></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Frame</th><th>Time</th><th>What happens</th><th>Easing</th></tr></thead><tbody>
+    <tr><td>1 · Arrival</td><td>0–0.20 s</td><td>Navy ruled page fades in</td><td>ease-out</td></tr>
+    <tr><td>2 · Symbol formation</td><td>0.15–1.04 s</td><td>Three entries rise from their baseline, 80 ms apart; the cradle line draws right to left</td><td>cubic-bezier(.2,.8,.2,1); draw (.65,0,.35,1)</td></tr>
+    <tr><td>3 · Brand reveal</td><td>0.95–1.55 s</td><td>“سجلك” rises 8 px; “SAJILAK” settles from wide tracking to 0.32 em</td><td>cubic-bezier(.2,.8,.2,1)</td></tr>
+    <tr><td>4 · Tagline</td><td>1.35–1.75 s</td><td>“كل تفاصيل صحتك، مترابطة.” over “Every part of your health, connected.”</td><td>ease-out</td></tr>
+    <tr><td>5 · Transition</td><td>2.08–2.30 s</td><td>Content fades and lifts 6 px; Welcome or Home appears</td><td>ease</td></tr>
+  </tbody></table></div>
+  <p><b>Never delays access:</b> a Skip button is visible from 0.6 s, and a tap anywhere skips. Deep links bypass it. <b>Reduced motion</b> (system setting or the in-app toggle): the finished composition appears with a single 0.2 s fade, no movement, and leaves after 1.2 s. It plays on each cold launch and can be replayed from Settings.</p>
+
+  <h3>Logo system</h3>
+  <p>The mark is unchanged in geometry: three ascending entries (records added over time, the last in sage as “the newest”) resting on the cradle of س, whose open curve also reads as the lower turn of a Latin S. No hearts, crosses, ECG lines, shields or gradients.</p>
+  <ul><li><b>Clear space</b>: the height of one entry bar (5/48 of the mark) on every side.</li>
+  <li><b>Minimum size</b>: 16 px digital (favicon) with the sage bar switched to the ink colour; 24 px for the two-colour mark; 8 mm print.</li>
+  <li><b>Lockups</b>: Arabic (mark + سجلك), English (mark + SAJILAK, tracked 0.32 em), bilingual (mark, سجلك, SAJILAK stacked, as in the opening).</li>
+  <li><b>App icon</b>: paper mark on navy #1F3A5F, sage newest entry #93CDB1, no text.</li></ul>
+  <p class="muted">Not done: no motion testing with people, no device or screen-reader testing of the opening, and no icon production at platform sizes. Designed and checked in a browser only.</p>
+
+  <h3>Competitor check, December 2026 (official pages read)</h3>
+  <p>Only what the vendor’s own page said counts as “verified”. Everything else in the older matrix below is from prior knowledge and is marked “Known”. Several sites refused automated reading (Doctolib, Electronic Health Solutions for Jordan’s Hakeem); nothing about them is claimed.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Product</th><th>Verified on official pages</th><th>Not found / not verified</th><th>What SAJILAK takes from it (not copied)</th></tr></thead><tbody>
+    <tr><td>Apple Health</td><td>Medical-record sync; labs synced or entered; device-only encryption with passcode/biometrics (apple.com/health)</td><td>Medication feature details, caregiver access</td><td>Records belong on the person’s device first</td></tr>
+    <tr><td>Epic MyChart</td><td>Results, messaging, scheduling, proxy access for family, access log, passkeys and biometrics (mychart.org/Features)</td><td>Accessibility statement</td><td>A visible “who saw my record” log; family managed from one account</td></tr>
+    <tr><td>NHS App</td><td>13+, GP-registered; family and carer access set up by the surgery; repeat prescriptions sent to a chosen pharmacy (nhs.uk/nhs-app)</td><td>App-specific accessibility statement</td><td>Proxy access must be granted, not assumed; age rules for teens</td></tr>
+    <tr><td>Medisafe</td><td>Reminders, US-only interaction warnings, refill reminders, family pillboxes, PDF report for a clinician; store page lists no accessibility features (App Store)</td><td>Sign-in, appointments</td><td>Adherence report to share; refill as a reminder, not a sale</td></tr>
+    <tr><td>MyTherapy</td><td>Taken/skipped log with notes, refill and appointment reminders, measurements, share plan with a doctor by one-time code (mytherapyapp.com)</td><td>Caregiver access, accessibility</td><td>Every dose logged as taken or skipped, never silently</td></tr>
+    <tr><td>Patients Know Best</td><td>Patient-held record; granular sharing with GP, carers, next of kin; clinician-access log; free to patients (patientsknowbest.com)</td><td>Languages, formal proxy</td><td>Consent by scope, revocable, with an access log</td></tr>
+    <tr><td>Sehhaty (Saudi MoH)</td><td>The ministry’s app page is an image only; the apps overview lists records, immunisations, prescriptions, appointments without naming Sehhaty (moh.gov.sa)</td><td>Sehhaty-specific features</td><td>Arabic-first government expectations; nothing specific claimed</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="band alt" id="arch"><div class="wrap">
+  <h2>Architecture: today’s prototype and the production path</h2>
+  <div class="grid g2">
+    <div class="card"><span class="tag g">Built now</span><h3 style="margin-top:8px">Prototype</h3><ul>
+      <li>Vanilla JavaScript single-page app, hash routing, no build step (three files: <code>app.js</code>, <code>data.js</code>, <code>app.css</code>).</li>
+      <li>State in memory plus <code>localStorage</code> for preferences, dose confirmations, uploads metadata, shares, bookings.</li>
+      <li>Design tokens as CSS custom properties with <code>light-dark()</code>; RTL via logical properties and <code>dir</code>.</li>
+      <li>Claude capabilities where the viewer grants them: <code>sample</code> for the assistant and pack reading, <code>tts</code> for read-aloud, <code>dictation</code> for voice input. Each degrades to a labelled fallback.</li>
+    </ul></div>
+    <div class="card"><span class="tag a">Proposed</span><h3 style="margin-top:8px">Production</h3><ul>
+      <li>Mobile: React Native (Expo) sharing tokens and copy with a web app; native passkeys, biometrics, push and camera.</li>
+      <li>Backend: a FHIR R4 server (e.g. HAPI FHIR or Medplum) behind an API gateway; Postgres; encrypted object storage for documents.</li>
+      <li>Identity: OIDC with passkeys (WebAuthn), step-up verification before real records, national ID e-KYC where regulation allows.</li>
+      <li>Consent as FHIR <code>Consent</code>, access as <code>AuditEvent</code>; role-based and attribute-based authorisation on every read.</li>
+      <li>AI: Claude via API with retrieval over the patient’s own FHIR bundle, citation enforcement, red-flag escalation, no free-form clinical advice.</li>
+    </ul></div>
+  </div>
+  <div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>App concept</th><th>FHIR resource</th><th>Source label shown</th></tr></thead><tbody>
+    <tr><td>Profile, family member</td><td>Patient, RelatedPerson</td><td>—</td></tr><tr><td>Guardian / caregiver roles</td><td>Consent, RelatedPerson.relationship</td><td>“You are Yousef’s guardian”</td></tr>
+    <tr><td>Visit</td><td>Encounter + DocumentReference</td><td>From provider</td></tr><tr><td>Diagnosis</td><td>Condition (asserter = Practitioner)</td><td>Documented by Dr …</td></tr>
+    <tr><td>Lab result</td><td>Observation + DiagnosticReport (referenceRange)</td><td>From provider · lab range</td></tr><tr><td>Prescription / medicine</td><td>MedicationRequest, MedicationStatement</td><td>From a prescription / user-entered</td></tr>
+    <tr><td>Dose confirmation</td><td>MedicationAdministration (patient-reported)</td><td>Based on what you confirmed</td></tr><tr><td>Appointment</td><td>Appointment, Slot, Schedule</td><td>Demo slots until connected</td></tr>
+    <tr><td>Uploaded document</td><td>DocumentReference (author = patient)</td><td>User-uploaded</td></tr><tr><td>Who looked</td><td>AuditEvent</td><td>Access history</td></tr>
+  </tbody></table></div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><b>Security controls</b><p>TLS 1.3, encryption at rest, short sessions with refresh rotation, device binding, rate-limited OTP, least-privilege service accounts, data minimisation (no medical data at sign-up).</p></div>
+    <div class="card"><b>Integrations to build</b><p>Hospital and clinic EHRs (FHIR / HL7v2 adapters), national HIEs, lab LIS, e-prescribing records (read-only), appointment systems, a licensed medicines database, SMS and push providers.</p></div>
+    <div class="card"><b>Regulatory work</b><p>Jordan’s Personal Data Protection Law (2023), host-country health data rules, and medical-device assessment for any AI feature before launch. Legal review required; not done here.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="system"><div class="wrap">
+  <h2>Design system: tokens and components in code</h2>
+  <p class="lead">The system lives in <code>app.css</code> as tokens and component classes; every screen in the app is assembled from them.</p>
+  <div class="grid g2">
+    <div class="scroll"><table class="stack"><thead><tr><th>Token</th><th>Value</th></tr></thead><tbody>
+      <tr><td>Radius lg / md / sm</td><td>22 / 16 / 12 px</td></tr><tr><td>Spacing scale</td><td>4 · 8 · 10 · 12 · 14 · 16 · 22 px</td></tr>
+      <tr><td>Touch target</td><td>44 min, 52 primary</td></tr><tr><td>Screen gutter</td><td>16 px</td></tr>
+      <tr><td>Shadow</td><td>1/2 + 6/18 at 6% ink</td></tr><tr><td>Motion</td><td>200 ms fades; all off with Reduce motion</td></tr>
+      <tr><td>Text scale</td><td>--fs 1 · 1.15 · 1.3</td></tr><tr><td>Themes</td><td>light, dark, high contrast</td></tr>
+    </tbody></table></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Component</th><th>States and rules</th></tr></thead><tbody>
+      <tr><td>Button (primary, ghost, text, danger, small)</td><td>hover, focus ring 3px, disabled 45%</td></tr>
+      <tr><td>Next-action card</td><td>dose, labs, appointment, refill, empty</td></tr>
+      <tr><td>List row</td><td>icon tile, title, meta, end slot, chevron mirrors in RTL</td></tr>
+      <tr><td>Status pill</td><td>icon + word + colour, never colour alone</td></tr>
+      <tr><td>Dose row</td><td>upcoming, overdue, snoozed, taken, skipped; wraps under 400px</td></tr>
+      <tr><td>Inputs, OTP, switch, segmented</td><td>label above, error below, aria-invalid</td></tr>
+      <tr><td>Bottom sheet, toast with undo</td><td>focus moves in, Esc closes, focus returns</td></tr>
+      <tr><td>Charts, range bar, adherence bars</td><td>mirrored in RTL, text alternative on every chart</td></tr>
+      <tr><td>Empty, locked, loading (skeleton), error</td><td>each with a next step</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="card" style="margin-top:16px"><b>Figma.</b> A Figma file was not created in this session: the Figma connector needs to be authorised first. The coded system is the source of truth; it can be pushed to Figma once that connection is authorised.</div>
+</div></section>
+
+<section class="band alt" id="qa"><div class="wrap">
+  <h2>QA and status: what is real, simulated, tested and missing</h2>
+  <div class="scroll"><table class="stack status"><thead><tr><th>Area</th><th>Status</th><th>Detail</th></tr></thead><tbody id="status"></tbody></table></div>
+  <h3 style="margin-top:28px">Tests run on this build</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Test</th><th>Result</th><th>How</th></tr></thead><tbody id="tests"></tbody></table></div>
+  <h3 style="margin-top:28px">Heuristic review (simulated, not user testing)</h3>
+  <p>A single expert walk-through against Nielsen’s heuristics and WCAG 2.2, done by the same team that built it. Treat it as a checklist, not as evidence of usability.</p>
+  <ul class="clean" id="heur"></ul>
+  <h3 style="margin-top:28px">Still needed before anyone relies on it</h3>
+  <ol>
+    <li>Moderated usability tests with 5–8 people per persona group, including screen-reader users and adults over 70, in Arabic and English.</li>
+    <li>Native apps with real passkeys, biometrics, push notifications and camera; a backend with real identity verification.</li>
+    <li>Provider, lab and appointment integrations, and a licensed medicines database.</li>
+    <li>Clinical safety review of every message, a privacy impact assessment, penetration test, and legal review.</li>
+    <li>A full automated accessibility audit (axe) plus manual VoiceOver, TalkBack and switch-access testing on devices.</li>
+  </ol>
+</div></section>
+
+<footer class="band"><div class="wrap">SAJILAK | سجلك — prototype brand and product book. All people, clinics, results and prescriptions shown anywhere in this project are fictional. <a href="index.html">Open the app</a>.</div></footer>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const comp = [
+ ['Apple Health','Global (iOS)','PHR / aggregator','Health Records via FHIR from supported US/UK/CA providers; strong privacy story; medications log with reminders','iOS only; little family delegation; records limited to supported institutions','Known'],
+ ['MyChart (Epic)','US mainly','Hospital portal','Results, messaging, booking, proxy access for children and adults','Tied to one health system per login; dense IA; proxy setup buried','Known'],
+ ['NHS App','UK','National portal','GP record, repeat prescriptions, booking, proxy access','UK only; GP-centric; English-first','Known'],
+ ['Medisafe','Global','Medication adherence','Reminders, Medfriend caregiver alerts, interaction checks (US)','Not connected to the clinical record; manual entry','Known'],
+ ['Google Health Connect','Global (Android)','Data platform','On-device hub for fitness and health data; medical records API in development','Infrastructure, not a consumer experience','Known / Verify for records'],
+ ['Samsung Health','Global','Wellness','Vitals, sleep, activity, medication reminders on newer versions','Wellness-first; limited clinical records','Verify'],
+ ['Fitbit / Google','Global','Wearable','Heart rate, SpO₂, ECG on some devices','Device-led; little clinical context','Known'],
+ ['Microsoft HealthVault','Global','PHR (closed 2019)','Early consumer PHR with device and provider import','Shut down: shows consumer PHR needs daily value, not just storage','Known'],
+ ['Patients Know Best','UK / EU','Patient-controlled record','Patient owns and shares the record; used by NHS trusts','Clinical, utilitarian UI','Known'],
+ ['CommonHealth','US (Android)','PHR','Open-source, nonprofit; pulls FHIR records to Android','Small scope; US-centric','Verify'],
+ ['Doctolib','France / Germany / Italy','Booking + teleconsult','Fast booking, reminders, document sharing','Booking-centred; record is secondary','Known'],
+ ['Zocdoc','US','Doctor booking','Real availability, insurance filters, reviews','Booking only','Known'],
+ ['Practo','India / SE Asia','Booking + records','Booking, teleconsult, records, pharmacy links','Busy, ad-like UI','Known'],
+ ['Vezeeta','Egypt / KSA / Jordan / more','Booking','Arabic doctor booking with prices and reviews','No personal record continuity','Known'],
+ ['Okadoc','UAE / GCC','Booking','Instant booking with clinics in the Gulf','Booking only','Verify'],
+ ['Altibbi','Jordan / MENA','Telehealth + content','Large Arabic medical Q&A library, teleconsultation','Content-first; not a family record','Known'],
+ ['Sehhaty','Saudi Arabia','National app','MoH appointments, vaccine records, sick leave, family members','Government-service feel; Saudi only','Known'],
+ ['Malaffi','Abu Dhabi','HIE patient access','Region-wide record exchange with patient-facing access','Emirate-specific','Verify'],
+ ['Hakeem','Jordan','National EHR programme','Public-hospital EHR rollout; foundation for patient access','Patient-facing features limited / verify','Verify'],
+ ['Kaiser Permanente app','US','Integrated portal','Records, pharmacy refills, video visits in one system','Single-network','Known'],
+ ['Oracle Health portal','US / global','Hospital portal','Results and messaging for Oracle (Cerner) sites','Varies by hospital; dated patterns','Verify'],
+ ['MyTherapy','EU / global','Medication adherence','Free reminders, symptom and measurement diary, clear statistics','No provider data','Known'],
+ ['CareClinic','Global','Self-tracking','Meds, symptoms, care plans, caregiver sharing','Dense, feature-heavy UI','Verify'],
+ ['Amazon Pharmacy / PillPack','US','Pharmacy','Pre-sorted dose packs, refills, delivery','US only; pharmacy-centred','Known'],
+ ['Tata 1mg','India','Pharmacy + labs','Medicine ordering, lab bookings, medicine information','Commerce-led','Known'],
+ ['GoodRx','US','Medication prices','Price comparison and coupons','Prices, not care','Known'],
+ ['Teladoc Health','US / global','Virtual care','Large telehealth network, chronic care programmes','Service, not a personal record','Known'],
+ ['Livi / Kry','Europe','Virtual care','Video GP with prescriptions','Visit-centric','Known'],
+ ['Ada Health','Global','Symptom assessment','Guided symptom assessment, many languages','Assessment only; regulatory positioning','Known'],
+ ['K Health','US','AI + clinicians','AI intake combined with clinician chat','US only','Verify'],
+ ['Babylon Health','UK / global (collapsed 2023)','AI triage + care','Early AI triage, ambitious scope','Collapse shows the risk of over-claiming AI','Known'],
+ ['Mango Health','US (closed)','Gamified adherence','Rewards for adherence','Closed: gamification alone did not sustain','Known']
+];
+document.getElementById('comp').innerHTML = comp.map(r => `<tr>${r.map((c, i) => `<td>${i === 5 ? `<span class="tag ${/Verify/.test(c) ? 'a' : 'g'}">${esc(c)}</span>` : i === 0 ? `<b>${esc(c)}</b>` : esc(c)}</td>`).join('')}</tr>`).join('');
+
+const concepts = [
+ ['Folio S', 'Two offset pages fold into a Latin S.', '<path d="M34 10H18a7 7 0 0 0 0 14h12a7 7 0 0 1 0 14H14" fill="none" stroke="#1F3A5F" stroke-width="5" stroke-linecap="round"/><rect x="31" y="7" width="8" height="6" rx="2" fill="#7FB39A"/>', 'Readable in English only; Arabic users lose the name in the mark.'],
+ ['Teeth & Cup', 'The letter س as three record “teeth” rising over time, resting in a cup that holds them.', '<use href="#mk"/>', 'Chosen: bilingual meaning, original, strong at 16px, the turquoise tooth gives “today” a place.', 1],
+ ['Keyhole record', 'A rounded document with a keyhole cut from its centre: privacy and control.', '<rect x="11" y="6" width="26" height="36" rx="6" fill="#1F3A5F"/><circle cx="24" cy="21" r="4.5" fill="#fff"/><path d="M22 24h4l1.5 9h-7z" fill="#fff"/>', 'Too close to generic security icons; feels like a password app.'],
+ ['Family orbit', 'Three nested arcs, a family around one person.', '<path d="M8 30a16 16 0 0 1 32 0M14 30a10 10 0 0 1 20 0M20 30a4 4 0 0 1 8 0" fill="none" stroke="#1F3A5F" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="36" r="3" fill="#7FB39A"/>', 'Warm, but reads as Wi-Fi at small sizes.'],
+ ['Index tab', 'A folder whose stepped tab draws the profile of the س teeth.', '<path d="M6 16h14l2-4h4l2 4h4l2-4h8v28H6z" fill="#1F3A5F"/><rect x="11" y="24" width="18" height="3" rx="1.5" fill="#fff"/><rect x="11" y="30" width="12" height="3" rx="1.5" fill="#fff"/>', 'Clear “records” meaning, but office-like and cold.'],
+ ['Continuum', 'One unbroken ribbon forming an S and an infinity loop: care that continues.', '<path d="M10 24c0-6 4-10 9-10 9 0 10 20 19 20 5 0 9-4 9-10s-4-10-9-10c-9 0-10 20-19 20-5 0-9-4-9-10z" fill="none" stroke="#1F3A5F" stroke-width="4" transform="translate(-4 0) scale(.92)"/>', 'Elegant but abstract; resembles many finance marks.']
+];
+document.getElementById('concepts').innerHTML = concepts.map((c, i) => `<div class="card ${c[4] ? 'chosen' : ''}"><div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true">${c[2]}</svg></div><h3>${i + 1}. ${c[0]} ${c[4] ? '<span class="tag">Chosen</span>' : ''}</h3><p class="small">${c[1]}</p><p class="small" style="color:var(--ink2)">${c[3]}</p></div>`).join('');
+
+const sw = [['Pen Ink', '#1F3A5F', 'Brand, primary actions, links'], ['Ink Blue (interactive)', '#3D6A9E', 'Charts, interactive highlights'], ['Sage', '#7FB39A', 'Progress, healthy marks (fill only)'], ['Deep Sage', '#2E6B52', 'Taken / in-range text'], ['Paper', '#F3EEE4', 'App ground'], ['Leaf', '#FBF8F2', 'Surfaces, entries'], ['Aged Paper', '#EEE7DA', 'Done states, secondary surfaces'], ['Hairline', '#DCD3C3', 'Rules and borders'], ['Ink', '#1B2430', 'Primary text, section rules'], ['Graphite', '#585F69', 'Secondary text'], ['Night Ink', '#141B26', 'Scanner surface'], ['Amber', '#8F4C00', 'Attention only'], ['Red', '#A3322A', 'Overdue, errors only']];
+const lum = h => { const v = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255).map(c => c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const rgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)).join(', ');
+document.getElementById('swatches').innerHTML = sw.map(s => { const w = cr(s[1], '#F3EEE4'), k = cr(s[1], '#1B2430'); const fg = w >= k ? '#FBF8F2' : '#1B2430';
+  return `<div class="sw"><div class="c" style="background:${s[1]};color:${fg}">${s[1]}</div><div class="m"><b>${s[0]}</b><br>RGB ${rgb(s[1])}<br>${s[2]}<br>vs paper <b>${w.toFixed(2)}:1</b> ${w >= 4.5 ? '<span class="tag g">AA text</span>' : w >= 3 ? '<span class="tag a">AA large/UI</span>' : '<span class="tag r">decor only</span>'}</div></div>`; }).join('');
+
+const personas = [
+ ['Layla, 42', 'Working parent, Amman', 'Type 2 diabetes; manages her son’s asthma and her mother’s medicines.', 'One place for three people’s medicines and appointments.'],
+ ['Salma, 74', 'Retired teacher', 'Hypertension and thyroid medicines; large text; prefers Arabic and voice.', 'Not to feel watched; to understand her own pills.'],
+ ['Yousef, 16 (future)', 'Student', 'Asthma; will take over his own record at 18.', 'Privacy from parents on some things; speed.'],
+ ['Omar, 45', 'Engineer, busy', 'Healthy; shares only appointments with his wife.', 'Low effort; control over what is shared.'],
+ ['Rami, 29', 'Low-vision, screen-reader user', 'Uses VoiceOver in Arabic and English.', 'Every control labelled; charts with text equivalents.'],
+ ['Huda, 58', 'Limited digital literacy', 'Uses WhatsApp daily but little else.', 'One clear next step; no jargon; undo.'],
+ ['Dr. Sami, 50', 'Endocrinologist', 'Sees patients with partial histories.', 'A consented, sourced summary before the visit.'],
+ ['Noor, 34', 'Clinical pharmacist', 'Runs medication reviews by referral.', 'Complete medicine lists with prescriber and dates.'],
+ ['Karim, 63', 'Caregiver for his wife after stroke', 'Limited dexterity on one side.', 'Big targets, no gestures, reminders he can trust.']
+];
+document.getElementById('personas').innerHTML = personas.map(p => `<div class="card"><h3>${p[0]}</h3><p class="small" style="color:var(--ink2);margin:0 0 6px">${p[1]}</p><p class="small" style="margin:0 0 6px">${p[2]}</p><p class="small" style="margin:0"><b>Needs:</b> ${p[3]}</p></div>`).join('');
+
+const status = [
+ ['Navigation, 40+ screens, ar/en, RTL/LTR', 'Implemented', 'All screens connected through five tabs and deep links.'],
+ ['Dose confirm, snooze, skip, undo, statistics', 'Implemented', 'Today is real (stored in browser); previous six days are demo history.'],
+ ['Records timeline, search, filter, sort, upload', 'Implemented', 'Uploads stay in the browser; image previews last for the session.'],
+ ['Booking, reschedule, cancel', 'Implemented, simulated', 'Slots are generated demo times, not real availability.'],
+ ['Family switching and permissions', 'Implemented', 'Scopes are enforced in the UI; guardian toggles persist.'],
+ ['AI assistant', 'Implemented where granted', 'Uses Claude via the page’s sample capability with safety rules; scripted fallback is labelled.'],
+ ['Pack scanner', 'Implemented where granted', 'Live camera is blocked in the artifact frame; photo upload read by Claude; demo pack always works.'],
+ ['Read aloud / dictation', 'Implemented where granted', 'Claude voice or browser speech; dictation only where offered.'],
+ ['Sign-up, OTP, passkey, biometrics', 'Simulated', 'No SMS sent (code 246810); passkey/biometric setup is simulated.'],
+ ['Pharmacist review, prescription sharing', 'Simulated', 'Requests and shares are stored locally and labelled as simulated. No ordering exists.'],
+ ['Provider and lab integrations', 'Not built', 'Requires partners and a backend.'],
+ ['Push notifications, offline sync', 'Not built', 'Requires native app.']
+];
+document.getElementById('status').innerHTML = status.map(s => `<tr><td><b>${s[0]}</b></td><td><span class="tag ${/Not/.test(s[1]) ? 'r' : /Simul|where/.test(s[1]) ? 'a' : 'g'}">${s[1]}</span></td><td>${s[2]}</td></tr>`).join('');
+const tests = [
+ ['Every route renders, Arabic and English (58 routes × 2 = 116 renders)', 'Passed', 'Scripted sweep in a browser: no script errors, no “undefined/NaN/null” text, no Arabic left in English mode.'],
+ ['No horizontal overflow at 320 px', 'Passed after fix', 'Scripted check of every element on every route at 320 px; the folded “later today” list and assistant chips overflowed and were fixed.'],
+ ['Keyboard: visible focus, sheet opens with focus inside, Esc closes', 'Passed', 'Real Tab key presses in the browser pane; scripted Esc check.'],
+ ['Language switch updates all copy', 'Passed after fix', 'Two lists (permissions, FAQ) kept the old language; fixed and re-tested.'],
+ ['Dose row layout on narrow phones', 'Passed after fix', 'Actions squeezed the medicine name; now wraps below 400 px.'],
+ ['Deep Tide retheme: text contrast of every token pair', 'Passed', 'Computed WCAG ratios for text tokens on white and ice blue in light and dark themes; two brief colours replaced for small text (see Colour).'],
+ ['Lab range marker for values far outside range', 'Passed after fix', 'Marker was pinned to the edge; scale now always contains the value.'],
+ ['Forms: phone, OTP, setup, upload, add medicine, availability, invite', 'Passed', 'Empty and invalid input show linked errors; valid input completes the flow.'],
+ ['Light, dark and system themes', 'Passed (visual spot-check)', 'Screenshots of key screens in both schemes.'],
+ ['Screen reader (VoiceOver / TalkBack / NVDA)', 'Not performed', 'Needs real devices and assistive-technology users.'],
+ ['Automated a11y audit (axe)', 'Not performed', 'Library not available in this environment.'],
+ ['Real users, task success, time on task', 'Not performed', 'Requires participants; nothing here is a user-testing result.'],
+ ['Camera, push, passkeys on devices', 'Not performed', 'Requires native builds.']
+];
+document.getElementById('tests').innerHTML = tests.map(s => `<tr><td>${s[0]}</td><td><span class="tag ${/Not/.test(s[1]) ? 'r' : /fix|spot/.test(s[1]) ? 'a' : 'g'}">${s[1]}</span></td><td>${s[2]}</td></tr>`).join('');
+const heur = ['Visibility of status: every dose and booking shows a state with icon and word; toasts confirm and offer undo.', 'Match with the real world: “Taken”, “Remind me later”, lab ranges labelled as the lab’s own.', 'User control: undo on doses, cancels and skips; every share revocable.', 'Error prevention: destructive actions confirmed; reading entry rejects impossible values.', 'Recognition over recall: quick actions and suggested assistant questions.', 'Risk found: the overdue-dose card could alarm older users. Mitigation: neutral wording “Did you take…?”, no red on the card.', 'Risk found: users may read AI text as medical advice. Mitigation: label on every AI message, a deep-teal AI notice on every conversation, emergency number shown.'];
+document.getElementById('heur').innerHTML = heur.map(h => `<li>${h}</li>`).join('');
+}
+</script>
+</body>
+</html>

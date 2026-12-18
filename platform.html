@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAJILAK — Accessibility platform: build log</title>
+<meta name="description" content="How SAJILAK was extended into an accessibility platform: audit, research, registry, agents, generative UI, sign language video center, testing — with honest status per phase.">
+<style>
+:root{--bg:#FFFFFF;--ink:#1A2433;--ink2:#4A5565;--navy:#0B2D5B;--blue:#2563EB;--teal:#0F766E;--line:#E3E6EA;--soft:#CDE9F2;--grey:#F7F8FA;--ok:#3B5A14;--okbg:#D6EBB4;--warn:#8A4B08;--warnbg:#FDF1DC;--err:#B42318;--errbg:#FDE7E4;font:16px/1.6 "Helvetica Neue",Helvetica,Arial,"Noto Sans Arabic",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#101820;--ink:#FFFFFF;--ink2:#B8C5D3;--navy:#CDE9F2;--blue:#7DB0FA;--teal:#2DD4BF;--line:#344454;--soft:#1F3A52;--grey:#172331;--ok:#D6EBB4;--okbg:#2A3A1E;--warn:#F5C26B;--warnbg:#3A2E1A;--err:#F59C92;--errbg:#3E2224;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}
+a{color:var(--blue);text-underline-offset:2px}a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--bg);padding:8px 12px;z-index:9}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);padding:16px 0}header .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.brand{font-weight:700;color:var(--navy)}.brand span{font-weight:500;color:var(--ink2)}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;color:var(--navy);margin:40px 0 8px;letter-spacing:-.01em}
+h2{font-size:26px;color:var(--navy);margin:56px 0 8px}h3{font-size:19px;color:var(--navy);margin:28px 0 6px}
+.ar{display:block;font-size:.62em;font-weight:500;color:var(--ink2);margin-top:6px;direction:rtl;text-align:left}
+.lead{font-size:18px;color:var(--ink2);max-width:760px}
+.label{font:700 12px/1.4 inherit;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.box{border-radius:14px;padding:16px 18px;margin-top:16px;background:var(--grey);border:1px solid var(--line)}
+.box.warn{background:var(--warnbg);border-color:transparent}.box b{color:var(--navy)}
+.scroll{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{text-align:start;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}th{background:var(--grey);color:var(--navy);font-weight:600}
+tr:last-child td{border-bottom:0}
+.st{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-weight:600;font-size:13px;white-space:nowrap;border:1.5px solid currentColor}
+.st.ok{background:var(--okbg);color:var(--ok)}.st.part{background:var(--warnbg);color:var(--warn)}.st.no{background:var(--errbg);color:var(--err)}
+code{font:13.5px ui-monospace,Menlo,Consolas,monospace;background:var(--grey);padding:1px 5px;border-radius:5px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}.flow span{padding:8px 12px;border-radius:10px;background:var(--soft);color:var(--navy);font-weight:600;font-size:14px}.flow i{font-style:normal;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px}.card b{color:var(--navy)}.card p{margin:6px 0 0;color:var(--ink2);font-size:14.5px}
+#research{margin-top:16px}#research h1{font-size:28px;margin-top:8px}#research h2{font-size:22px;margin-top:36px}#research h3{font-size:17px}#research li{margin:4px 0}#research a{word-break:break-all}
+details summary{cursor:pointer;font-weight:600;color:var(--navy);min-height:28px}
+footer{margin-top:64px;padding:28px 0 48px;border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><div class="brand"><span lang="ar">سجّلك</span> SAJILAK <span>· Accessibility platform build log</span></div><nav aria-label="Pages"><a href="index.html">Open the app</a> · <a href="theme.html">Colour system</a> · <a href="#research-h">Research</a></nav></div></header>
+<main id="main" class="wrap">
+<span class="label" style="display:block;margin-top:32px">Iteration v11 · 18 December 2026</span>
+<h1>The interface adapts to the person.<span class="ar" lang="ar">الواجهة تتكيّف مع الشخص.</span></h1>
+<p class="lead">SAJILAK is an existing health-records prototype with an accessibility layer. This iteration extended that application — it did not start a new one. Below is what was done in each of the eleven phases, which files changed, how it was tested, and what is still missing.</p>
+<div class="box warn"><b>Honest status.</b> Everything here runs in the prototype, and was checked with automated scripts in a desktop browser. Nothing has been tested with a screen reader, on a real phone, or with people who have the access needs this work is for. There are no real sign-language videos yet: the video center, player and review workflow are built and tested with a synthetic test clip, and the library correctly shows nothing until reviewed content exists. The app is not "fully accessible"; automated checks cannot establish that.</div>
+
+<h2 id="phases">Phases<span class="ar" lang="ar">المراحل</span></h2>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>Phase</th><th>What was done</th><th>Files · tech</th><th>Tested</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Audit of the existing app</td><td>Read the router, preference model, generative UI engine (<code>R.genui</code>, validator, renderer), onboarding and settings. Found and fixed a real bug: the onboarding “basic profile” screen added last iteration had overwritten the existing <em>Health profile</em> route (<code>R.profile</code>); it is now <code>#basics</code>.</td><td><code>app.js</code></td><td>Health profile and onboarding both open</td><td><span class="st ok">✓ Done</span></td></tr>
+<tr><td>2</td><td>Accessibility research &amp; gap analysis</td><td>A research agent (run in parallel) produced a sourced report: WCAG 2.2, ARIA, assistive tech and Arabic caveats, colour vision, dyslexia fonts vs spacing, older adults, sign language, 6+ reference products, a 24-row gap table and a roadmap.</td><td><code>research.md</code> · web search</td><td>Sources listed in the report; I did not re-verify each one</td><td><span class="st ok">✓ Done</span></td></tr>
+<tr><td>3</td><td>Skills, agents &amp; tools registry</td><td>Listed what this environment actually provides and what was used (below). Tools that are not available — e.g. axe-core, Node, a screen reader — are named as missing, not assumed.</td><td>this page</td><td>—</td><td><span class="st ok">✓ Done</span></td></tr>
+<tr><td>4</td><td>Design system</td><td>Extended the single SAJJELAK colour system with colour-vision profiles (Okabe–Ito-based hues), a glare-softening mode, text-spacing tokens (WCAG 1.4.12 values), font options, a reading-position highlight, and video-player, transcript and assistant components.</td><td><code>app.css</code></td><td>Contrast sweep, light &amp; dark, AR &amp; EN</td><td><span class="st part">◐ Partial</span> — no separate component library document</td></tr>
+<tr><td>5</td><td>Accessibility profile</td><td>Visual: size, font family (6), letter/word spacing, line &amp; paragraph spacing, contrast, colour-vision profile, glare, reduced motion. Reading: read-aloud with highlighted position, reading ruler, line highlight, simpler language (AI), speech speed. Audio: voice, speed, audio instructions, sound. Interaction: shortcuts, target size, simplified navigation, confirmation mode. Video: captions, sign videos, sign language, speed, transcript. Named profiles: save, switch, update, rename, delete, reset.</td><td><code>app.js</code> (<code>R.a11y</code>, <code>R.profiles</code>)</td><td>Toggles applied and persisted; profile save/switch</td><td><span class="st ok">✓ Done</span> · “brightness” is implemented as glare softening, not screen brightness</td></tr>
+<tr><td>6</td><td>Generative UI engine</td><td>Two layers. <b>Rule layer:</b> every preference becomes a data attribute that CSS and components respond to. <b>Generative layer:</b> the assistant turns a request into a plan built only from allow-listed components (Changes, Clarify, Read, NavMap, Fonts, Simplify) and schema-checked setting values. No generated code runs.</td><td><code>app.js</code> (<code>pxIntent</code>, <code>pxCheck</code>, <code>PXC</code>)</td><td>All 7 brief examples + Arabic + unknown input</td><td><span class="st ok">✓ Done</span></td></tr>
+<tr><td>7</td><td>Specialised agents</td><td>Eleven agents exist as code modules with clear duties (table below). They are deterministic; Claude is used only, when connected, to interpret wording and to simplify text.</td><td><code>app.js</code> (<code>PX_AGENTS</code>)</td><td>Each routed request names its agent</td><td><span class="st ok">✓ Done</span> · not autonomous AI agents</td></tr>
+<tr><td>8</td><td>Sign Language Video Center</td><td>Library (search, categories, bookmarks, per-sign-language), accessible player (72 px play, ±10 s, speed, captions, clickable transcript, full screen, optional interpreter window with position and size, keyboard keys, visual end notice), and a content manager with a two-person human review: interpreter → Deaf reviewer → approved → published. Publishing is blocked without both approvals; changed content requires a new review round.</td><td><code>app.js</code> · IndexedDB · WebVTT</td><td>Full workflow with a synthetic test clip</td><td><span class="st part">◐ Prototype</span> — no real videos; files stay in one browser; roles are typed, not authenticated</td></tr>
+<tr><td>9</td><td>AI assistant</td><td>Natural language (Arabic/English, typed or spoken where the browser supports it) → understand → clarify if ambiguous → agent → preview of changes → apply → confirm → undo. Never names or assumes a disability; the model reply is rejected if it does.</td><td><code>app.js</code> (<code>R.assist</code>)</td><td>Rules path fully; Claude path not available in my test browser</td><td><span class="st part">◐ Partial</span> — model path untested</td></tr>
+<tr><td>10</td><td>Accessibility testing</td><td>Automated, in the browser: text contrast on all new screens (AR/EN, light/dark, high contrast, 3 colour-vision profiles, glare mode); accessible name for every control; target size ≥ 24 px; duplicate IDs; keyboard shortcuts; player keys; form errors.</td><td><code>sweep.js</code> + inline scripts</td><td>Results below</td><td><span class="st part">◐ Partial</span> — no manual screen-reader or user testing</td></tr>
+<tr><td>11</td><td>Optimise &amp; deploy</td><td>Fonts load only when chosen; files stored locally; the private artifact was updated. No production deployment, server, authentication or sync exists.</td><td>artifact</td><td>Loads without console errors</td><td><span class="st part">◐ Partial</span></td></tr>
+</tbody></table></div>
+
+<h2 id="registry">Skill, agent &amp; tool registry<span class="ar" lang="ar">سجل المهارات والوكلاء والأدوات</span></h2>
+<p class="lead">What this development environment provides, and what this iteration actually used.</p>
+<div class="scroll"><table>
+<thead><tr><th>Capability</th><th>Available here</th><th>Used in this iteration</th></tr></thead>
+<tbody>
+<tr><td>Research</td><td>General-purpose agent with web search and fetch; UX Researcher and Trend Researcher agents</td><td>One general-purpose agent, in parallel with implementation, for phase 2</td></tr>
+<tr><td>Process skills</td><td>using-superpowers, brainstorming, writing-plans, verification-before-completion</td><td>using-superpowers (brainstorming skipped: the owner asked for decisions to be made independently)</td></tr>
+<tr><td>UI/UX &amp; accessibility skills</td><td>ui-ux-design-systems, design:accessibility-review, frontend-design, design-taste-frontend, impeccable</td><td>Not invoked this round</td></tr>
+<tr><td>Browser testing</td><td>Built-in browser pane (DOM, JavaScript, screenshots, viewport emulation)</td><td>All automated checks in phase 10</td></tr>
+<tr><td>Publishing</td><td>claude-artifacts server (private artifact)</td><td>Updated the private artifact</td></tr>
+<tr><td>AI model in the app</td><td>Claude runtime (<code>window.claude.use('sample' | 'tts' | 'dictation')</code>) when the page runs inside Claude</td><td>Wired for the assistant and text simplification; not present in my local test browser</td></tr>
+<tr><td>Design tools</td><td>Figma MCP (listed; requires sign-in)</td><td>Not used</td></tr>
+<tr><td>Not available</td><td>axe-core, Lighthouse, Node.js, a screen reader, real devices, participants</td><td>— named so nothing is assumed</td></tr>
+</tbody></table></div>
+
+<h2 id="agents">Agent architecture<span class="ar" lang="ar">بنية الوكلاء</span></h2>
+<div class="flow" aria-label="Request flow"><span>Request (typed or spoken)</span><i>→</i><span>Orchestrator: on-device rules</span><i>→</i><span>If no rule: Claude returns JSON</span><i>→</i><span>Schema &amp; allow-list check</span><i>→</i><span>Agent builds a plan</span><i>→</i><span>Preview</span><i>→</i><span>Apply / Undo</span></div>
+<div class="grid">
+<div class="card"><b>Orchestrator</b><p>Understands the request, asks when it is ambiguous (“Change the colours” → which kind?), picks the agent, keeps undo history.</p></div>
+<div class="card"><b>UX/UI</b><p>Size, theme, motion, contrast changes; checks the result stays inside the schema.</p></div>
+<div class="card"><b>Generative UI</b><p>Renders the plan only from allow-listed, escaped components.</p></div>
+<div class="card"><b>Reading (dyslexia)</b><p>Spacing, ruler, line highlight, read-aloud; offers font choice instead of assuming one font; simpler language with a numbers-must-survive check.</p></div>
+<div class="card"><b>Colour vision</b><p>Protan, deutan, tritan and monochrome profiles; icons and words always carry meaning.</p></div>
+<div class="card"><b>Navigation &amp; screen reader</b><p>App map, keyboard shortcuts, spoken screen names, announcements.</p></div>
+<div class="card"><b>Ease of use (senior)</b><p>Bigger text and targets, fewer items, clearer steps, “ask me first” confirmations.</p></div>
+<div class="card"><b>Sign language</b><p>Opens reviewed videos in the person’s chosen sign language; never substitutes one sign language for another.</p></div>
+<div class="card"><b>Voice</b><p>Speech in and out; typing always works as the alternative.</p></div>
+<div class="card"><b>Quality check</b><p>Validator rules (rejects unknown keys, routes, disability wording) plus the test scripts.</p></div>
+<div class="card"><b>Security</b><p>Only the request text goes to the model, never health data; screen text is sent for simplification only after consent; the conversation is not stored.</p></div>
+</div>
+
+<h2 id="qa">Test results<span class="ar" lang="ar">نتائج الفحص</span></h2>
+<div class="scroll"><table>
+<thead><tr><th>Check</th><th>Scope</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Text contrast (WCAG 1.4.3)</td><td>9 new/changed screens × Arabic &amp; English × light &amp; dark; then 7 screens × protan, deutan, tritan; 5 screens in glare mode</td><td><span class="st ok">✓</span> 1 failure found (link inside an info note, 4.07:1) and fixed; all others pass</td></tr>
+<tr><td>Accessible names (4.1.2)</td><td>Every button, link, input and select on 13 screens</td><td><span class="st ok">✓</span> none missing</td></tr>
+<tr><td>Target size (2.5.8)</td><td>Same 13 screens, ≥ 24 × 24 px</td><td><span class="st ok">✓</span> none smaller (inline text links excluded, as the criterion allows)</td></tr>
+<tr><td>Duplicate IDs</td><td>Same 13 screens</td><td><span class="st ok">✓</span> none</td></tr>
+<tr><td>Assistant</td><td>7 brief examples, 2 Arabic requests, 1 nonsense input; apply, undo, “undo” command, clarification</td><td><span class="st ok">✓</span> each routed to the expected agent; nonsense input got choices, not a guess</td></tr>
+<tr><td>Sign video workflow</td><td>Upload → captions from timed text → submit → interpreter approve → Deaf reviewer approve → publish → play</td><td><span class="st ok">✓</span> publish blocked before approvals; changed content forced a new review round</td></tr>
+<tr><td>Player</td><td>Captions track on/off, speed, transcript jump and current-line highlight, bookmarks</td><td><span class="st ok">✓</span></td></tr>
+<tr><td>Keyboard shortcuts</td><td>Alt+Shift+A / V / S / R / H</td><td><span class="st ok">✓</span> (by physical key, so Arabic layouts work)</td></tr>
+<tr><td>Screen readers (VoiceOver, TalkBack, NVDA)</td><td>—</td><td><span class="st no">✕ Not tested</span></td></tr>
+<tr><td>Real devices, text resizing at 200% in OS, sunlight</td><td>—</td><td><span class="st no">✕ Not tested</span></td></tr>
+<tr><td>Usability with blind, low-vision, colour-blind, older, dyslexic, Deaf and hard-of-hearing participants</td><td>—</td><td><span class="st no">✕ Not done</span> — required before any claim of accessibility</td></tr>
+</tbody></table></div>
+
+<h2 id="next">What is needed next<span class="ar" lang="ar">ما يلزم بعد ذلك</span></h2>
+<div class="grid">
+<div class="card"><b>Real sign-language content</b><p>Record the six seeded topics in Jordanian Sign Language with qualified interpreters, reviewed by Deaf community members, with Arabic captions.</p></div>
+<div class="card"><b>Participant testing</b><p>Moderated sessions with each group the brief names, including Arabic screen-reader users, with consent and accessible materials.</p></div>
+<div class="card"><b>Manual AT testing</b><p>VoiceOver (iOS), TalkBack (Android), NVDA (Windows) on the assistant, player and forms — Arabic and English.</p></div>
+<div class="card"><b>Server &amp; roles</b><p>Authenticated CMS roles (staff, interpreter, Deaf reviewer), media hosting with multiple qualities, audit log, synced profiles.</p></div>
+</div>
+
+<h2 id="research-h">Research report<span class="ar" lang="ar">تقرير البحث</span></h2>
+<p class="lead">Compiled by a research agent from web sources, each cited inline. Items it could not verify are marked “not verified”. I did not independently re-check every source.</p>
+<div id="research"><p>Loading <a href="research.md">research.md</a>…</p></div>
+</main>
+<footer><div class="wrap">SAJILAK · سجّلك — prototype, not for medical use. <a href="index.html">Open the app</a> · <a href="research.md">research.md (raw)</a></div></footer>
+<script>
+(async () => {
+  const el = document.getElementById('research');
+  try {
+    const md = await (await fetch('research.md', { cache: 'no-store' })).text();
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const inline = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" rel="noopener noreferrer">$1</a>').replace(/(^|[\s(])(https?:\/\/[^\s)<]+)/g, '$1<a href="$2" rel="noopener noreferrer">$2</a>');
+    const lines = md.split(/\r?\n/); let html = '', list = null, i = 0;
+    const close = () => { if (list) { html += `</${list}>`; list = null; } };
+    while (i < lines.length) { const l = lines[i];
+      if (/^\|/.test(l)) { close(); const rows = []; while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]); const cells = r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+        const body = rows.filter(r => !/^\|\s*:?-{2,}/.test(r)); html += `<div class="scroll"><table><thead><tr>${cells(body[0]).map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${body.slice(1).map(r => `<tr>${cells(r).map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; continue; }
+      let m;
+      if ((m = l.match(/^(#{1,4})\s+(.*)/))) { close(); const n = Math.min(4, m[1].length + 1); html += `<h${n}>${inline(m[2])}</h${n}>`; }
+      else if ((m = l.match(/^\s*[-*]\s+(.*)/))) { if (list !== 'ul') { close(); html += '<ul>'; list = 'ul'; } html += `<li>${inline(m[1])}</li>`; }
+      else if ((m = l.match(/^\s*\d+\.\s+(.*)/))) { if (list !== 'ol') { close(); html += '<ol>'; list = 'ol'; } html += `<li>${inline(m[1])}</li>`; }
+      else if (!l.trim()) close();
+      else { close(); html += `<p>${inline(l)}</p>`; }
+      i++; }
+    close(); el.innerHTML = html;
+  } catch (e) { el.innerHTML = '<p>The report could not be loaded here. <a href="research.md">Open research.md</a>.</p>'; }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAJILAK — تقرير ضمان جودة التصميم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F5F6F8,#0F141B);--card:light-dark(#fff,#18202A);--ink:light-dark(#20242B,#F3F5F8);--ink2:light-dark(#5F646D,#A9B0BA);--line:light-dark(#E6E8EC,#2A3542);--blue:#438FEA;--link:light-dark(#2867C0,#7FB2F2);--tint:light-dark(#EAF2FD,#1C2E45);
+  --hi:light-dark(#B42318,#F59C92);--hi-bg:light-dark(#FDE7E4,#3E2224);--md:light-dark(#8A4B08,#F5C26B);--md-bg:light-dark(#FDF1DC,#3A2E1A);--lo:light-dark(#2867C0,#BFD8F8);--lo-bg:light-dark(#EAF2FD,#1C2E45);--ok:light-dark(#3B5A14,#D6EBB4);--ok-bg:light-dark(#D6EBB4,#2A3A1E)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 "IBM Plex Sans Arabic","Inter",sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+a{color:var(--link)}:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:6px}
+header{padding:48px 0 28px}h1{font-size:clamp(30px,4vw,44px);font-weight:600;line-height:1.2;margin:8px 0}
+.label{font:500 12px "Inter",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.lead{color:var(--ink2);max-width:72ch;font-size:17px}
+h2{font-size:26px;font-weight:600;margin:48px 0 12px}h3{font-size:18px;font-weight:600;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+.kpi{background:var(--card);border-radius:20px;padding:16px 18px;border:1px solid var(--line)}.kpi b{display:block;font:600 34px/1.1 "Inter",sans-serif}.kpi span{color:var(--ink2);font-size:14px}
+.card{background:var(--card);border-radius:20px;padding:20px 22px;border:1px solid var(--line);margin-top:14px}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:8px;font-size:13px;font-weight:600;white-space:nowrap}
+.tag svg{width:14px;height:14px}
+.High{background:var(--hi-bg);color:var(--hi)}.Medium{background:var(--md-bg);color:var(--md)}.Low{background:var(--lo-bg);color:var(--lo)}
+.fixed{background:var(--ok-bg);color:var(--ok)}.partial{background:var(--md-bg);color:var(--md)}.open{background:transparent;color:var(--ink2);box-shadow:inset 0 0 0 1px var(--line)}
+.issue .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.issue .id{font:600 14px "Inter",sans-serif;color:var(--ink2);direction:ltr}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;margin:12px 0 0;font-size:15px}.kv dt{color:var(--ink2)}.kv dd{margin:0}
+@media(max-width:600px){.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}}
+.ev{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}.ev figure{margin:0;width:180px}.ev img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}.ev figcaption{font-size:13px;color:var(--ink2);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--ink2);font-size:13px}
+.scroll{overflow-x:auto;border-radius:16px;border:1px solid var(--line);margin-top:12px}
+.note{background:var(--tint);border-radius:14px;padding:14px 16px;margin-top:14px}
+ul{padding-inline-start:20px}li{margin:4px 0}code{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;direction:ltr;unicode-bidi:isolate}
+footer{padding:40px 0 60px;color:var(--ink2);font-size:14px}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <span class="label">SAJILAK · Design QA · 18 Dec 2026</span>
+  <h1>تقرير ضمان جودة التصميم</h1>
+  <p class="lead">تدقيق صارم لكل شاشات تطبيق سجلّك: البصري، والطباعة، والألوان والتباين، والتجاوب، وإمكانية الوصول، والتفاعل، والعربية والإنجليزية، ونظام التصميم. كل نتيجة هنا جاءت من فحص نُفّذ فعلاً في متصفح، والأدلة صور التُقطت أثناء الفحص. لم يُغيَّر اتجاه التصميم ولا الهوية ولا الألوان.</p>
+  <div class="kpis">
+    <div class="kpi"><b>20</b><span>مشكلة مؤكدة</span></div>
+    <div class="kpi"><b>3</b><span>عالية</span></div>
+    <div class="kpi"><b>7</b><span>متوسطة</span></div>
+    <div class="kpi"><b>10</b><span>منخفضة</span></div>
+    <div class="kpi"><b>20</b><span>أُصلحت وتحقّقتُ منها</span></div>
+    <div class="kpi"><b>0</b><span>مفتوحة</span></div>
+  </div>
+  <p class="note">لا توجد مشكلة «حرجة» (Critical): لم أجد ما يمنع إكمال مهمة أو يعطّل التطبيق. أعلى المشاكل كانت عرض فصيلة الدم معكوسة، وخطاً بديلاً غير مقصود على ويندوز، ورابطاً أصغر من الحد الأدنى في WCAG.</p>
+</header>
+
+<main class="wrap">
+<h2>طريقة الفحص ونطاقه</h2>
+<div class="card">
+  <ul>
+    <li><b>أداة فحص آلية</b> كتبتُها لهذا التدقيق (<code>audit.js</code>، للاختبار فقط ولا تُحمَّل في التطبيق): تبحث عن العناصر التي تخرج عن الشاشة، والنص المقصوص، وأهداف اللمس الصغيرة، والعناصر بلا اسم، وترتيب العناوين، والمعرّفات المكررة، والصور بلا نص بديل، وأرقام عربية-هندية مختلطة، ونص عربي داخل الواجهة الإنجليزية، وقيم الزوايا والخطوط والأحجام المستخدمة.</li>
+    <li><b>فحص التباين</b> (<code>sweep.js</code>) يحسب نسبة كل نص مرئي إلى خلفيته الفعلية بمعادلة WCAG.</li>
+    <li><b>قبل الإصلاح:</b> 64 شاشة على هاتف بعرض 375 بالعربية والوضع الفاتح، ثم الشاشات نفسها بالإنجليزية والوضع الداكن، و51 شاشة بأكبر حجم نص، و27 شاشة بعرض 320.</li>
+    <li><b>بعد الإصلاح:</b> 49 شاشة (عربي فاتح وإنجليزي داكن)، وتباين 18 شاشة في الوضعين، وبحث عن أخطاء الجمع في 27 شاشة باللغتين.</li>
+    <li><b>مراجعة بصرية</b> بلقطات شاشة على 375 و768 و1024، وتجربة لوحة المفاتيح بضغطات حقيقية على مفتاح Tab.</li>
+  </ul>
+  <p class="note"><b>ما لم يُختبر:</b> أجهزة حقيقية (iPhone وAndroid وiPad)، وقارئات الشاشة (VoiceOver وTalkBack وNVDA)، ومتصفحات Safari وFirefox، والوضع الأفقي، ومستخدمون حقيقيون. كل الفحوص جرت في متصفح Chromium على ويندوز داخل تطبيق Claude. أداة فحص التركيز الآلية لم تعمل في هذه البيئة (اللوحة لا تأخذ تركيز لوحة المفاتيح وهي مخفية)، فاستبعدتُ نتائجها واختبرتُ التركيز يدوياً بمفتاح Tab على شاشة واحدة.</p>
+</div>
+
+<h2>المشاكل حسب الأولوية</h2>
+<div class="scroll"><table>
+<thead><tr><th>المعرّف</th><th>الشاشة</th><th>المشكلة</th><th>الخطورة</th><th>الأولوية</th><th>الحالة</th></tr></thead>
+<tbody id="tbl"></tbody></table></div>
+
+<div id="issues"></div>
+
+<h2>تقرير إمكانية الوصول (WCAG 2.2 AA)</h2>
+<div class="card"><div class="scroll" style="margin:0"><table>
+<thead><tr><th>المعيار</th><th>ما فُحص</th><th>النتيجة</th></tr></thead><tbody>
+<tr><td>1.4.3 تباين النص</td><td>كل نص مرئي، عربي وإنجليزي، فاتح وداكن</td><td>لا إخفاقات قبل الإصلاح ولا بعده</td></tr>
+<tr><td>1.4.1 استخدام اللون</td><td>الرسوم والحالات</td><td>إخفاق واحد (DQA-05) أُصلح</td></tr>
+<tr><td>2.5.8 حجم الهدف (24 بكسل)</td><td>كل عنصر تفاعلي مرئي</td><td>إخفاق واحد (DQA-03) أُصلح</td></tr>
+<tr><td>4.1.2 الاسم والدور</td><td>كل عنصر تفاعلي</td><td>لا عناصر بلا اسم</td></tr>
+<tr><td>1.3.1 بنية العناوين</td><td>تسلسل h1 → h2 → h3</td><td>قفزة واحدة (DQA-13) أُصلحت</td></tr>
+<tr><td>2.4.7 التركيز المرئي</td><td>ضغطات Tab حقيقية</td><td>إطار تركيز أزرق واضح؛ فُحصت شاشة واحدة فقط</td></tr>
+<tr><td>1.4.4 / 1.4.10 تكبير النص والتجاوب</td><td>أكبر حجم نص، وعرض 320</td><td>لا خروج عن الشاشة ولا نص مقصوص</td></tr>
+<tr><td>2.3.3 تقليل الحركة</td><td>قواعد CSS</td><td>القواعد موجودة؛ لم تُختبر تشغيلياً في هذه الجولة</td></tr>
+<tr><td>قارئات الشاشة</td><td>—</td><td><b>لم تُختبر</b>؛ تحتاج VoiceOver وTalkBack وNVDA على أجهزة حقيقية</td></tr>
+</tbody></table></div>
+<p class="note">ما يخص فئات محددة: لكبار السن، كُبّرت مساحة اللمس للروابط الصغيرة ونقاط الجسم إلى 44 بكسل (DQA-10)، ثم رُفعت الشرائح والأزرار الصغيرة إلى 44 بكسل (DQA-17). لعمى الألوان، لم تعد الأعمدة تعتمد على اللون وحده (DQA-05). لعسر القراءة، أُزيلت الاختصارات الغامضة (DQA-08) وصُحّحت صيغ الجمع (DQA-04). لمستخدمي قارئات الشاشة، صارت أسماء العناصر في الواجهة الإنجليزية بفاصلة إنجليزية (DQA-09)، لكن القراءة الفعلية بقارئ شاشة لم تُجرَّب. هذا التقرير لا يعني أن التطبيق متاح بالكامل؛ الفحص الآلي لا يكفي لذلك.</p></div>
+
+<h2>تقرير التجاوب</h2>
+<div class="card"><div class="scroll" style="margin:0"><table>
+<thead><tr><th>العرض</th><th>الشاشات</th><th>النتيجة</th></tr></thead><tbody>
+<tr><td>320 (هاتف صغير)</td><td>27</td><td>لا خروج عن الشاشة، ولا تداخل بين الملصقات العائمة (حجم عادي وأكبر حجم)</td></tr>
+<tr><td>375 (هاتف)</td><td>64 × لغتين × وضعين</td><td>لا خروج عن الشاشة؛ مشاكل النص والتنسيق مذكورة أعلاه</td></tr>
+<tr><td>768 (جهاز لوحي)</td><td>الرئيسية</td><td>التطبيق داخل إطار هاتف بجانبه لوحة تعريف؛ عنوان اللوحة كان ينكسر على خمسة أسطر (DQA-14) وأُصلح</td></tr>
+<tr><td>1024 × 700 (حاسوب محمول)</td><td>الرئيسية</td><td>سليم</td></tr>
+<tr><td>1440 (سطح المكتب)</td><td>صفحة العرض والرئيسية (جولة سابقة)</td><td>سليم</td></tr>
+</tbody></table></div></div>
+
+<h2>تقرير اتساق نظام التصميم</h2>
+<div class="card">
+  <ul>
+    <li><b>الزوايا (DQA-11):</b> كانت ثماني قيم مختلفة (4 و8 و9 و10 و12 و14 و20 بكسل، ودوائر). صارت أربع درجات: 8 للشارات، و12 لعناصر التحكم والمربعات، و14 للملاحظات، و20 للبطاقات، مع إبقاء الأزرار الدائرية.</li>
+    <li><b>الطباعة (DQA-12):</b> وجدتُ 47 تركيبة من الحجم والوزن، بينها أحجام بنصف بكسل (10.5 و11.5 و12.5 و13.5) ووزن 650. قرّبتُ الأحجام إلى أعداد صحيحة وجعلتُ الوزن 600. في الجولة الثانية نُقلت الأحجام المكتوبة داخل قوالب الشاشات إلى مقياس موحد (<code>.t-display</code> 40، <code>.t-stat</code> 30، <code>.t-h</code> 24، <code>.t-sub</code> 19، <code>.t-lead</code> 16)، وصارت كلها تكبر مع إعداد حجم النص. لم يبقَ حجم مكتوب مباشرة إلا في معاينة خيار «حجم النص» نفسه، عن قصد.</li>
+    <li><b>الخطوط (DQA-02):</b> كلمة «Helvetica» في قائمة الخطوط تجعل ويندوز يعرض Arial. أُزيلت، وصار الترتيب: Helvetica Neue على أجهزة Apple، ثم Inter، ثم IBM Plex Sans Arabic للحروف العربية.</li>
+    <li><b>الظلال:</b> متسقة (ظل واحد للبطاقات والقوائم). بطاقة الطوارئ بلا ظل عن قصد لأنها بطاقة تحذيرية ملوّنة.</li>
+    <li><b>الأيقونات:</b> مربعات الأيقونات كلها 40 بكسل، وأزرار الأيقونات دوائر بقطر 44، والسماكة موحدة.</li>
+    <li><b>مكونات أوصي بتوحيدها:</b> «رابط عرض الكل» (ثلاثة أشكال اليوم)، و«بطاقة الرقم الكبير» (ثلاثة تطبيقات: <code>.grid2 .num</code> و<code>.rf-stats</code> و<code>.dstats</code>)، و«الشارة» (<code>.pill</code> و<code>.badge</code> و<code>.tag</code>).</li>
+  </ul>
+</div>
+
+<h2>التحقق من الإصلاحات</h2>
+<div class="card"><div class="scroll" style="margin:0"><table>
+<thead><tr><th>المعرّف</th><th>كيف تحقّقتُ</th><th>النتيجة</th></tr></thead><tbody>
+<tr><td>DQA-01</td><td>قراءة النص الظاهر في الملف الصحي</td><td><code>O+</code> بالعربية والإنجليزية</td></tr>
+<tr><td>DQA-02</td><td>قياس عرض النص في المتصفح: Arial = 284.7، Inter = 297.5، الخطوط الجديدة = 297.5</td><td>الأرقام تُعرض بخط Inter</td></tr>
+<tr><td>DQA-03</td><td>فحص الأهداف الآلي بالإنجليزية</td><td>لا عناصر أصغر من 24</td></tr>
+<tr><td>DQA-04</td><td>بحث في 27 شاشة × لغتين</td><td>«موعد واحد»، «لا مواعيد»، «10 نتائج»، «حالة واحدة»، «1 appointment»</td></tr>
+<tr><td>DQA-05 … 10</td><td>قراءة العناصر ولقطات بعد الإصلاح</td><td>كما في الصور أعلاه</td></tr>
+<tr><td>الكل</td><td>إعادة الفحص الآلي (49 شاشة) وفحص التباين (36 تركيبة)</td><td>لا مشاكل جديدة، ولا خطأ في وحدة التحكم من التطبيق</td></tr>
+</tbody></table></div>
+<p class="note">ظهر في وحدة التحكم خطأ واحد: «Transition was aborted… Document hidden». سببه انتقال حركي أُلغي لأن لوحة المتصفح كانت مخفية أثناء الاختبار، وليس خطأً في التطبيق.</p></div>
+</main>
+<footer class="wrap">SAJILAK · سجّلك — تقرير ضمان جودة التصميم. <a href="index.html">افتح التطبيق</a> · <a href="theme.html">نظام الألوان</a> · <a href="medical.html">الشاشات الطبية</a></footer>
+
+<script>
+(() => {
+  const icon = { High: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/></svg>', Medium: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>', Low: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg>' };
+  const sevAr = { High: 'عالية', Medium: 'متوسطة', Low: 'منخفضة' };
+  const stAr = { fixed: 'أُصلحت ✓', partial: 'جزئياً', open: 'مفتوحة — توصية' };
+  const I = [
+    ['DQA-01', 'High', 'P1', 'الملف الصحي، ملف فرد العائلة', 'فصيلة الدم تظهر «+O» بدل «O+» في الواجهة العربية', 'أن تظهر «O+» بترتيبها الصحيح في كل لغة.', 'العلامة «+» تنتقل قبل الحرف لأن النص لاتيني داخل سطر من اليمين إلى اليسار. معلومة طبية حساسة قد تُقرأ خطأً.', 'عزل القيمة باتجاه من اليسار إلى اليمين (<code>&lt;bdi dir="ltr"&gt;</code>) في موضعين.', 'fixed', [['01-before-profile.jpg', 'قبل: «+O»'], ['01-after-profile-en.jpg', 'بعد: «O+»']]],
+    ['DQA-02', 'High', 'P1', 'كل الشاشات (ويندوز)', 'خط Arial يظهر بدل خطوط الهوية', 'الأرقام والواجهة الإنجليزية بخط Inter أو Helvetica Neue، والعربية بخط IBM Plex Sans Arabic.', 'قائمة الخطوط تحتوي «Helvetica»، وويندوز يستبدلها بخط Arial (تأكدتُ بقياس عرض النص). لذلك كل الأرقام والواجهة الإنجليزية بخط Arial على ويندوز، وأي كلمة عربية داخل الأرقام (مثل «10 نتائج») بخط Arial العربي.', 'إزالة «Helvetica» من القائمة مع إبقاء «Helvetica Neue» لأجهزة Apple، ووضع IBM Plex Sans Arabic قبل Arial.', 'fixed', []],
+    ['DQA-03', 'High', 'P1', 'التقارير الصحية (insights)', 'رابط «الإحصاءات» أصغر من 24 بكسل', 'أن يكون كل هدف لمس 24 بكسل على الأقل (WCAG 2.5.8)، و44 لراحة كبار السن.', 'رابط نصي صغير داخل بطاقة، ليس داخل جملة، فلا ينطبق عليه استثناء الروابط داخل النص.', 'رابط بارتفاع 44 بكسل مع إبقاء شكله.', 'fixed', []],
+    ['DQA-04', 'Medium', 'P1', 'العائلة، البحث عن طبيب، الرئيسية، الدعم الصحي', 'أخطاء في صيغ الجمع', '«موعد واحد»، «لا مواعيد»، «10 نتائج»، «حالة واحدة»، «1 appointment».', '«1 مواعيد»، «0 مواعيد»، «10 نتيجة»، «1 حالات»، «1 appts»، «Show 1 results». قواعد العدد في العربية تختلف بين 0 و1 و2 و3–10 و11 فما فوق.', 'دالة صغيرة لصيغ العدد العربية والإنجليزية، مطبّقة على ثمانية مواضع.', 'fixed', [['03-before-family.jpg', 'قبل: «1 مواعيد»'], ['03-before-find.jpg', 'قبل: «10 نتيجة»'], ['03-after-family-en.jpg', 'بعد (إنجليزي): «1 appointment»']]],
+    ['DQA-05', 'Medium', 'P2', 'إحصاءات الأدوية', 'الأعمدة تعتمد على اللون وحده', 'أن تُميَّز «مؤجلة» و«فائتة» بنمط أيضاً (WCAG 1.4.1).', 'البرتقالي والأحمر يتشابهان لمن لديهم ضعف في تمييز الأحمر والأخضر.', 'نقاط للمؤجلة وخطوط مائلة للفائتة، في الأعمدة وفي مفتاح الرسم.', 'fixed', [['06-after-stats.jpg', 'بعد: المفتاح بنقاط وخطوط']]],
+    ['DQA-06', 'Medium', 'P2', 'تفاصيل التحليل', 'تاريخ مقصوص في محور الرسم', 'أن يظهر «9 كانون الأول» كاملاً.', 'يظهر «9 كانون الأ» لأن أول وآخر تاريخ كانا في منتصف حافة الرسم.', 'محاذاة التاريخين الطرفيين إلى الداخل حسب اتجاه النص.', 'fixed', [['05-before-lab.jpg', 'قبل'], ['05-after-lab.jpg', 'بعد']]],
+    ['DQA-07', 'Medium', 'P2', 'إحصاءات الأدوية', '«0%» وبطاقة فارغة حين لا توجد جرعات', 'شرطة «—» ورسالة تقول إنه لا أدوية مجدولة.', '«0%» يوحي بأن الشخص لم يلتزم بأدويته، والبطاقة البيضاء الفارغة تبدو كخطأ.', 'عرض «—» ونص يشرح السبب.', 'fixed', [['06-before-stats.jpg', 'قبل'], ['06-after-stats.jpg', 'بعد']]],
+    ['DQA-08', 'Medium', 'P2', 'صفحة الطبيب', 'اختصارات غامضة للغات', 'أسماء اللغات كاملة.', '«ع · إنج · فر» محشورة في مربع ضيق، و«إنج» اختصار غير مألوف.', 'المربع يعرض العدد («3 لغات»)، والأسماء الكاملة تحت «نبذة».', 'fixed', [['07-before-doctor.jpg', 'قبل'], ['07-after-doctor.jpg', 'بعد']]],
+    ['DQA-09', 'Medium', 'P2', 'تأكيد الحجز، الحساسية، الخريطة', 'فاصلة عربية «،» في الواجهة الإنجليزية', 'فاصلة إنجليزية في الإنجليزية.', 'العنوان وقائمة الحساسية وأربعة أسماء يقرؤها قارئ الشاشة كانت تستخدم «،» حتى بالإنجليزية.', 'الفاصلة تتبع لغة الواجهة.', 'fixed', []],
+    ['DQA-10', 'Medium', 'P2', 'الرئيسية، الدعم الصحي، الجسم والحالات', 'أهداف لمس صغيرة لكبار السن', 'مساحة لمس 44 بكسل.', 'روابط «الكل» 24×28، ونقاط الجسم 24×24. تجتاز الحد الأدنى في WCAG، لكنها صعبة على الأيدي المرتجفة.', 'توسيع مساحة اللمس إلى 44 دون تغيير الشكل.', 'fixed', []],
+    ['DQA-11', 'Low', 'P3', 'كل الشاشات', 'زوايا غير متسقة', 'مقياس واحد للزوايا.', 'ثماني قيم مختلفة؛ الشارات بزاوية 4 بجانب بطاقات بزاوية 20.', 'أربع درجات: 8 و12 و14 و20.', 'fixed', []],
+    ['DQA-12', 'Low', 'P3', 'كل الشاشات', 'مقياس الطباعة مبعثر', 'عدد قليل من الأحجام والأوزان.', '47 تركيبة، وأحجام بنصف بكسل، ووزن 650.', 'قرّبتُ الأحجام إلى أعداد صحيحة ووحّدتُ الوزن إلى 600، ثم نقلتُ الأحجام المكتوبة داخل الشاشات إلى خمس فئات مقياس تكبر مع إعداد حجم النص (الرقم الكبير صار 45 بكسل في أكبر حجم بدل أن يبقى 30).', 'fixed', []],
+    ['DQA-13', 'Low', 'P3', 'جدول الأدوية (حالة فارغة)', 'قفزة في العناوين من h1 إلى h3', 'h1 ثم h2.', 'قارئ الشاشة يعلن مستوى ناقصاً.', 'تغيير h3 إلى h2 مع الحجم نفسه.', 'fixed', []],
+    ['DQA-14', 'Low', 'P3', 'صفحة التطبيق على جهاز لوحي', 'عنوان لوحة التعريف ينكسر على خمسة أسطر', 'سطرين أو ثلاثة.', 'حجم ثابت 46 بكسل في عمود ضيق. كذلك تبقى لوحة التعريف بالإنجليزية حين تكون الواجهة عربية.', 'أُصلح حجم العنوان، وصارت لوحة التعريف تتبع لغة التطبيق واتجاهه (النصوص، وأسماء القارئ الصوتي، واتجاه الأسهم).', 'fixed', [['14-before-tablet.jpg', 'قبل'], ['14-after-tablet.jpg', 'بعد']]],
+    ['DQA-15', 'Low', 'P3', 'لوحة القراءات', 'علامة «٪» العربية في مكان واحد', '«%» كبقية التطبيق.', '«75٪» هنا و«67%» في باقي الشاشات.', 'توحيدها إلى «%».', 'fixed', []],
+    ['DQA-16', 'Low', 'P4', 'كل الشاشات', 'شريط تمرير عريض داخل الهاتف', 'شريط رفيع هادئ.', 'شريط رمادي عريض على حافة الشاشة.', 'شريط رفيع بلون خافت.', 'fixed', []],
+    ['DQA-17', 'Low', 'P3', 'السجل، البحث، المساعد', 'الشرائح والأزرار الصغيرة بارتفاع 40', '44 بكسل.', 'تجتاز WCAG AA، لكنها أقل من التوصية لكبار السن.', 'رُفعت الشرائح والأزرار الصغيرة وأزرار التبديل والقوائم المنسدلة وأزرار النص إلى 44 بكسل.', 'fixed', []],
+    ['DQA-18', 'Low', 'P3', 'السجل الطبي', 'الاختصارات والمرشحات متشابهة شكلاً', 'شكلان مختلفان لوظيفتين مختلفتين.', 'صف الاختصارات (يفتح صفحات) وصف المرشحات (يصفّي القائمة) كلاهما أزرار بإطار.', 'الاختصارات صارت بطاقات تنقّل (أيقونة + اسم + سهم) في عمودين، وعمود واحد مع النص الكبير، والمرشحات بقيت أزرار تبديل دائرية.', 'fixed', [['18-records.jpg', 'قبل'], ['18-after-records.jpg', 'بعد']]],
+    ['DQA-19', 'Low', 'P3', 'الرئيسية', 'الاسم الطويل ينكسر على سطرين', 'اسم في سطر واحد.', '«يوسف / حداد» بجانب خمسة أزرار أيقونات.', 'الترويسة تعرض الاسم الأول («يوسف»)، والاسم الكامل باقٍ في اسم زر تبديل الملف لقارئ الشاشة.', 'fixed', []],
+    ['DQA-20', 'Low', 'P3', 'شريط التنقل (إنجليزي)', '«Health support» على سطرين', 'أيقونات الشريط على خط واحد.', 'بقية التسميات في سطر واحد، فكانت الأيقونة فوق «Health support» أعلى من غيرها.', 'أبقيتُ الاسم الذي اخترته في التطبيق، وثبّتُّ الأيقونات أعلى كل زر فصارت على خط واحد (تحققتُ: كلها على ارتفاع 740 بكسل).', 'fixed', []]
+  ];
+  const esc = s => s;
+  document.getElementById('tbl').innerHTML = I.map(i => `<tr><td><a href="#${i[0]}" class="id" style="font:600 14px Inter">${i[0]}</a></td><td>${i[3]}</td><td>${i[4]}</td><td><span class="tag ${i[1]}">${icon[i[1]]}${sevAr[i[1]]}</span></td><td>${i[2]}</td><td><span class="tag ${i[8]}">${stAr[i[8]]}</span></td></tr>`).join('');
+  document.getElementById('issues').innerHTML = '<h2>تفاصيل كل مشكلة</h2>' + I.map(i => `<article class="card issue" id="${i[0]}"><div class="top"><div><span class="id">${i[0]} · ${i[2]}</span><h3>${i[4]}</h3></div><div style="display:flex;gap:6px"><span class="tag ${i[1]}">${icon[i[1]]}${sevAr[i[1]]}</span><span class="tag ${i[8]}">${stAr[i[8]]}</span></div></div>
+    <dl class="kv"><dt>الشاشة</dt><dd>${i[3]}</dd><dt>المتوقع</dt><dd>${i[5]}</dd><dt>الفعلي</dt><dd>${i[6]}</dd><dt>الحل</dt><dd>${i[7]}</dd></dl>
+    ${i[9].length ? `<div class="ev">${i[9].map(e => `<figure><a href="qa/${e[0]}"><img src="qa/${e[0]}" alt="${e[1]} — ${i[4]}" loading="lazy"></a><figcaption>${e[1]}</figcaption></figure>`).join('')}</div>` : ''}</article>`).join('');
+})();
+</script>
+</body>
+</html>

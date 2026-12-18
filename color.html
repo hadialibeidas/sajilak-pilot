@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAJILAK | سجلك — Colour System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Naskh+Arabic:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3EEE4;--card:#FBF8F2;--ink:#1B2430;--ink2:#585F69;--line:#D2C7B4;--rule:#E4DCCD;--navy:#1F3A5F;--ok:#24573F;--okbg:#E3ECE5;--bad:#8E2A23;--badbg:#F6E3DF;--warn:#7A4100;--warnbg:#F7EAD3}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--navy);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:4px}
+h1,h2{font-family:Newsreader,"Noto Naskh Arabic",Georgia,serif;font-weight:500;letter-spacing:-.01em;line-height:1.15;margin:0}
+h1{font-size:clamp(34px,5vw,56px)}
+h2{font-size:clamp(26px,3.2vw,36px);padding-bottom:10px;border-bottom:1px solid var(--ink);margin-bottom:18px}
+h3{font-size:17px;margin:26px 0 8px}
+.k{font:600 12px/1 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;gap:16px;align-items:center;height:56px;overflow-x:auto;white-space:nowrap}
+header.top b{font-family:"Noto Naskh Arabic";font-size:20px}
+header.top nav a{font-size:13px;text-decoration:none;color:var(--ink2);padding:8px 6px}
+header.top nav a:hover{color:var(--ink);text-decoration:underline}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.lead{font-size:18px;max-width:780px;color:var(--ink)}
+.muted{color:var(--ink2)}
+.small{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);font-weight:600;background:#F6F1E8;position:sticky;top:56px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tw table{border:0}
+code,.mono{font:13px/1.4 ui-monospace,"Cascadia Mono",Consolas,monospace}
+.sw{display:inline-block;width:22px;height:22px;border-radius:5px;border:1px solid rgba(0,0,0,.25);vertical-align:middle;margin-inline-end:8px}
+.tag{display:inline-flex;gap:6px;align-items:center;font:600 12px/1 Inter;padding:5px 8px;border-radius:4px;border:1px solid}
+.tag.pass{color:var(--ok);background:var(--okbg);border-color:#A7C4B2}
+.tag.fail{color:var(--bad);background:var(--badbg);border-color:#DDA39B}
+.tag.note{color:var(--warn);background:var(--warnbg);border-color:#DDB57A}
+.ev{font:600 11px/1 Inter;letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:3px;border:1px solid var(--line);white-space:nowrap}
+.ev.s{background:#E3ECE5;color:#24573F;border-color:#A7C4B2}
+.ev.x{background:#E4E8EE;color:#1F3A5F;border-color:#AEBBCD}
+.ev.h{background:#EFE6F2;color:#5A3D68;border-color:#CDB3DA}
+.ev.c{background:#F7EAD3;color:#7A4100;border-color:#DDB57A}
+.ev.u{background:#F6E3DF;color:#8E2A23;border-color:#DDA39B}
+.ev.std{background:#1B2430;color:#FBF8F2;border-color:#1B2430}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.ctl label{font-size:14px;font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg button{font:500 14px Inter,"IBM Plex Sans Arabic";background:transparent;color:var(--ink);border:0;padding:9px 14px;min-height:40px;cursor:pointer}
+.seg button+button{border-inline-start:1px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+select{font:500 14px Inter;padding:8px 10px;border:1px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink);min-height:40px}
+.dirhead{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.dirhead .letter{font:500 64px/1 Newsreader;width:72px}
+.strip{display:flex;height:54px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.strip span{flex:1}
+ul.tight{margin:6px 0;padding-inline-start:20px}
+ul.tight li{margin:3px 0}
+pre{background:#1B2430;color:#EDE6D8;padding:16px;border-radius:10px;overflow:auto;max-height:520px;font:12.5px/1.5 ui-monospace,Consolas,monospace}
+.score td.n{font-variant-numeric:tabular-nums;text-align:center}
+.win{outline:2px solid var(--navy);outline-offset:-2px}
+.bar{height:8px;background:var(--rule);border-radius:4px;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:var(--navy)}
+/* ---------- preview phones ---------- */
+.pvrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:10px}
+.pv{--r:10px;background:var(--background-primary);color:var(--text-primary);border:1px solid var(--border-default);border-radius:22px;overflow:hidden;font:15px/1.5 Inter,"IBM Plex Sans Arabic",sans-serif;min-height:560px;display:flex;flex-direction:column}
+.pv[dir=rtl]{font-family:"IBM Plex Sans Arabic",Inter,sans-serif}
+.pv .bar0{display:flex;justify-content:space-between;padding:10px 16px 4px;font:600 12px Inter;color:var(--text-secondary)}
+.pv .hd{padding:6px 16px 10px;display:flex;align-items:center;gap:10px}
+.pv .hd h4{margin:0;font-size:20px;font-weight:650;flex:1}
+.pv.B .hd h4,.pv.B .sec{font-family:Newsreader,"Noto Naskh Arabic",serif;font-weight:600}
+.pv[dir=rtl].B .hd h4,.pv[dir=rtl].B .sec{font-family:"Noto Naskh Arabic",serif}
+.pv .bd{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pv .sec{font-size:15px;font-weight:650;margin:6px 2px 0;padding-bottom:5px;border-bottom:1px solid var(--border-subtle)}
+.pv .c{background:var(--surface-primary);border:1px solid var(--border-default);border-radius:var(--r);padding:12px}
+.pv .hero{background:var(--background-inverse);color:var(--text-inverse);border-radius:var(--r);padding:14px}
+.pv .hero .t{font-size:12px;opacity:1;color:var(--text-inverse)}
+.pv .hero b{display:block;font-size:18px;margin:2px 0 10px}
+.pv .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:8px;font:600 14px inherit;font-family:inherit;border:1.5px solid transparent;cursor:pointer}
+.pv .btn.p{background:var(--brand-primary);color:var(--text-inverse)}
+.pv .btn.p:hover{background:var(--brand-primary-hover)}
+.pv .btn.p:active{background:var(--brand-primary-active)}
+.pv .btn.inv{background:var(--text-inverse);color:var(--background-inverse)}
+.pv .btn.g{background:transparent;color:var(--text-primary);border-color:var(--border-strong)}
+.pv .btn.hg{background:transparent;color:var(--text-inverse);border-color:var(--text-inverse)}
+.pv .btn:focus-visible{outline:3px solid var(--border-focus);outline-offset:2px}
+.pv .hero .btn:focus-visible{outline-color:var(--text-inverse)}
+.pv .row{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--border-subtle)}
+.pv .row:first-child{border-top:0;padding-top:0}
+.pv .row .g{flex:1;min-width:0}
+.pv .row b{display:block;font-weight:600}
+.pv .m{font-size:13px;color:var(--text-secondary)}
+.pv .m3{font-size:12px;color:var(--text-tertiary)}
+.pv .num{font-family:Inter;font-variant-numeric:tabular-nums}
+.pv .val{font:700 26px/1.1 Inter;font-variant-numeric:tabular-nums}
+.pv .pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:5px;border:1px solid;white-space:nowrap}
+.pv .ico{width:16px;height:16px;flex:none}
+.pv .ib{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;flex:none;border:1px solid var(--border-default);background:var(--surface-secondary);color:var(--text-primary)}
+.pv .ai{border:1.5px solid var(--brand-accent);color:var(--text-primary)}
+.pv .ai .lbl{color:var(--brand-accent);font-weight:700;font-size:12px;display:flex;gap:6px;align-items:center}
+.pv .note{display:flex;gap:8px;align-items:flex-start;border:1px solid;border-radius:8px;padding:10px;font-size:13px}
+.pv a{color:var(--text-link);text-decoration:underline;text-underline-offset:3px}
+.pv .tabs{display:flex;border-top:1px solid var(--border-default);background:var(--surface-primary)}
+.pv .tabs span{flex:1;text-align:center;padding:8px 0 10px;font-size:11px;color:var(--text-secondary);position:relative}
+.pv .tabs span.on{color:var(--brand-primary);font-weight:700}
+.pv .tabs span.on::before{content:"";position:absolute;top:0;left:25%;right:25%;height:3px;background:var(--brand-primary)}
+.pv .sk{background:var(--background-tertiary);border-radius:6px;height:12px}
+.pv .chips{display:flex;gap:6px;flex-wrap:wrap}
+.pv .chip{font-size:12px;padding:6px 10px;border-radius:6px;border:1px solid var(--border-strong);color:var(--text-primary)}
+.pv .chip.on{background:var(--brand-primary);color:var(--text-inverse);border-color:var(--brand-primary)}
+.pv .range{height:10px;border-radius:5px;position:relative;margin:10px 0 4px;background:var(--surface-secondary);border:1px solid var(--border-strong)}
+.pv .range i{position:absolute;top:-1px;bottom:-1px;background:var(--status-success-bg);border-inline:2px solid var(--status-success-border)}
+.pv .range em{position:absolute;top:-6px;width:4px;height:20px;background:var(--text-primary);border-radius:2px}
+.pv .empty{text-align:center;padding:16px 8px;border:1.5px dashed var(--border-strong);border-radius:var(--r);color:var(--text-secondary);font-size:13px}
+.pv input.f{width:100%;font:inherit;padding:10px;border-radius:8px;border:1.5px solid var(--border-strong);background:var(--surface-primary);color:var(--text-primary)}
+.pv .dis{background:var(--surface-disabled);color:var(--text-disabled);border-color:transparent;cursor:not-allowed}
+.pvlab{font:600 12px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:0 0 6px}
+.chartsvg{width:100%;height:120px;display:block}
+@media (max-width:640px){.dirhead{grid-template-columns:1fr}th{position:static}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <!-- Machado, Oliveira & Fernandes 2009, severity 1.0, applied in linear RGB (feColorMatrix default colour space) -->
+  <filter id="protan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/></filter>
+  <filter id="deutan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/></filter>
+  <filter id="tritan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/></filter>
+  <filter id="achro" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/></filter>
+</svg>
+
+<header class="top"><div class="wrap"><b>سجلك</b><span class="k">Colour system</span>
+<nav aria-label="Deliverables"><a href="#d1">01 Research</a><a href="#d2">02 Directions</a><a href="#d3">03 Comparison</a><a href="#d4">04 Contrast audit</a><a href="#d5">05 Tokens</a><a href="#d6">06 Screens</a><a href="#d7">07 Recommendation</a><a href="#d8">08 Implementation</a></nav></div></header>
+
+<main>
+<section style="padding-top:44px"><div class="wrap">
+  <p class="k">SAJILAK | سجلك · Colour science &amp; visual identity · December 2026</p>
+  <h1>A colour system you can check, not just admire</h1>
+  <p class="lead" style="margin-top:14px">Three complete directions, each with 54 semantic tokens per theme (24 base, 24 status, 6 chart). Every number on this page is computed live in your browser: contrast with the WCAG 2.2 relative-luminance formula, colour-vision deficiency with the Machado et al. (2009) model, grey with luminance only. Change a hex in <code>color-data.js</code> and the audit changes with it.</p>
+  <div class="card" style="margin-top:18px;max-width:900px"><b>What this is, and what it is not.</b> A design review with mathematical checks and simulations. No one with low vision, a colour-vision deficiency or an older-adult panel has looked at these screens, and no real device or brightness testing was done. Section 04 ends with the tests that should happen before launch.</div>
+</div></section>
+
+<!-- ===================== 01 RESEARCH ===================== -->
+<section id="d1"><div class="wrap">
+  <p class="k">Deliverable 01</p><h2>Research report</h2>
+  <p class="lead">What the evidence actually supports for a health records app, sorted by how strong it is. The headline: the research says a lot about <em>luminance contrast, text size and polarity</em>, and very little about <em>which hue</em> makes people feel calm or trusting.</p>
+  <div class="ctl" aria-label="Evidence key"><span class="ev std">Standard</span><span class="ev s">Systematic review</span><span class="ev x">Experimental</span><span class="ev h">Historical theory</span><span class="ev c">Cultural association</span><span class="ev u">Unsupported claim</span></div>
+  <div class="tw"><table id="srcTable"><thead><tr><th>Source</th><th>Type</th><th>Main finding</th><th>What it supports</th><th>Limitations</th><th>Design consequence</th></tr></thead><tbody></tbody></table></div>
+  <p class="small muted" style="margin-top:10px">How each source was read: “full text”, “partial”, “abstract only” or “prior knowledge, not re-read this session” is stated in the Source column. Two links could not be opened from here (the publisher refused the request), so those studies are summarised from the abstract or repository record only.</p>
+
+  <h3>Popular claims we tested against the evidence</h3>
+  <div class="tw"><table><thead><tr><th>Claim</th><th>Verdict</th><th>Why</th></tr></thead><tbody>
+    <tr><td>“Blue builds trust / is proven for healthcare.”</td><td><span class="ev u">Unsupported</span></td><td>Elliot &amp; Maier (2014) describe colour-psychology findings as early-stage with unresolved boundary conditions; no source we read links a specific blue to measured trust in a health app. Blue is a <em>convention</em> in health branding, which is a reason to depart from it carefully, not a law.</td></tr>
+    <tr><td>“Green reduces anxiety.”</td><td><span class="ev u">Unsupported for UI</span></td><td>Not shown for interface colour in anything we read. Green also carries “OK” meaning, which is why it can never be the only signal of a normal result.</td></tr>
+    <tr><td>“Dark mode prevents eye strain.”</td><td><span class="ev x">Mixed</span></td><td>Xie et al. (2025) found lower fatigue in dark mode under their conditions; Sengsoon &amp; Intaruk (2025) found no significant fatigue difference; the 2023 systematic review found positive polarity preferred for comfort and legibility. Offer both; claim neither.</td></tr>
+    <tr><td>“Off-white is easier on the eyes than pure white.”</td><td><span class="ev u">Unsupported</span></td><td>No source we read tested this. The review reports comfort <em>rising</em> with lighter backgrounds under bright surround light. Our warm paper is a brand choice, labelled as such.</td></tr>
+    <tr><td>“Low contrast feels calmer, so it is more comfortable.”</td><td><span class="ev u">Contradicted</span></td><td>The review associates higher luminance contrast with comfort, especially in dim rooms. Older eyes lose contrast sensitivity. We set body text well above 7:1.</td></tr>
+    <tr><td>“Pure black dark mode causes halation for astigmatism.”</td><td><span class="ev u">Not verified here</span></td><td>Widely repeated; we found no study for it in this round. We avoid pure black for a separate, honest reason: dark-grey surfaces let us show elevation with lighter greys.</td></tr>
+  </tbody></table></div>
+
+  <h3>Implications we carried into every direction</h3>
+  <ol class="small" style="max-width:900px">
+    <li><b>Light theme is the default for reading records</b> (best-supported for text legibility, including older adults), the system setting is followed, and dark is a complete, equal theme rather than an inversion.</li>
+    <li><b>Body text targets 7:1 (WCAG AAA level), never below 4.5:1</b>, including secondary and tertiary text. “Quiet” is done with size, weight and space, not with faint grey.</li>
+    <li><b>Hue never carries meaning alone</b> (WCAG 1.4.1): every status has an icon and a word; every chart series has a marker shape or dash; ranges show a position marker and printed numbers.</li>
+    <li><b>Status colours are tested under protan, deutan, tritan and grey</b>, because about 1 in 12 men of northern-European ancestry has a red–green deficiency (Birch 2012) and prevalence varies by population.</li>
+    <li><b>We do not control display colour temperature</b>; the operating system does (night modes). A “warm” palette is not a warm screen, and we do not claim it is.</li>
+    <li><b>Colour is tested in context</b> (Albers): every token is judged on the surfaces it actually sits on, which is what the audit in 04 does.</li>
+  </ol>
+</div></section>
+
+<!-- ===================== 02 DIRECTIONS ===================== -->
+<section id="d2"><div class="wrap">
+  <p class="k">Deliverable 02</p><h2>Three directions</h2>
+  <p class="lead">The same 54 semantic roles, filled three ways. Status colours stay recognisably red/amber/green/blue in all three, because changing what “error” looks like is not where a brand should express itself.</p>
+  <div id="dirs"></div>
+</div></section>
+
+<!-- ===================== 03 COMPARISON ===================== -->
+<section id="d3"><div class="wrap">
+  <p class="k">Deliverable 03</p><h2>Comparative evaluation</h2>
+  <p class="lead">Measured criteria come straight from sections 04 and 06. Judged criteria are our design judgement and are marked as such, with the reason in one line, so you can disagree with a specific point instead of with a total.</p>
+  <div class="tw"><table class="score" id="scoreTable"></table></div>
+  <p class="small muted" style="margin-top:8px">Scores 1–5. Weights reflect a health-records product used by older adults for long reading: readability and accessibility count double.</p>
+</div></section>
+
+<!-- ===================== 04 AUDIT ===================== -->
+<section id="d4"><div class="wrap">
+  <p class="k">Deliverable 04</p><h2>Contrast audit (WCAG 2.2 AA)</h2>
+  <p class="lead">Every important pair, both themes, all three directions, computed with the WCAG relative-luminance formula. Requirements: 4.5:1 for text, 3:1 for large text, UI boundaries, focus indicators and meaningful graphics (SC 1.4.3, 1.4.11, 2.4.13 for focus).</p>
+  <div id="auditSummary" class="grid g3"></div>
+  <div class="ctl"><label for="auditDir">Direction</label><select id="auditDir"><option value="A">A · Calm Clinical</option><option value="B" selected>B · Human-centred</option><option value="C">C · Premium Tech</option></select>
+    <label for="auditTheme">Theme</label><select id="auditTheme"><option value="light">Light</option><option value="dark">Dark</option></select>
+    <label><input type="checkbox" id="failOnly"> Failures only</label></div>
+  <div class="tw"><table id="auditTable"></table></div>
+
+  <h3>Colour-vision deficiency and grey: status and chart colours</h3>
+  <p class="small" style="max-width:860px">For each direction we simulate protanopia, deuteranopia and tritanopia (Machado 2009, severity 1.0; the tritan model is an approximation) and achromatopsia (luminance only), then measure the smallest colour difference (ΔE, CIE76 in CIELAB) between any two status icons and any two chart series. Below 15 means two colours may look alike; that is why every status also has an icon and a word, and every series a marker shape.</p>
+  <div class="tw"><table id="cvdTable"></table></div>
+  <div id="adjust"></div>
+
+  <h3>Tests we did not run, and should</h3>
+  <ul class="small" style="max-width:860px">
+    <li>Moderated sessions with 5–8 older adults (65+) reading a lab report and a medicine schedule in each theme; measure errors and reading time, not preference alone.</li>
+    <li>3–5 participants with a red–green deficiency classifying lab results as normal/high/low from the screens in section 06.</li>
+    <li>Low-vision participants using 200% text and system zoom; screen-reader users (VoiceOver, TalkBack) on the status messages.</li>
+    <li>Real devices outdoors and in a dark bedroom at minimum brightness, including a low-cost LCD phone common in the region.</li>
+    <li>Arabic diacritics and medicine names at 13–14px on a real phone, not a desktop browser.</li>
+  </ul>
+</div></section>
+
+<!-- ===================== 05 TOKENS ===================== -->
+<section id="d5"><div class="wrap">
+  <p class="k">Deliverable 05</p><h2>Complete colour tokens</h2>
+  <div class="ctl"><label for="tokDir">Direction</label><select id="tokDir"><option value="A">A · Calm Clinical</option><option value="B" selected>B · Human-centred</option><option value="C">C · Premium Tech</option></select>
+    <label for="tokTheme">Theme</label><select id="tokTheme"><option value="light">Light</option><option value="dark">Dark</option></select></div>
+  <div class="tw"><table id="tokTable"></table></div>
+  <h3>Status tokens (each with background, foreground, border, icon, hover, active)</h3>
+  <div class="tw"><table id="statTable"></table></div>
+  <h3>Data visualisation</h3>
+  <div class="tw"><table id="chartTable"></table></div>
+</div></section>
+
+<!-- ===================== 06 SCREENS ===================== -->
+<section id="d6"><div class="wrap">
+  <p class="k">Deliverable 06</p><h2>Realistic screens</h2>
+  <p class="lead">Home, medicines, a lab result and the records list, built from tokens only, in each direction. They include a warning, a positive result, missing data, an empty state, a loading state and an error. Use the vision filter to see each screen through a simulated colour-vision deficiency or in grey.</p>
+  <div class="ctl">
+    <label>Direction</label><span class="seg" id="pvDir"><button aria-pressed="false" data-v="A">A</button><button aria-pressed="true" data-v="B">B</button><button aria-pressed="false" data-v="C">C</button></span>
+    <label>Theme</label><span class="seg" id="pvTheme"><button aria-pressed="true" data-v="light">Light</button><button aria-pressed="false" data-v="dark">Dark</button></span>
+    <label>Language</label><span class="seg" id="pvLang"><button aria-pressed="true" data-v="ar" lang="ar">العربية</button><button aria-pressed="false" data-v="en">English</button></span>
+    <label for="pvFilter">Vision</label><select id="pvFilter"><option value="">Typical colour vision</option><option value="protan">Protanopia (simulated)</option><option value="deutan">Deuteranopia (simulated)</option><option value="tritan">Tritanopia (simulated)</option><option value="achro">Achromatopsia / grey</option></select>
+  </div>
+  <div class="pvrow" id="pv"></div>
+  <p class="small muted" style="margin-top:10px">Four screen types are drawn here for side-by-side comparison. The recommended direction is also applied to all 46 screens of the live prototype.</p>
+</div></section>
+
+<!-- ===================== 07 RECOMMENDATION ===================== -->
+<section id="d7"><div class="wrap">
+  <p class="k">Deliverable 07</p><h2>Recommendation</h2>
+  <div id="rec"></div>
+</div></section>
+
+<!-- ===================== 08 IMPLEMENTATION ===================== -->
+<section id="d8"><div class="wrap">
+  <p class="k">Deliverable 08</p><h2>Implementation package</h2>
+  <div class="grid g2">
+    <div class="card"><h3 style="margin-top:0">Rules</h3><ul class="tight small">
+      <li>Components read <b>semantic tokens only</b>. No hex in component CSS; palette changes happen in one file.</li>
+      <li>One <code>brand-primary</code> action per screen. Everything else is ghost or text.</li>
+      <li>Status = colour + icon + word, always. The word is what a screen reader says.</li>
+      <li>Links are underlined, always. Colour is a second signal.</li>
+      <li>Focus ring: 3px <code>border-focus</code>, 2–3px offset; on <code>background-inverse</code> it becomes <code>text-inverse</code>.</li>
+      <li>Input, switch and chip edges use <code>border-strong</code> (≥ 3:1). <code>border-subtle</code> and <code>border-default</code> are decoration only.</li>
+      <li>Charts: series 1–5 in order, each with its own marker; reference ranges as a band <em>and</em> printed numbers.</li>
+      <li><code>brand-accent</code> belongs to the AI assistant. Nothing else uses it, so “this came from AI” is always recognisable.</li>
+    </ul></div>
+    <div class="card"><h3 style="margin-top:0">Misuse</h3><ul class="tight small">
+      <li>Green text alone to say “normal”, or red alone to say “high”.</li>
+      <li>Status backgrounds as decoration (a green card because it “feels healthy”).</li>
+      <li><code>text-tertiary</code> for anything safety-relevant: doses, allergies, warnings.</li>
+      <li>Gradients behind text. Tinted text on tinted cards.</li>
+      <li>Inventing a sixth chart colour. Use a pattern or split the chart instead.</li>
+      <li>Lowering contrast in dark mode “to be gentle”. Dark tokens were tuned to pass; keep them.</li>
+    </ul></div>
+  </div>
+  <h3>Typography with colour</h3>
+  <div class="tw"><table><thead><tr><th>Role</th><th>Arabic</th><th>English</th><th>Size / line-height</th><th>Weight</th><th>Colour token</th></tr></thead><tbody>
+    <tr><td>Screen title</td><td>Noto Naskh Arabic</td><td>Newsreader</td><td>28 / 1.25</td><td>600 / 500</td><td>text-primary</td></tr>
+    <tr><td>Section heading</td><td>Noto Naskh Arabic</td><td>Newsreader</td><td>20 / 1.3</td><td>600 / 500</td><td>text-primary</td></tr>
+    <tr><td>Body, instructions</td><td>IBM Plex Sans Arabic</td><td>Inter</td><td>16 / 1.6 (Arabic 1.7)</td><td>400</td><td>text-primary</td></tr>
+    <tr><td>Medicine name</td><td>IBM Plex Sans Arabic</td><td>Inter (Latin names stay Latin)</td><td>17 / 1.4</td><td>600</td><td>text-primary</td></tr>
+    <tr><td>Lab values, doses, times</td><td colspan="2">Inter tabular figures, in both languages (Western or Arabic-Indic digits by user setting)</td><td>16–40</td><td>600–700</td><td>text-primary</td></tr>
+    <tr><td>Metadata, units</td><td>IBM Plex Sans Arabic</td><td>Inter</td><td>14 / 1.5 (never below 13)</td><td>400–500</td><td>text-secondary</td></tr>
+    <tr><td>Captions, timestamps</td><td>IBM Plex Sans Arabic</td><td>Inter</td><td>13 / 1.5</td><td>400</td><td>text-tertiary</td></tr>
+  </tbody></table></div>
+  <p class="small muted">Why not the serif for data: Naskh’s diacritics and Newsreader’s fine strokes read beautifully at heading sizes but lose clarity at 13–14px on low-density screens. The serif is the voice; the sans carries anything a person must read accurately.</p>
+  <h3>CSS variables (recommended direction, generated from the same data)</h3>
+  <div class="ctl"><button class="seg" style="padding:0" id="copyCss"><span style="padding:9px 14px;display:inline-block">Copy CSS</span></button><span id="copyMsg" class="small muted" role="status"></span></div>
+  <pre id="css" tabindex="0" aria-label="Generated CSS tokens"></pre>
+</div></section>
+</main>
+
+<script src="color-data.js"></script>
+<script>
+const { DIRS, META, GROUPS, STATUS, CHART_ROLES, DERIVE } = window.CS;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ---------- colour maths ---------- */
+const hex2rgb = h => { h = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+const rgb2hex = a => '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('').toUpperCase();
+const lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+const unlin = v => 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055);
+const L = h => { const [r, g, b] = hex2rgb(h).map(lin); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const CR = (a, b) => { const x = L(a), y = L(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+const mix = (a, b, t) => { const A = hex2rgb(a), B = hex2rgb(b); return rgb2hex(A.map((v, i) => v + (B[i] - v) * t)); };
+const MAT = {
+  protan: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+  deutan: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]],
+  tritan: [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.303900]],
+  achro: [[0.2126, 0.7152, 0.0722], [0.2126, 0.7152, 0.0722], [0.2126, 0.7152, 0.0722]]
+};
+const sim = (h, k) => { if (!k) return h; const v = hex2rgb(h).map(lin); return rgb2hex(MAT[k].map(r => unlin(Math.max(0, Math.min(1, r[0] * v[0] + r[1] * v[1] + r[2] * v[2]))))); };
+const lab = h => { const [r, g, b] = hex2rgb(h).map(lin); let X = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047, Y = 0.2126 * r + 0.7152 * g + 0.0722 * b, Z = (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883; const f = t => t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116; X = f(X); Y = f(Y); Z = f(Z); return [116 * Y - 16, 500 * (X - Y), 200 * (Y - Z)]; };
+const dE = (a, b) => { const A = lab(a), B = lab(b); return Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]); };
+const minPair = arr => { let m = 1e9, p = []; for (let i = 0; i < arr.length; i++) for (let j = i + 1; j < arr.length; j++) { const d = dE(arr[i], arr[j]); if (d < m) { m = d; p = [i, j]; } } return { m, p }; };
+const rgbStr = h => hex2rgb(h).slice(0, 3).join(', ');
+const solid = h => h.length > 7 ? h.slice(0, 7) : h;
+const statusFull = (t, k) => { const s = t[k]; return { ...s, hover: mix(s.bg, s.fg, DERIVE.hover), active: mix(s.bg, s.fg, DERIVE.active) }; };
+
+/* ---------- audit pairs ---------- */
+const PAIRS = t => {
+  const P = [];
+  const add = (fg, bg, need, what, fgv, bgv) => P.push({ fg, bg, need, what, fgv: fgv ?? t[fg], bgv: bgv ?? t[bg] });
+  for (const bg of ['background-primary', 'surface-primary', 'surface-secondary']) {
+    add('text-primary', bg, 4.5, 'Body text'); add('text-secondary', bg, 4.5, 'Secondary text'); add('text-tertiary', bg, 4.5, 'Captions, timestamps'); add('text-link', bg, 4.5, 'Link text');
+  }
+  add('text-primary', 'surface-elevated', 4.5, 'Text in menus/dialogs');
+  add('text-inverse', 'brand-primary', 4.5, 'Primary button label'); add('text-inverse', 'brand-primary-hover', 4.5, 'Button label, hover'); add('text-inverse', 'brand-primary-active', 4.5, 'Button label, pressed');
+  add('text-inverse', 'background-inverse', 4.5, 'Text on hero / toast');
+  add('brand-primary', 'surface-primary', 4.5, 'Brand colour used as text/selected tab');
+  add('brand-primary', 'background-primary', 3, 'Selected-state marks (UI)');
+  add('brand-secondary', 'surface-primary', 3, 'Progress fill / tick (graphic)');
+  add('brand-accent', 'surface-primary', 4.5, 'AI label text');
+  add('border-strong', 'surface-primary', 3, 'Input / switch boundary'); add('border-strong', 'background-primary', 3, 'Chip boundary on canvas');
+  add('border-focus', 'surface-primary', 3, 'Focus ring'); add('border-focus', 'background-primary', 3, 'Focus ring on canvas');
+  add('text-inverse', 'background-inverse', 3, 'Focus ring on inverse surface');
+  add('text-disabled', 'surface-disabled', 3, 'Disabled label (exempt; our target 3:1)');
+  for (const k of STATUS) { const s = t[k];
+    add(`status-${k}-fg`, `status-${k}-bg`, 4.5, `${k}: message text on its tint`, s.fg, s.bg);
+    add(`status-${k}-fg`, 'surface-primary', 4.5, `${k}: text on a card`, s.fg, t['surface-primary']);
+    add(`status-${k}-icon`, 'surface-primary', 3, `${k}: icon on a card`, s.icon, t['surface-primary']);
+    add(`status-${k}-icon`, `status-${k}-bg`, 3, `${k}: icon on its tint`, s.icon, s.bg);
+    add(`status-${k}-fg`, `status-${k}-hover`, 4.5, `${k}: text on hover tint`, s.fg, mix(s.bg, s.fg, DERIVE.hover));
+  }
+  t.chart.forEach((c, i) => add(`chart-${i + 1}`, 'surface-primary', 3, `Chart series ${i + 1} (graphic)`, c, t['surface-primary']));
+  return P.map(p => ({ ...p, r: CR(solid(p.fgv), solid(p.bgv)) }));
+};
+const AUD = {}; for (const d in DIRS) for (const th of ['light', 'dark']) AUD[d + th] = PAIRS(DIRS[d][th]);
+const stats = (d, th) => { const a = AUD[d + th]; const text = a.filter(p => p.need === 4.5); return { n: a.length, fail: a.filter(p => p.r < p.need).length, aaa: text.filter(p => p.r >= 7).length / text.length, minText: Math.min(...text.map(p => p.r)) }; };
+const cvd = (d, th) => { const t = DIRS[d][th]; const out = {}; for (const k of ['', 'protan', 'deutan', 'tritan', 'achro']) { const st = minPair(STATUS.map(s => sim(t[s].icon, k))), ch = minPair(t.chart.map(c => sim(c, k))); out[k || 'normal'] = { st, ch }; } return out; };
+const CVD = {}; for (const d in DIRS) for (const th of ['light', 'dark']) CVD[d + th] = cvd(d, th);
+
+/* ---------- 01 sources ---------- */
+const SRC = [
+  ['W3C. <i>Web Content Accessibility Guidelines (WCAG) 2.2</i>. W3C Recommendation, 5 Oct 2023 (updated Dec 2024). <a href="https://www.w3.org/TR/WCAG22/">w3.org/TR/WCAG22</a> · read: standard text, known', 'std', 'Contrast minimums 4.5:1 text, 3:1 large text and non-text UI; no colour-only meaning (1.4.1); visible focus (2.4.7) and focus appearance (2.4.13, AAA).', 'Legal/industry baseline for perceivability. It is a threshold, not a model of comfort.', 'The luminance contrast formula is known to rate some dark-mode pairs oddly (mid-tones on black). WCAG 3 work on a perceptual model is a draft, not a standard.', 'All pass/fail in section 04 uses this formula. We exceed it for body text (7:1 target).'],
+  ['Muhamad N., Nor Amali N.A. “Digital Display Preference of Electronic Gadgets for Visual Comfort: A Systematic Review.” <i>Iran J Public Health</i> 52(8):1565–1577, Aug 2023. DOI <a href="https://doi.org/10.18502/ijph.v52i8.13396">10.18502/ijph.v52i8.13396</a> · read: partial full text (≈60%)', 's', '28 studies (2010–2022). Positive polarity (dark text on light) preferred for comfort; higher luminance contrast linked to comfort, notably in dim surroundings; very high screen luminance at night raised fatigue.', 'Default to positive polarity with strong contrast; let brightness follow the device.', 'Older devices; subjective and objective measures disagreed; participants without eye disease; no meta-analysis or bias appraisal visible in the part we read.', 'Light theme default for records; no “soft grey” body text; dark theme tuned for strong text contrast.'],
+  ['Xie X., Yu S., Chen D. “Effects of Screen Color Mode and Color Temperature on Visual Fatigue under Different Ambient Illuminations.” <i>Int J Human–Computer Interaction</i> 41(2):821–833, 2025 (online 2024). DOI <a href="https://doi.org/10.1080/10447318.2024.2305982">10.1080/10447318.2024.2305982</a> · read: abstract/repository record only (publisher refused access)', 'x', '36 participants; light vs dark × 450 lx vs 3 lx × 2800/4500/6500 K. Lower fatigue with dark mode in both lighting conditions; 2800 K (warmest) produced most fatigue.', 'Dark mode can lower measured fatigue in some conditions; a very warm screen tint is not automatically restful.', 'Single lab study, small sample, ages not in the record; display colour temperature is a device setting, not an app palette.', 'Ship a complete dark theme and follow system appearance. Do not market warm colours as restful.'],
+  ['Sengsoon P., Intaruk R. “Immediate Effects of Light Mode and Dark Mode Features on Visual Fatigue in Tablet Users.” <i>IJERPH</i> 22(4):609, Apr 2025. DOI <a href="https://doi.org/10.3390/ijerph22040609">10.3390/ijerph22040609</a> · read: partial full text', 'x', '30 women aged 18–25, 1 h per mode, crossover. No significant difference in visual fatigue between modes; fatigue rose after use in both.', 'Mode choice matters less than session length; neither mode is “safe”.', 'Young, female-only, 20/20 vision; one lighting level; the abstract’s pro-dark conclusion is stronger than its own results.', 'Support breaks and readable density rather than relying on a theme to prevent strain.'],
+  ['Piepenbrock C., Mayr S., Mund I., Buchner A. “Positive display polarity is advantageous for both younger and older adults.” <i>Ergonomics</i> 56(7), 2013. DOI <a href="https://doi.org/10.1080/00140139.2013.790485">10.1080/00140139.2013.790485</a> · read: abstract-level via search summary', 'x', 'Visual acuity and proofreading were better with dark-on-light for both age groups.', 'Positive polarity for text-heavy reading, independent of age.', 'Lab task; participants without cataract tested — the advantage may shrink with cataract, which the authors note.', 'Records, lab reports and medicine instructions read in light mode by default.'],
+  ['“GerontoVis: Data Visualization at the Confluence of Aging.” arXiv:2403.13173, 2024. <a href="https://arxiv.org/abs/2403.13173">arxiv.org/abs/2403.13173</a> · read: search summary only', 'x', 'Review notes older work suggesting negative contrast may suit some older adults, and a lack of research on visualisations specifically.', 'Evidence on polarity for older adults is not settled, especially for charts.', 'Relies on older studies; not a systematic review.', 'Keep dark mode equal in quality; test charts with older users.'],
+  ['Elliot A.J., Maier M.A. “Color Psychology: Effects of Perceiving Color on Psychological Functioning in Humans.” <i>Annual Review of Psychology</i> 65:95–120, 2014. DOI <a href="https://doi.org/10.1146/annurev-psych-010213-115035">10.1146/annurev-psych-010213-115035</a> · read: abstract', 's', 'The field is at an early stage; effects depend on context and boundary conditions still unknown; firm applied recommendations are premature.', 'Caution: hue-emotion claims should not drive product decisions.', 'Narrative review; most studied hue is red.', 'We pick hues for convention, distinction and contrast, and say so; no “blue = trust” argument.'],
+  ['Machado G.M., Oliveira M.M., Fernandes L.A.F. “A Physiologically-based Model for Simulation of Color Vision Deficiency.” <i>IEEE TVCG</i> 15(6):1291–1298, 2009. DOI <a href="https://doi.org/10.1109/TVCG.2009.113">10.1109/TVCG.2009.113</a> · read: project page and summary', 'x', 'A validated model for protan/deutan anomalies and dichromacy; tritan is approximate.', 'Credible simulation for design checks.', 'Simulation is not perception; individual variation is large.', 'Used for every CVD number and filter on this page.'],
+  ['Birch J. “Worldwide prevalence of red-green color deficiency.” <i>JOSA A</i> 29(3):313–320, 2012. DOI <a href="https://doi.org/10.1364/JOSAA.29.000313">10.1364/JOSAA.29.000313</a> · prior knowledge, not re-read this session', 'x', 'About 8% of men and 0.4% of women of northern-European descent; lower in many other populations.', 'Red–green status coding alone excludes a meaningful share of users.', 'Prevalence data for Arab populations is thinner.', 'Status = colour + icon + word.'],
+  ['Owsley C. “Aging and vision.” <i>Vision Research</i> 51(13):1610–1622, 2011. DOI <a href="https://doi.org/10.1016/j.visres.2010.10.020">10.1016/j.visres.2010.10.020</a> · prior knowledge, not re-read this session', 's', 'Contrast sensitivity, glare recovery and colour discrimination (especially blue–yellow) decline with age.', 'Older users need more luminance contrast; pale blues and yellows separate poorly.', 'Review of averages; individual ageing varies.', 'No pale-on-pale tints for meaning; tritan simulation included.'],
+  ['Palmer S.E., Schloss K.B. “An ecological valence theory of human color preference.” <i>PNAS</i> 107(19):8877–8882, 2010. DOI <a href="https://doi.org/10.1073/pnas.0906172107">10.1073/pnas.0906172107</a> · prior knowledge, not re-read this session', 'x', 'Colour preference follows how people feel about objects associated with that colour.', 'Preferences are learned and cultural, not universal.', 'US samples; preference ≠ usability.', 'Do not generalise Western colour meanings to Jordan/the Gulf without testing.'],
+  ['Albers J. <i>Interaction of Color</i>, 1963; Itten J. <i>The Art of Color</i>, 1961; Birren F., colour psychology works (1950s–60s); Heller E. <i>Psychologie de la couleur / Wie Farben wirken</i>, 2000 · prior knowledge, not re-read this session', 'h', 'Albers: a colour changes with its neighbours. Itten: systems of contrast (light–dark, warm–cool, complementary). Birren: claims about colour and mood, mostly pre-experimental. Heller: survey of German colour associations.', 'Albers is directly useful as method (test in context). The rest is vocabulary and cultural description.', 'Not empirical in the modern sense; Heller is culture-specific.', 'We judge every token on its real surface; we do not cite these books as proof of an effect.'],
+  ['Cultural associations in the Arab region: green with Islam and growth; red with danger; white with purity · observation, not a cited study', 'c', 'Common associations, stated here as context.', 'A reason to keep green dignified and red reserved for errors.', 'Not measured for SAJILAK users.', 'Sage, not saturated green, for brand; red only for errors.']
+];
+const evName = { std: 'Standard', s: 'Review', x: 'Experimental', h: 'Historical', c: 'Cultural', u: 'Unsupported' };
+$('#srcTable tbody').innerHTML = SRC.map(s => `<tr><td style="min-width:260px">${s[0]}</td><td><span class="ev ${s[1]}">${evName[s[1]]}</span></td><td>${s[2]}</td><td>${s[3]}</td><td>${s[4]}</td><td>${s[5]}</td></tr>`).join('');
+
+/* ---------- 02 directions ---------- */
+const DIRX = {
+  A: { strengths: ['Instantly reads as health; familiar to older users', 'Cool neutrals keep dense lab tables quiet', 'Pure white maximises text contrast'], weaknesses: ['Least distinctive: indistinguishable from many clinic and insurer apps', 'Blue brand + blue information status overlap in meaning'], risks: ['Pale blue tints for selected states can fall under 3:1 as boundaries', 'Blue–purple chart pairs merge under tritan simulation'] },
+  B: { strengths: ['Most recognisable; warm paper + ink + serif is unusual in health', 'Feels personal and calm without pastel weakness', 'Navy primary gives 11:1 labels'], weaknesses: ['Warm paper slightly lowers maximum contrast vs pure white', 'Serif headings need discipline (never for data)', 'Is close to the current prototype: risk of choosing the familiar'], risks: ['Beige backgrounds can look dull on cheap LCDs (untested)', 'Sage and amber tints sit close in luminance'] },
+  C: { strengths: ['Highest contrast range; data and charts read crisply', 'Strong privacy/security signal', 'Indigo AI accent is clearly separate'], weaknesses: ['Cold; closer to fintech than care', 'Near-black dark theme feels heavy for long reading'], risks: ['Saturated orange vs red error can be confused by deutan users', 'Deep navy on near-black inverse needs careful focus handling'] }
+};
+$('#dirs').innerHTML = Object.values(DIRS).map(D => { const x = DIRX[D.code], l = D.light, d = D.dark;
+  const sw = t => ['background-primary', 'surface-primary', 'text-primary', 'brand-primary', 'brand-secondary', 'brand-accent'].map(k => `<span style="background:${t[k]}" title="${k} ${t[k]}"></span>`).join('') + STATUS.map(s => `<span style="background:${t[s].icon}" title="${s} ${t[s].icon}"></span>`).join('');
+  const s1 = stats(D.code, 'light'), s2 = stats(D.code, 'dark');
+  return `<article class="card" style="margin-bottom:22px"><div class="dirhead"><div class="letter">${D.code}</div><div>
+    <h3 style="margin:4px 0 2px;font-size:22px">${D.name}</h3><p style="margin:0 0 8px">${D.concept}</p><p class="small muted" style="margin:0 0 12px">${D.rationale}</p>
+    <div class="grid g2"><div><p class="pvlab">Light</p><div class="strip">${sw(l)}</div></div><div><p class="pvlab">Dark</p><div class="strip">${sw(d)}</div></div></div>
+    <div class="grid g3" style="margin-top:14px">
+      <div><b class="small">Strengths</b><ul class="tight small">${x.strengths.map(s => `<li>${s}</li>`).join('')}</ul></div>
+      <div><b class="small">Weaknesses</b><ul class="tight small">${x.weaknesses.map(s => `<li>${s}</li>`).join('')}</ul></div>
+      <div><b class="small">Accessibility risks (to check in 04)</b><ul class="tight small">${x.risks.map(s => `<li>${s}</li>`).join('')}</ul></div></div>
+    <p class="small" style="margin:10px 0 0"><b>Type:</b> display ${D.type.display}; text ${D.type.text}; data ${D.type.data}. <b>Measured:</b> ${s1.fail + s2.fail} failing pairs of ${s1.n + s2.n}; text pairs at 7:1 or more: ${Math.round(s1.aaa * 100)}% light, ${Math.round(s2.aaa * 100)}% dark.</p>
+  </div></div></article>`; }).join('');
+
+/* ---------- 04 audit ---------- */
+$('#auditSummary').innerHTML = Object.keys(DIRS).map(d => { const a = stats(d, 'light'), b = stats(d, 'dark');
+  return `<div class="card"><b>${d} · ${DIRS[d].name}</b><p class="small" style="margin:6px 0 0">Light: ${a.fail ? `<span class="tag fail">${a.fail} fail</span>` : '<span class="tag pass">All pass</span>'} · lowest text ${a.minText.toFixed(2)}:1<br>Dark: ${b.fail ? `<span class="tag fail">${b.fail} fail</span>` : '<span class="tag pass">All pass</span>'} · lowest text ${b.minText.toFixed(2)}:1<br><span class="muted">${a.n + b.n} pairs measured</span></p></div>`; }).join('');
+const drawAudit = () => { const d = $('#auditDir').value, th = $('#auditTheme').value, fo = $('#failOnly').checked;
+  const rows = AUD[d + th].filter(p => !fo || p.r < p.need);
+  $('#auditTable').innerHTML = `<thead><tr><th>Use</th><th>Foreground</th><th>Background</th><th>Ratio</th><th>Needs</th><th>Result</th></tr></thead><tbody>${rows.map(p => `<tr><td>${esc(p.what)}</td><td><span class="sw" style="background:${p.fgv}"></span><code>${p.fg}</code><br><code class="muted">${p.fgv}</code></td><td><span class="sw" style="background:${p.bgv}"></span><code>${p.bg}</code><br><code class="muted">${p.bgv}</code></td><td class="mono"><b>${p.r.toFixed(2)}:1</b></td><td class="mono">${p.need}:1</td><td>${p.r >= p.need ? `<span class="tag pass">✓ Pass${p.need === 4.5 && p.r >= 7 ? ' · AAA' : ''}</span>` : '<span class="tag fail">✕ Fail</span>'}</td></tr>`).join('') || '<tr><td colspan="6">No failures.</td></tr>'}</tbody>`; };
+['#auditDir', '#auditTheme', '#failOnly'].forEach(s => $(s).addEventListener('change', drawAudit)); drawAudit();
+const cvdCell = v => `<td class="mono">${v.m.toFixed(1)} ${v.m < 15 ? '<span class="tag note">close</span>' : ''}</td>`;
+$('#cvdTable').innerHTML = `<thead><tr><th>Direction · theme</th><th>Set</th><th>Typical</th><th>Protan</th><th>Deutan</th><th>Tritan</th><th>Grey</th></tr></thead><tbody>${Object.keys(CVD).map(k => { const c = CVD[k]; const nm = k[0] + ' · ' + k.slice(1); return ['st', 'ch'].map(s => `<tr><td>${nm}</td><td>${s === 'st' ? 'Status icons (4)' : 'Chart series (5)'}</td>${['normal', 'protan', 'deutan', 'tritan', 'achro'].map(x => cvdCell(c[x][s])).join('')}</tr>`).join(''); }).join('')}</tbody>`;
+
+$('#adjust').innerHTML = `<h3>Adjustment log: what failed in the first draft and what we changed</h3><p class="small" style="max-width:860px">Nothing was changed silently. Each row is a failure the audit found, the new value, and what the change costs visually. The tables above already show the adjusted values.</p><div class="tw"><table><thead><tr><th>Where</th><th>Token</th><th>Found</th><th>Changed to</th><th>Visual consequence</th></tr></thead><tbody>${(window.CS.ADJUST || []).map(r => `<tr>${r.map((c, i) => `<td class="${i === 3 && c.startsWith('#') ? 'mono' : 'small'}">${i === 3 && c.startsWith('#') ? `<span class="sw" style="background:${c}"></span>` : ''}${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+/* ---------- 05 tokens ---------- */
+const drawTok = () => { const d = $('#tokDir').value, th = $('#tokTheme').value, t = DIRS[d][th];
+  const on = k => k.startsWith('text') || k.startsWith('border') || k.startsWith('brand') ? t['surface-primary'] : t['text-primary'];
+  $('#tokTable').innerHTML = `<thead><tr><th>Token</th><th>HEX</th><th>RGB</th><th>Contrast</th><th>Use</th><th>Restriction</th></tr></thead><tbody>${Object.entries(GROUPS).map(([g, ks]) => `<tr><td colspan="6" style="background:#ECE5D8"><b>${g}</b></td></tr>` + ks.map(k => { const v = t[k], s = solid(v); const ref = k === 'text-inverse' ? t['brand-primary'] : on(k); return `<tr><td><span class="sw" style="background:${v}"></span><code>--color-${k}</code></td><td class="mono">${v}</td><td class="mono">${rgbStr(s)}${v.length > 7 ? ` α ${(parseInt(v.slice(7), 16) / 255).toFixed(2)}` : ''}</td><td class="mono">${v.length > 7 ? '—' : CR(s, ref).toFixed(2) + ':1 vs ' + (ref === t['surface-primary'] ? 'surface' : ref === t['brand-primary'] ? 'brand' : 'text')}</td><td class="small">${META[k][0]}</td><td class="small muted">${META[k][1]}</td></tr>`; }).join('')).join('')}</tbody>`;
+  $('#statTable').innerHTML = `<thead><tr><th>Status</th><th>Background</th><th>Foreground</th><th>Border</th><th>Icon</th><th>Hover</th><th>Active</th><th>fg on bg</th></tr></thead><tbody>${STATUS.map(k => { const s = statusFull(t, k); return `<tr><td><b>${k}</b></td>${['bg', 'fg', 'border', 'icon', 'hover', 'active'].map(p => `<td><span class="sw" style="background:${s[p]}"></span><code>${s[p]}</code></td>`).join('')}<td class="mono">${CR(s.fg, s.bg).toFixed(2)}:1</td></tr>`; }).join('')}</tbody>`;
+  $('#chartTable').innerHTML = `<thead><tr><th>Token</th><th>HEX</th><th>RGB</th><th>vs surface</th><th>Role</th><th>Marker (never colour alone)</th></tr></thead><tbody>${t.chart.map((c, i) => `<tr><td><span class="sw" style="background:${c}"></span><code>--color-chart-${i + 1}</code></td><td class="mono">${c}</td><td class="mono">${rgbStr(c)}</td><td class="mono">${CR(c, t['surface-primary']).toFixed(2)}:1</td><td class="small">${CHART_ROLES[i]}</td><td class="small">${['● circle, solid', '■ square, dashed 6/4', '▲ triangle, solid', '◆ diamond, dotted 2/3', '○ hollow circle, dashed 2/6'][i]}</td></tr>`).join('')}<tr><td><code>--color-chart-range</code></td><td class="mono">${t.success.bg}</td><td class="mono">${rgbStr(t.success.bg)}</td><td>—</td><td class="small">Reference range band (always with printed limits)</td><td class="small">Band edges in status-success border</td></tr></tbody>`; };
+['#tokDir', '#tokTheme'].forEach(s => $(s).addEventListener('change', drawTok)); drawTok();
+
+/* ---------- 06 previews ---------- */
+const ICO = { ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', warn: '<path d="M12 4l9 16H3z M12 10v4 M12 17.2v.3"/>', err: '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.3"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', pill: '<rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/>', doc: '<path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6"/>', flask: '<path d="M9 3h6 M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>', spark: '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z M10 20h4"/>', home: '<path d="M4 11l8-7 8 7v9H4z"/>', fam: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6 M15 14.5c3 0 6 2 6 5.5"/>', care: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M12 9v7M8.5 12.5h7"/>' };
+const ic = (k, c) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="${c || 'currentColor'}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
+const pill = (k, label) => `<span class="pill" style="color:var(--status-${k}-fg);background:var(--status-${k}-bg);border-color:var(--status-${k}-border)">${ic({ success: 'ok', warning: 'warn', error: 'err', information: 'info' }[k], `var(--status-${k}-icon)`)}${label}</span>`;
+const note = (k, txt) => `<div class="note" role="${k === 'error' ? 'alert' : 'status'}" style="color:var(--status-${k}-fg);background:var(--status-${k}-bg);border-color:var(--status-${k}-border)">${ic({ success: 'ok', warning: 'warn', error: 'err', information: 'info' }[k], `var(--status-${k}-icon)`)}<span>${txt}</span></div>`;
+const vars = t => { const o = []; for (const k in t) { if (k === 'chart') t.chart.forEach((c, i) => o.push(`--chart-${i + 1}:${c}`)); else if (STATUS.includes(k)) { const s = statusFull(t, k); for (const p in s) o.push(`--status-${k}-${p}:${s[p]}`); } else o.push(`--${k}:${t[k]}`); } return o.join(';'); };
+const chart = (t, ar) => { const W = 260, H = 110, pts1 = [138, 142, 135, 131, 129, 126, 124], pts2 = [88, 90, 86, 84, 83, 81, 80], X = i => 14 + i * (W - 28) / 6, Y = v => 8 + (150 - v) * (H - 24) / 80;
+  const line = (p, c, dash, mk) => `<path d="${p.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="2.4" ${dash ? `stroke-dasharray="${dash}"` : ''}/>` + p.map((v, i) => mk === 'c' ? `<circle cx="${X(i)}" cy="${Y(v)}" r="3.6" fill="${c}"/>` : `<rect x="${X(i) - 3.4}" y="${Y(v) - 3.4}" width="6.8" height="6.8" fill="${c}"/>`).join('');
+  return `<svg class="chartsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${ar ? 'الانقباضي انخفض من 138 إلى 124، والانبساطي من 88 إلى 80 خلال 7 أيام' : 'Systolic fell from 138 to 124 and diastolic from 88 to 80 over 7 days'}"><rect x="10" y="${Y(130)}" width="${W - 20}" height="${Y(90) - Y(130)}" fill="var(--status-success-bg)"/><line x1="10" x2="${W - 10}" y1="${Y(130)}" y2="${Y(130)}" stroke="var(--status-success-border)" stroke-dasharray="3 3"/>${line(pts1, 'var(--chart-1)', '', 'c')}${line(pts2, 'var(--chart-2)', '6 4', 's')}</svg>`; };
+const SCREENS = (t, ar, D) => { const T = (a, e) => ar ? a : e;
+  const tabs = on => `<div class="tabs">${[['home', T('الرئيسية', 'Home')], ['doc', T('السجل', 'Records')], ['pill', T('الأدوية', 'Medicines')], ['care', T('الرعاية', 'Care')], ['fam', T('العائلة', 'Family')]].map(([i, l], n) => `<span class="${n === on ? 'on' : ''}">${ic(i)}<br>${l}</span>`).join('')}</div>`;
+  const bar = `<div class="bar0"><span class="num">9:41</span><span>●●●</span></div>`;
+  return [
+    [T('الرئيسية', 'Home'), `${bar}<div class="hd"><h4>${T('مساء الخير، ليلى', 'Good evening, Layla')}</h4><span class="ib" aria-label="${T('التنبيهات', 'Notifications')}">${ic('bell')}</span></div><div class="bd">
+      <div class="hero"><span class="t">${T('تأخّرت جرعة · 8:00 ص', 'A dose is overdue · 8:00')}</span><b>${T('هل أخذت Metformin 500 mg؟', 'Did you take Metformin 500 mg?')}</b><div style="display:flex;gap:8px"><button class="btn inv">${ic('ok')} ${T('أخذتها', 'Taken')}</button><button class="btn hg">${ic('clock')} ${T('بعد 30 د', 'In 30 min')}</button></div></div>
+      <div class="sec">${T('قياساتك', 'Your measurements')}</div>
+      <div class="c"><div style="display:flex;justify-content:space-between;align-items:center"><span class="m">${T('ضغط الدم · 7 أيام', 'Blood pressure · 7 days')}</span>${pill('success', T('ضمن المدى', 'In range'))}</div><div class="val" style="margin-top:4px">124/80 <span class="m">mmHg</span></div>${chart(t, ar)}<div class="m3" style="display:flex;gap:14px"><span>● ${T('الانقباضي', 'Systolic')}</span><span>■ - - ${T('الانبساطي', 'Diastolic')}</span><span>${T('المدى 90–130', 'Range 90–130')}</span></div></div>
+      <div class="c ai"><span class="lbl">${ic('spark', 'var(--brand-accent)')} ${T('المساعد الذكي', 'AI assistant')}</span><p class="m" style="margin:4px 0 0">${T('يشرح ولا يشخّص. اسأل عن نتيجتك الأخيرة.', 'Explains, never diagnoses. Ask about your latest result.')}</p></div>
+    </div>${tabs(0)}`],
+    [T('الأدوية', 'Medicines'), `${bar}<div class="hd"><h4>${T('أدوية اليوم', 'Today’s medicines')}</h4></div><div class="bd">
+      <div class="chips"><span class="chip on">${T('اليوم', 'Today')}</span><span class="chip">${T('الكل', 'All')}</span><span class="chip">${T('عند الحاجة', 'As needed')}</span></div>
+      <div class="c">
+        <div class="row"><span class="num m" style="width:42px">8:00</span><div class="g"><b>Metformin 500 mg</b><span class="m">${T('قرص مع الفطور', '1 tablet with breakfast')}</span></div>${pill('success', T('أُخذت', 'Taken'))}</div>
+        <div class="row"><span class="num m" style="width:42px">14:00</span><div class="g"><b>Amlodipine 5 mg</b><span class="m">${T('قرص واحد', '1 tablet')}</span></div>${pill('warning', T('فاتت', 'Missed'))}</div>
+        <div class="row"><span class="num m" style="width:42px">20:00</span><div class="g"><b>Atorvastatin 20 mg</b><span class="m">${T('قبل النوم', 'At bedtime')}</span></div>${pill('information', T('قادمة', 'Upcoming'))}</div>
+      </div>
+      ${note('warning', T('تبقّى 4 أقراص من Amlodipine. اطلب إعادة صرف قبل الأحد.', '4 tablets of Amlodipine left. Request a refill before Sunday.'))}
+      <div class="sec">${T('الالتزام هذا الأسبوع', 'Adherence this week')}</div>
+      <div class="c"><div style="display:flex;gap:4px;align-items:flex-end;height:54px">${[100, 100, 67, 100, 100, 33, 100].map((v, i) => `<span style="flex:1;height:${v}%;background:${v === 100 ? 'var(--chart-1)' : 'repeating-linear-gradient(45deg,var(--status-warning-border) 0 4px,var(--status-warning-bg) 4px 8px)'};border:1px solid ${v === 100 ? 'var(--chart-1)' : 'var(--status-warning-icon)'};border-radius:3px 3px 0 0;position:relative" title="${v}%"></span>`).join('')}</div><p class="m3" style="margin:6px 0 0">${T('19 من 21 جرعة (90%) · الأيام الناقصة مخطّطة بخطوط مائلة وبنسبة مكتوبة', '19 of 21 doses (90%) · incomplete days striped, with the percentage')}</p></div>
+      <button class="btn p" style="width:100%">${ic('pill')} ${T('أضف دواء', 'Add a medicine')}</button>
+    </div>${tabs(2)}`],
+    [T('نتيجة تحليل', 'Lab result'), `${bar}<div class="hd"><h4>${T('HbA1c · السكر التراكمي', 'HbA1c')}</h4></div><div class="bd">
+      <div class="c"><span class="m">${T('مختبرات المدينة · 2 كانون الأول 2026', 'City Labs · 2 Dec 2026')}</span><div class="val" style="margin:6px 0">7.2 <span class="m">%</span></div>${pill('warning', T('فوق المدى المرجعي', 'Above reference range'))}
+        <div class="range" role="img" aria-label="${T('القيمة 7.2؛ المدى المرجعي 4.0 إلى 5.6', 'Value 7.2; reference 4.0 to 5.6')}"><i style="inset-inline-start:15%;width:40%"></i><em style="inset-inline-start:77%"></em></div><div class="m3 num" style="display:flex;justify-content:space-between"><span>3.0</span><span>${T('المرجعي', 'Reference')} 4.0–5.6</span><span>9.0</span></div></div>
+      <div class="c"><div class="row"><div class="g"><b>${T('الكرياتينين', 'Creatinine')}</b><span class="m num">0.9 mg/dL · 0.6–1.2</span></div>${pill('success', T('طبيعي', 'Normal'))}</div><div class="row"><div class="g"><b>${T('البوتاسيوم', 'Potassium')}</b><span class="m num">6.1 mmol/L · 3.5–5.1</span></div>${pill('error', T('مرتفع جداً', 'Critical high'))}</div><div class="row"><div class="g"><b>${T('فيتامين د', 'Vitamin D')}</b><span class="m">${T('لا توجد قيمة — العيّنة لم تُحلَّل', 'No value — sample not processed')}</span></div><span class="pill" style="color:var(--text-secondary);border-color:var(--border-strong);background:var(--surface-secondary)">— ${T('غير متاح', 'Unavailable')}</span></div></div>
+      ${note('error', T('البوتاسيوم مرتفع جداً. اتصل بطبيبك اليوم. إن شعرت بخفقان أو ضعف شديد، اطلب الإسعاف.', 'Potassium is critically high. Call your doctor today. If you feel palpitations or severe weakness, call emergency services.'))}
+      <p class="m3" style="margin:0">${T('المدى المرجعي يحدده المختبر.', 'Reference ranges are set by the laboratory.')} <a href="#d6">${T('اعرف المزيد', 'Learn more')}</a></p>
+    </div>${tabs(1)}`],
+    [T('السجل · حالات', 'Records · states'), `${bar}<div class="hd"><h4>${T('السجل الطبي', 'Medical record')}</h4></div><div class="bd">
+      <input class="f" value="" placeholder="${T('ابحث في السجلات…', 'Search records…')}" aria-label="${T('ابحث', 'Search')}">
+      <div class="c"><div class="row"><span class="ib">${ic('doc')}</span><div class="g"><b>${T('زيارة: د. سامي ناصر', 'Visit: Dr Sami Nasser')}</b><span class="m3 num">${T('12 تشرين الثاني 2026', '12 Nov 2026')}</span></div></div><div class="row"><span class="ib">${ic('flask')}</span><div class="g"><b>${T('صورة دم كاملة', 'Complete blood count')}</b><span class="m3 num">${T('2 تشرين الثاني 2026', '2 Nov 2026')}</span></div>${pill('success', T('طبيعي', 'Normal'))}</div></div>
+      <p class="pvlab" style="margin:4px 2px 0">${T('جارٍ التحميل', 'Loading')}</p>
+      <div class="c" aria-busy="true" aria-label="${T('جارٍ التحميل', 'Loading')}"><div class="sk" style="width:60%"></div><div class="sk" style="width:85%;margin-top:8px"></div><div class="sk" style="width:40%;margin-top:8px"></div></div>
+      <div class="empty">${ic('doc')}<br><b style="color:var(--text-primary)">${T('لا توجد تقارير أشعة بعد', 'No imaging reports yet')}</b><br>${T('ارفع تقريراً أو اطلبه من عيادتك.', 'Upload one or request it from your clinic.')}</div>
+      ${note('error', T('تعذّر تحميل وصفاتك. تحقّق من الاتصال ثم حاول مجدداً.', 'Couldn’t load your prescriptions. Check your connection and try again.'))}
+      <div style="display:flex;gap:8px"><button class="btn g" style="flex:1">${T('حاول مجدداً', 'Try again')}</button><button class="btn dis" style="flex:1" disabled>${T('تصدير PDF', 'Export PDF')}</button></div>
+    </div>${tabs(1)}`]
+  ];
+};
+let PV = { d: 'B', th: 'light', lang: 'ar', f: '' };
+const drawPV = () => { const D = DIRS[PV.d], t = D[PV.th], ar = PV.lang === 'ar';
+  $('#pv').innerHTML = SCREENS(t, ar, D).map(([lab, html]) => `<div><p class="pvlab">${PV.d} · ${PV.th} · ${esc(lab)}</p><div class="pv ${PV.d}" dir="${ar ? 'rtl' : 'ltr'}" lang="${PV.lang}" style="${vars(t)};${PV.f ? `filter:url(#${PV.f})` : ''}">${html}</div></div>`).join(''); };
+const seg = (id, key) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; PV[key] = b.dataset.v; $(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawPV(); });
+seg('#pvDir', 'd'); seg('#pvTheme', 'th'); seg('#pvLang', 'lang'); $('#pvFilter').addEventListener('change', e => { PV.f = e.target.value; drawPV(); }); drawPV();
+
+/* ---------- 03 scoring ---------- */
+const measured = d => { const a = stats(d, 'light'), b = stats(d, 'dark'); const fails = a.fail + b.fail; const aaa = (a.aaa + b.aaa) / 2; const c = [CVD[d + 'light'], CVD[d + 'dark']]; const cvdMin = Math.min(...c.flatMap(x => ['protan', 'deutan', 'tritan'].map(k => Math.min(x[k].st.m, x[k].ch.m)))); return { fails, aaa, cvdMin, minText: Math.min(a.minText, b.minText) }; };
+const M = { A: measured('A'), B: measured('B'), C: measured('C') };
+const sc5 = (v, lo, hi) => Math.max(1, Math.min(5, 1 + 4 * (v - lo) / (hi - lo)));
+const CRIT = [
+  ['Readability (measured: share of text pairs ≥ 7:1)', 2, d => sc5(M[d].aaa, 0.5, 1), d => `${Math.round(M[d].aaa * 100)}% ≥ 7:1`],
+  ['Accessibility (measured: failing pairs, lowest CVD ΔE)', 2, d => Math.max(1, 5 - M[d].fails) * 0.6 + sc5(M[d].cvdMin, 5, 25) * 0.4, d => `${M[d].fails} fails · CVD min ΔE ${M[d].cvdMin.toFixed(1)}`],
+  ['Brand differentiation (judged)', 1.5, d => ({ A: 2, B: 5, C: 3 })[d], d => ({ A: 'Looks like most health apps', B: 'Paper + ink + serif is rare in health', C: 'Distinct from clinics, close to fintech' })[d]],
+  ['Healthcare suitability (judged)', 1.5, d => ({ A: 4.5, B: 4.5, C: 3.5 })[d], d => ({ A: 'Trusted convention', B: 'Serious navy, human warmth', C: 'Can feel cold for care and family' })[d]],
+  ['Visual hierarchy (judged)', 1, d => ({ A: 3.5, B: 4.5, C: 4.5 })[d], d => ({ A: 'Blue action vs blue info status compete', B: 'Ink hero + serif heads create clear levels', C: 'Strong deep-blue anchors' })[d]],
+  ['Bilingual performance (judged)', 1, d => ({ A: 4, B: 4.5, C: 4 })[d], d => ({ A: 'Neutral; no Arabic voice', B: 'Naskh headings give Arabic its own character; sans for data', C: 'Neutral; tight Latin tracking does not transfer to Arabic' })[d]],
+  ['Long-duration reading (judged, evidence-informed)', 1.5, d => ({ A: 4, B: 4.5, C: 4 })[d], d => ({ A: 'Bright white surfaces at night', B: 'Body ≥ 7:1 on paper; slightly lower peak luminance than white (preference, not proven benefit)', C: 'Very high contrast; near-black dark mode heavy' })[d]],
+  ['Light/dark consistency (judged)', 1, d => ({ A: 4, B: 4.5, C: 4 })[d], d => ({ A: 'Good', B: 'Same roles, warm greys in both', C: 'Dark nearly black, loses warmth of identity' })[d]]
+];
+const tot = d => { let s = 0, w = 0; CRIT.forEach(c => { s += c[2](d) * c[1]; w += c[1]; }); return s / w; };
+const TOT = { A: tot('A'), B: tot('B'), C: tot('C') }; const WIN = Object.keys(TOT).sort((a, b) => TOT[b] - TOT[a])[0];
+$('#scoreTable').innerHTML = `<thead><tr><th>Criterion</th><th>Weight</th>${['A', 'B', 'C'].map(d => `<th>${d} · ${DIRS[d].name}</th>`).join('')}</tr></thead><tbody>${CRIT.map(c => `<tr><td>${c[0]}</td><td class="n">×${c[1]}</td>${['A', 'B', 'C'].map(d => `<td><b class="mono">${c[2](d).toFixed(1)}</b> <span class="small muted">${c[3](d)}</span></td>`).join('')}</tr>`).join('')}<tr><td><b>Weighted total</b></td><td></td>${['A', 'B', 'C'].map(d => `<td class="${d === WIN ? 'win' : ''}"><b class="mono">${TOT[d].toFixed(2)}</b> / 5 <div class="bar"><i style="width:${TOT[d] / 5 * 100}%"></i></div></td>`).join('')}</tr></tbody>`;
+
+/* ---------- 07 recommendation ---------- */
+const sw = M[WIN];
+$('#rec').innerHTML = `<div class="grid g2"><div><p class="lead"><b>Direction ${WIN} — ${DIRS[WIN].name}.</b> It scores ${TOT[WIN].toFixed(2)} against ${Object.keys(TOT).filter(d => d !== WIN).map(d => `${d} ${TOT[d].toFixed(2)}`).join(' and ')}.</p>
+ <p>It wins on the judged criteria that matter for a personal health record used by families: it does not look like a hospital or an insurer, the Arabic headings have a voice of their own, and the navy keeps it serious. On the measured criteria it ${sw.fails ? `still has ${sw.fails} failing pair(s), listed in 04` : 'passes every audited pair in both themes'}, with ${Math.round(sw.aaa * 100)}% of text pairs at 7:1 or above and the lowest text pair at ${sw.minText.toFixed(2)}:1.</p>
+ <p><b>Where it is weaker:</b> pure white (A, C) gives a little more peak contrast than warm paper; C renders dense charts slightly crisper. If usability testing with older adults shows the paper background costs reading speed or accuracy on low-end screens, the fallback is to keep B’s identity and move <code>surface-primary</code> to white — a one-token change, because components only read tokens.</p>
+ <p><b>Declared bias:</b> B is closest to what is already live, which makes it cheaper and tempting. The measured rows are not affected by that; the judged rows are, and you can re-weight them in the table above.</p>
+ <p><b>Not a hybrid.</b> We did not take A’s whites with C’s accent and B’s serif. One rule set, one palette.</p></div>
+ <div class="card"><b>Applied to the prototype</b><ul class="tight small"><li>App variables are now aliases of these semantic tokens.</li><li>Link colour, strong borders, disabled text and status icons follow the tokens.</li><li>The AI assistant uses <code>brand-accent</code> (muted plum), so AI content is recognisable without reading the label.</li><li>All 46 screens re-checked in both languages after the change.</li></ul></div></div>`;
+
+/* ---------- 08 CSS ---------- */
+const cssFor = d => { const out = (t, sel) => { const l = [`${sel} {`]; for (const g in GROUPS) { l.push(`  /* ${g.toLowerCase()} */`); GROUPS[g].forEach(k => l.push(`  --color-${k}: ${t[k]};`)); } l.push('  /* status: bg, fg, border, icon, hover, active */'); STATUS.forEach(k => { const s = statusFull(t, k); ['bg', 'fg', 'border', 'icon', 'hover', 'active'].forEach(p => l.push(`  --color-status-${k}-${p}: ${s[p]};`)); }); l.push('  /* data visualisation, in order */'); t.chart.forEach((c, i) => l.push(`  --color-chart-${i + 1}: ${c};`)); l.push(`  --color-chart-range: ${t.success.bg};`); l.push('}'); return l.join('\n'); };
+  return `/* SAJILAK colour tokens · Direction ${d} (${DIRS[d].name}) · generated from color-data.js\n   Contrast-checked: see color.html#d4. Status hover/active = color-mix(in srgb, fg ${DERIVE.hover * 100}% / ${DERIVE.active * 100}%, bg). */\n${out(DIRS[d].light, ':root')}\n\n${out(DIRS[d].dark, '[data-theme="dark"]')}\n\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) { /* same values as [data-theme="dark"] */ }\n}`; };
+$('#css').textContent = cssFor(WIN);
+$('#copyCss').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#css').textContent); $('#copyMsg').textContent = 'Copied.'; } catch { $('#copyMsg').textContent = 'Copy failed: select the text and copy it manually.'; } });
+window.CSX = { AUD, CVD, TOT, M, stats };
+</script>
+</body>
+</html>

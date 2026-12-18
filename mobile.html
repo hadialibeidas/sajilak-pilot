@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAJILAK — Mobile App Presentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1D4ED8;--sky:#7DB4F5;--bg:#E9EEF5;--bg2:#F3F6FA;--navy:#0B1F3A;--ink2:#3F4F66;
+  --green:#2E7D5B;--amber:#9A5B00;--red:#B42318;
+  --swiss:"Helvetica Neue",Helvetica,"Inter",Arial,sans-serif;
+  --ar:"IBM Plex Sans Arabic","Helvetica Neue",Helvetica,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg2);color:var(--navy);font:400 16px/1.6 var(--swiss);-webkit-font-smoothing:antialiased}
+[lang=ar] body,body:lang(ar){font-family:var(--ar)}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.label{font:500 12px/1.2 var(--swiss);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.ar{font-family:var(--ar)}
+
+/* top bar */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;flex-wrap:wrap}
+.lock{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy)}
+.lock svg{width:40px;height:40px}
+.lock b{display:block;font:600 20px/1 var(--ar)}
+.lock span{font:500 10.5px var(--swiss);letter-spacing:.3em}
+.seg{display:inline-flex;background:#fff;border-radius:999px;padding:4px;box-shadow:0 1px 2px rgb(11 31 58/.06)}
+.seg button{border:0;background:none;min-height:40px;padding:0 16px;border-radius:999px;font:500 14px var(--swiss);color:var(--ink2);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.seg button:lang(ar){font-family:var(--ar)}
+
+/* hero stage */
+.stage{position:relative;border-radius:40px;overflow:hidden;background:
+  radial-gradient(60% 70% at 78% 10%,rgb(125 180 245/.45) 0%,rgb(125 180 245/0) 60%),
+  radial-gradient(50% 60% at 10% 100%,rgb(29 78 216/.12) 0%,rgb(29 78 216/0) 70%),
+  linear-gradient(180deg,#E9EEF5 0%,#DCE6F3 100%);
+  padding:56px 40px 70px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:20px;align-items:center;min-height:860px}
+@media(max-width:1060px){.stage{grid-template-columns:1fr;padding:40px 20px 50px}}
+.copy h1{font:300 clamp(40px,5.2vw,68px)/1.02 var(--swiss);letter-spacing:-.03em;margin:16px 0 18px}
+.copy h1 .ar{display:block;font:400 clamp(30px,3.6vw,44px)/1.35 var(--ar);letter-spacing:0;margin-top:12px;color:var(--blue)}
+.copy p{color:var(--ink2);max-width:44ch;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;font-size:14px;font-weight:500;box-shadow:0 1px 2px rgb(11 31 58/.06)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--blue)}
+
+.phones{position:relative;height:820px}
+@media(max-width:1060px){.phones{height:780px}}
+@media(max-width:700px){.phones{height:auto;display:grid;gap:30px;justify-items:center;perspective:none}}
+.iphone{position:absolute;width:300px;height:640px;border-radius:52px;background:#0C1424;padding:11px;box-shadow:
+  0 1px 0 1px #2A3550 inset,0 0 0 2px #46526B,0 40px 80px -30px rgb(11 31 58/.55),0 18px 30px -18px rgb(11 31 58/.35)}
+.iphone .scr{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:#fff}
+.iphone iframe{position:absolute;inset:0;border:0;width:390px;height:844px;transform:scale(.7179);transform-origin:0 0;background:#F3F6FA}
+:dir(rtl) .iphone iframe{transform-origin:0 0}
+.iphone .island{position:absolute;top:20px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:20px;background:#05070C;z-index:3}
+.iphone .glare{position:absolute;inset:0;border-radius:42px;pointer-events:none;z-index:2;background:linear-gradient(115deg,rgb(255 255 255/.18) 0%,rgb(255 255 255/0) 34%,rgb(255 255 255/0) 70%,rgb(255 255 255/.06) 100%)}
+.p1{left:10%;top:40px;z-index:2}
+.p2{right:6%;top:150px;z-index:1}
+@media(max-width:700px){.iphone{position:relative;left:auto!important;right:auto!important;top:auto!important;transform:none!important}}
+
+.bstage{position:relative;height:760px;margin-top:40px;border-radius:40px;background:radial-gradient(50% 60% at 50% 0%,rgb(125 180 245/.35) 0%,rgb(125 180 245/0) 70%),linear-gradient(180deg,#E9EEF5,#DCE6F3)}
+.b1{left:calc(50% - 330px);top:60px;z-index:2}.b2{left:calc(50% + 30px);top:60px;z-index:2}
+.bw1{left:calc(50% - 560px);top:120px}.bw2{left:calc(50% + 350px);top:90px}.bw3{left:calc(50% - 540px);top:430px}.bw4{left:calc(50% + 360px);top:470px}
+.fw .okc{background:#DCFCE7;color:#166534}
+@media(max-width:1180px){.bw1,.bw3{left:12px}.bw2,.bw4{left:auto;right:12px}}
+@media(max-width:860px){.bstage{height:auto;display:grid;gap:30px;justify-items:center;padding:30px 0}.bstage .iphone{position:relative;left:auto;top:auto}.bstage .fw{display:none}}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}.flow div{background:#fff;border-radius:18px;padding:16px;color:var(--ink2);font-size:14px;line-height:1.5}.flow b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
+@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}}
+.iphone .island{top:7px;height:20px;width:80px;margin-left:-40px}
+/* floating widgets */
+.fw{position:absolute;z-index:4;background:rgb(255 255 255/.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:20px;padding:14px 16px;box-shadow:0 1px 2px rgb(11 31 58/.06),0 18px 40px -18px rgb(11 31 58/.3);min-width:180px}
+@media (prefers-reduced-motion:no-preference){.fw{animation:float 7s ease-in-out infinite}.fw.b{animation-delay:-2.3s}.fw.c{animation-delay:-4.6s}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media(max-width:700px){.fw{display:none}}
+.fw .t{font:500 11px var(--swiss);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.fw .t:lang(ar){font-family:var(--ar);letter-spacing:0;text-transform:none;font-size:12.5px}
+.fw .v{font:300 34px/1 var(--swiss);letter-spacing:-.02em;margin:6px 0 4px}
+.fw .v small{font-size:14px;color:var(--ink2);letter-spacing:0}
+.fw .s{font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.fw .ok{color:var(--green);font-weight:600}
+.fw .bars{display:flex;gap:4px;align-items:flex-end;height:30px;margin-top:8px}
+.fw .bars i{flex:1;border-radius:3px;background:var(--sky)}
+.fw .bars i.on{background:var(--blue)}
+.fw .row{display:flex;gap:10px;align-items:center}
+.fw .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#E8F1FE;color:var(--blue)}
+.fw .ic svg{width:20px;height:20px}
+.w1{left:-2%;top:300px}
+.w2{right:0;top:70px}
+.w3{left:36%;bottom:20px}
+@media(max-width:1060px){.w1{left:0}.w3{left:30%}}
+
+/* sections */
+section{padding:90px 0}
+h2{font:500 clamp(28px,3.4vw,42px)/1.12 var(--swiss);letter-spacing:-.02em;margin:12px 0 14px}
+h2 .ar{display:block;font:500 .78em/1.4 var(--ar);color:var(--blue);letter-spacing:0;margin-top:6px}
+.lead{color:var(--ink2);max-width:62ch}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;justify-items:center;margin-top:44px}
+@media(max-width:800px){.duo{grid-template-columns:1fr}}
+.flat .iphone{position:relative;transform:none;left:auto;right:auto;top:auto}
+.cap{max-width:300px;margin-top:18px;font-size:14px;color:var(--ink2)}
+.cap b{display:block;color:var(--navy);font-weight:500;font-size:16px}
+
+/* components board */
+.comp{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+@media(max-width:1000px){.comp{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.comp{grid-template-columns:1fr}}
+.box{background:#fff;border-radius:24px;padding:22px;box-shadow:0 1px 2px rgb(11 31 58/.04),0 10px 28px -14px rgb(11 31 58/.16)}
+.box .label{display:block;margin-bottom:14px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;font:500 15px var(--swiss);border:0}
+.b.p{background:var(--blue);color:#fff}.b.s{background:#E8F1FE;color:#163BA6}.b.g{background:#fff;color:var(--navy);border:1.5px solid #71809A}
+.status{display:grid;gap:8px}
+.st{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-weight:500;font-size:15px}
+.st svg{width:20px;height:20px;flex:none}
+.st.ok{background:#E7F3EC;color:#1F5C41}.st.wa{background:#FDF1DC;color:#7A4700}.st.er{background:#FDE7E4;color:#9B1C12}.st.in{background:#E8F1FE;color:#163BA6}
+.tl{position:relative;display:grid;gap:14px;padding-inline-start:22px}
+.tl::before{content:"";position:absolute;inset-inline-start:6px;top:6px;bottom:6px;width:2px;background:#DCE3ED}
+.tl div{position:relative;font-size:15px}
+.tl div::before{content:"";position:absolute;inset-inline-start:-21px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.tl div.done::before{background:var(--blue)}
+.tl div span{display:block;font-size:13px;color:var(--ink2)}
+.navmock{display:flex;justify-content:space-around;background:#fff;border-radius:20px;padding:10px 6px;border:1px solid #E9EEF5}
+.navmock span{display:grid;justify-items:center;gap:4px;font-size:12px;color:var(--ink2);min-width:52px}
+.navmock span svg{width:22px;height:22px}
+.navmock span.on{color:var(--blue);font-weight:600}
+.notif{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:#F7F9FC;border:1px solid #E9EEF5}
+.notif .ic{width:38px;height:38px;border-radius:12px;background:#E8F1FE;color:var(--blue);display:grid;place-items:center;flex:none}
+.notif .ic svg{width:20px;height:20px}
+.notif b{display:block;font-weight:500}
+.notif span{font-size:13.5px;color:var(--ink2)}
+.prog{height:8px;border-radius:4px;background:#E9EEF5;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.kv{display:flex;justify-content:space-between;font-size:14px;margin:12px 0 6px}
+.kv b{font:300 28px/1 var(--swiss)}
+.honest{margin-top:40px;padding:18px 22px;border-radius:18px;background:#fff;color:var(--ink2);font-size:15px;box-shadow:0 1px 2px rgb(11 31 58/.04)}
+.honest b{color:var(--navy);font-weight:500}
+footer{padding:40px 0 60px;color:var(--ink2);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="lock" href="index.html" aria-label="SAJILAK, سجّلك — open the app">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="26" y="15" width="5" height="15" rx="2.5" fill="#0B2D5B"/><rect x="33" y="12" width="5" height="18" rx="2.5" fill="#0B2D5B"/><rect x="40" y="8" width="5" height="22" rx="2.5" fill="#3B82F6"/><path d="M45 34H24c0 9.5-18 10.5-18-2" fill="none" stroke="#0B2D5B" stroke-width="5" stroke-linecap="round"/></svg>
+      <span><b lang="ar">سجّلك</b><span>SAJILAK</span></span>
+    </a>
+    <div class="seg" role="group" aria-label="Screen language · لغة الشاشات">
+      <button type="button" data-lang="ar" aria-pressed="true" lang="ar">العربية</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="copy">
+      <span class="label">Personal &amp; family health record · iOS concept</span>
+      <h1>Every part of your health, connected.<span class="ar" lang="ar">كل تفاصيل صحتك، مترابطة.</span></h1>
+      <p>Records, medicines, appointments and an emergency card for the whole family, in Arabic and English. Technology with a human heart.</p>
+      <div class="chips"><span class="chip"><i></i>Arabic RTL · English LTR</span><span class="chip"><i style="background:#2E7D5B"></i>WCAG 2.2 AA colours</span><span class="chip"><i style="background:#B42318"></i>Emergency card</span></div>
+    </div>
+    <div class="phones">
+      <div class="iphone p1"><div class="scr"><span class="island" aria-hidden="true"></span><iframe title="SAJILAK dashboard, live app" data-route="home" loading="lazy" tabindex="-1"></iframe><span class="glare" aria-hidden="true"></span></div></div>
+      <div class="iphone p2"><div class="scr"><span class="island" aria-hidden="true"></span><iframe title="SAJILAK emergency medical card, live app" data-route="emergency" loading="lazy" tabindex="-1"></iframe><span class="glare" aria-hidden="true"></span></div></div>
+
+      <div class="fw a w1" aria-hidden="true"><div class="t" data-i="adh">Weekly adherence</div><div class="v">92<small>%</small></div><div class="bars"><i class="on" style="height:80%"></i><i class="on" style="height:100%"></i><i class="on" style="height:100%"></i><i style="height:60%"></i><i class="on" style="height:100%"></i><i class="on" style="height:100%"></i><i class="on" style="height:90%"></i></div></div>
+      <div class="fw b w2" aria-hidden="true"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7z"/><path d="m8.5 8.5 7 7"/></svg></span><div><div class="t" data-i="next">Next dose · 20:00</div><b>Metformin 500 mg</b></div></div></div>
+      <div class="fw c w3" aria-hidden="true"><div class="t" data-i="bp">Blood pressure</div><div class="v">124/79<small> mmHg</small></div><div class="s"><span class="ok">✓</span><span data-i="bps">Within your target range</span></div></div>
+    </div>
+  </div>
+</div>
+
+<section id="booking"><div class="wrap">
+  <span class="label">Doctor discovery · Location-based booking</span>
+  <h2>The right doctor, close by, at a time that works.<span class="ar" lang="ar">الطبيب المناسب، قريب منك، في وقت يناسبك.</span></h2>
+  <p class="lead">Search by specialty, name, clinic or area; sort by nearest, rating, earliest time or price; see clinics on a map with distance and drive time; pick a slot and book in three taps. A list view carries everything the map shows, for anyone who can’t use a map.</p>
+  <div class="bstage">
+    <div class="iphone b1"><div class="scr"><span class="island" aria-hidden="true"></span><iframe title="SAJILAK find a doctor, live app" data-route="find" loading="lazy" tabindex="-1"></iframe><span class="glare" aria-hidden="true"></span></div></div>
+    <div class="iphone b2"><div class="scr"><span class="island" aria-hidden="true"></span><iframe title="SAJILAK doctor map with selected doctor card, live app" data-route="map-d2" data-scroll="150" loading="lazy" tabindex="-1"></iframe><span class="glare" aria-hidden="true"></span></div></div>
+    <div class="fw a bw1" aria-hidden="true"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><div class="t" data-i="nc">Nearest clinic</div><b data-i="ncn">Modern Skin Clinic</b></div></div></div>
+    <div class="fw c bw2" aria-hidden="true" style="animation-delay:-1.2s"><div class="t" data-i="av">Available appointment</div><div class="v">15:30</div><div class="s" data-i="avs">Dr. Sami Nasser · Endocrinology</div></div>
+    <div class="fw c bw3" aria-hidden="true"><div class="t" data-i="ds">Distance</div><div class="v">4.3<small> km</small></div><div class="s" data-i="dss">≈ 15 min by car</div></div>
+    <div class="fw a bw4" aria-hidden="true"><div class="row"><span class="ic okc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><div class="t" data-i="bk">Booking confirmed</div><b>SJ-RH9T8A</b></div></div></div>
+  </div>
+  <div class="flow" role="list">
+    <div role="listitem"><b>01 · Find</b>Search, specialties, nearby and highly rated doctors, distance, price and next available time.</div>
+    <div role="listitem"><b>02 · Map</b>Clinic and hospital markers, your position, route, distance and drive time; tap a marker for the doctor card.</div>
+    <div role="listitem"><b>03 · Profile &amp; slots</b>In person or video, a 7-day calendar with free-slot counts, morning and afternoon times.</div>
+    <div role="listitem"><b>04 · Confirmed</b>Date, time, address, mini map, booking reference, calendar file and directions.</div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="label">Screen 02 · Medication management</span>
+  <h2>Every medicine, from first dose to last.<span class="ar" lang="ar">كل دواء، من الجرعة الأولى حتى الأخيرة.</span></h2>
+  <p class="lead">Today’s schedule, treatment courses with day-by-day progress, completed treatments, and a detail view with start and end dates, remaining stock and reminders. Nothing is sold or ordered.</p>
+  <div class="duo flat">
+    <div><div class="iphone"><div class="scr"><span class="island" aria-hidden="true"></span><iframe title="SAJILAK medicines list, live app" data-route="meds" loading="lazy" tabindex="-1"></iframe><span class="glare" aria-hidden="true"></span></div></div><p class="cap"><b>Medicines</b>Doses today, courses in progress, completed treatments.</p></div>
+    <div><div class="iphone"><div class="scr"><span class="island" aria-hidden="true"></span><iframe title="SAJILAK medicine detail with course progress, live app" data-route="med-m3" loading="lazy" tabindex="-1"></iframe><span class="glare" aria-hidden="true"></span></div></div><p class="cap"><b>Medicine detail</b>Course progress, start and end dates, prescriber, stock.</p></div>
+  </div>
+</div></section>
+
+<section style="background:#fff"><div class="wrap">
+  <span class="label">Component system</span>
+  <h2>One set of parts, used everywhere.<span class="ar" lang="ar">مكوّنات واحدة في كل مكان.</span></h2>
+  <div class="comp">
+    <div class="box"><span class="label">Buttons · 48 px min</span><div class="btnrow"><span class="b p">Primary</span><span class="b s">Secondary</span><span class="b g">Outline</span></div></div>
+    <div class="box"><span class="label">Status: icon + word, never colour alone</span><div class="status">
+      <div class="st ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>Taken</div>
+      <div class="st wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Due soon</div>
+      <div class="st er"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/></svg>Missed dose</div>
+      <div class="st in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg>New result</div></div></div>
+    <div class="box"><span class="label">Treatment progress</span><b style="font-weight:500">Vitamin D3 · 1000 IU</b><div class="kv"><span>Day 61 of 91</span><b>67%</b></div><div class="prog"><i style="width:67%"></i></div></div>
+    <div class="box"><span class="label">Medication timeline</span><div class="tl"><div class="done">08:00 · Metformin<span>Taken 08:04</span></div><div class="done">08:00 · Vitamin D3<span>Taken 08:05</span></div><div>20:00 · Metformin<span>Reminder set</span></div><div>21:00 · Atorvastatin<span>Reminder set</span></div></div></div>
+    <div class="box"><span class="label">Notification card</span><div class="notif"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6L5 19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2l-5-10V3"/></svg></span><div><b>Your lab results are ready</b><span>HbA1c from City Laboratories · 2 min ago</span></div></div></div>
+    <div class="box"><span class="label">Bottom navigation · 5 tabs</span><div class="navmock" aria-hidden="true">
+      <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>My health</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Records</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7z"/></svg>Medicines</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Visits</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M14 20c0-2 1.5-4 4-4s3 1.5 3 4"/></svg>Family</span></div></div>
+  </div>
+  <p class="honest"><b>What is real here.</b> The phones show the working SAJILAK prototype itself, running live inside each frame with fictional demo data, so every screen matches the app exactly. The device frames, reflections and floating cards are drawn in HTML and CSS, not photographed. The emergency QR code is illustrative and cannot be scanned. The doctor map is an illustrative drawing of Amman with fictional clinics; distance is a road estimate from a simulated position, the app never reads GPS, and ratings, reviews and availability are demo values, not real patient feedback or clinic calendars. The floating cards are static illustrations. No reference image arrived with the brief, so the composition follows its written description. Nothing has been tested on a real iPhone or with users.</p>
+</div></section>
+
+<footer><div class="wrap">SAJILAK · سجّلك — prototype presentation, fictional data. <a href="index.html">Open the app</a> · <a href="identity.html">Identity board</a> · <a href="brand.html">Brand &amp; product book</a></div></footer>
+
+<script>
+(() => {
+  const KEY = 'sajilak.v1';
+  const W = { ar: { adh: 'الالتزام الأسبوعي', next: 'الجرعة التالية · 20:00', bp: 'ضغط الدم', bps: 'ضمن النطاق المستهدف', nc: 'أقرب عيادة', ncn: 'عيادة الجلد الحديثة', av: 'موعد متاح', avs: 'د. سامي ناصر · غدد صماء وسكري', ds: 'المسافة', dss: '≈ 15 دقيقة بالسيارة', bk: 'تم تأكيد الحجز' }, en: { adh: 'Weekly adherence', next: 'Next dose · 20:00', bp: 'Blood pressure', bps: 'Within your target range', nc: 'Nearest clinic', ncn: 'Modern Skin Clinic', av: 'Available appointment', avs: 'Dr. Sami Nasser · Endocrinology', ds: 'Distance', dss: '≈ 15 min by car', bk: 'Booking confirmed' } };
+  const setLang = lang => {
+    let s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+    Object.assign(s, { lang, onboarded: true, active: 'me', palette: 'sj', theme: s.theme || 'light', loc: s.loc || { mode: 'gps' } });
+    localStorage.setItem(KEY, JSON.stringify(s));
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    document.querySelectorAll('[data-i]').forEach(e => { e.textContent = W[lang][e.dataset.i]; e.lang = lang; });
+    document.querySelectorAll('iframe[data-route]').forEach(f => { if (f.dataset.scroll) f.onload = () => setTimeout(() => { const s = f.contentDocument?.querySelector('.screen'); if (s) s.scrollTop = +f.dataset.scroll; }, 400); f.src = 'index.html?v=' + Date.now() + '#' + f.dataset.route; });
+  };
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  let start = 'ar'; try { start = (JSON.parse(localStorage.getItem(KEY) || '{}').lang) || 'ar'; } catch (e) {}
+  setLang(start);
+})();
+</script>
+</body>
+</html>

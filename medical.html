@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAJILAK — Medical app UX/UI presentation</title>
+<meta name="description" content="Three live SAJILAK screens — health dashboard, heart overview, body and conditions — presented in device frames.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=IBM+Plex+Sans+Arabic:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#20242B;--ink2:#566173;--blue:#2563EB;--navy:#0B2D5B;color-scheme:light;font-family:Inter,"IBM Plex Sans Arabic",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{min-height:100vh;color:var(--ink);background:radial-gradient(70% 55% at 50% 42%,#FFFFFF 0%,#F2F4F7 55%,#E6E9EE 100%)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+a{color:var(--blue)}a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.stage{position:relative;min-height:100vh;overflow:hidden;display:flex;flex-direction:column}
+.word{position:absolute;left:50%;top:50%;width:min(96vw,1500px);transform:translate(-50%,-62%);pointer-events:none;user-select:none;overflow:visible}
+.word text{font:800 236px/1 Inter,system-ui,sans-serif;letter-spacing:-8px;fill:#F3F5F8;stroke:rgb(37 99 235/.34);stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+.phones{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:clamp(18px,4vw,64px);padding:48px 24px 170px}
+.ph{position:relative;width:250px;height:518px;border-radius:44px;background:#0B0D12;padding:10px;flex:none;
+  box-shadow:0 0 0 1.5px #2B2F38,inset 0 0 0 1.5px #3A3F4A,0 50px 60px -40px rgb(20 28 40/.55),0 30px 40px -30px rgb(20 28 40/.35)}
+.ph::after{content:"";position:absolute;left:12%;right:12%;bottom:-38px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgb(20 28 40/.28),transparent);filter:blur(4px);z-index:-1}
+.ph .scr{position:relative;width:100%;height:100%;border-radius:35px;overflow:hidden;background:#fff}
+.ph iframe{position:absolute;inset:0;border:0;width:390px;height:844px;transform:scale(.5897);transform-origin:0 0;background:#F7F8FA}
+.ph .island{position:absolute;top:7px;left:50%;width:72px;height:20px;margin-left:-36px;border-radius:12px;background:#000;z-index:3}
+.ph .glare{position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(120deg,rgb(255 255 255/.16),rgb(255 255 255/0) 32%)}
+.ph.mid{width:290px;height:604px;border-radius:50px;margin-bottom:56px;z-index:2}
+.ph.mid .scr{border-radius:40px}.ph.mid iframe{transform:scale(.6923)}.ph.mid .island{width:84px;height:22px;margin-left:-42px;top:8px}
+.side{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(20px,4vh,44px);max-width:360px}
+.side b{display:block;font-size:15px;font-weight:600;color:var(--navy)}
+.side span{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-top:4px}
+.side p{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--ink2)}
+.nav{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(20px,4vh,44px);display:flex;gap:16px;font-size:13px;font-weight:500}
+.caps{position:absolute;left:-9999px}
+@media (max-width:1060px){.ph{transform:scale(.86);transform-origin:bottom center;margin-inline:-18px}.ph.mid{transform:scale(.86)}}
+@media (max-width:820px){
+  .word{top:60px;transform:translateX(-50%)}
+  .phones{flex-direction:column;align-items:center;gap:44px;padding:150px 16px 40px}
+  .ph,.ph.mid{transform:none;margin:0}.ph.mid{order:-1}
+  .side,.nav{position:static;margin:0 20px 16px}.nav{order:9;padding-bottom:28px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to description</a>
+<main class="stage">
+  <svg class="word" viewBox="0 0 1000 220" aria-hidden="true"><text x="500" y="182" text-anchor="middle">SAJILAK</text></svg>
+  <h1 class="caps">SAJILAK medical app — three screens</h1>
+  <div class="phones">
+    <div class="ph"><div class="scr"><span class="island" aria-hidden="true"></span><iframe title="Screen 1: health dashboard — glucose, calories, heart rate, blood pressure, statistics and medication adherence (live app)" data-route="health" tabindex="-1"></iframe><span class="glare" aria-hidden="true"></span></div></div>
+    <div class="ph mid"><div class="scr"><span class="island" aria-hidden="true"></span><iframe title="Screen 2: heart overview — heart illustration with floating cards for heart rate, blood pressure, glucose and calories (live app)" data-route="heart" tabindex="-1"></iframe><span class="glare" aria-hidden="true"></span></div></div>
+    <div class="ph"><div class="scr"><span class="island" aria-hidden="true"></span><iframe title="Screen 3: body and conditions — body illustration with condition markers, pain logging and doctor cards (live app)" data-route="body" tabindex="-1"></iframe><span class="glare" aria-hidden="true"></span></div></div>
+  </div>
+  <div class="side" id="about"><b><span lang="ar" style="font:inherit;letter-spacing:0;text-transform:none;color:inherit;display:inline;margin:0">سجّلك</span> SAJILAK — Medical app</b><span>UX/UI Design</span>
+    <p>These are the running app, not pictures. Readings belong to a fictional demo person; the heart and body are original illustrations, not medical images.</p></div>
+  <nav class="nav" aria-label="Pages"><a href="index.html#health">Open the app</a><a href="platform.html">Build log</a><a href="theme.html">Colour system</a></nav>
+</main>
+<script>
+  document.querySelectorAll('iframe[data-route]').forEach(f => { f.src = `index.html?theme=light&v=${Date.now()}#${f.dataset.route}`; });
+</script>
+</body>
+</html>
