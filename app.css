@@ -1636,3 +1636,4 @@ html[data-mode=own] .demo-flag{display:none}
 .splash .sp-skip{color:var(--ink-2);border-color:var(--line)}
 .screen{overflow-x:clip}
 .device:has(.splash) .statusbar{background:transparent;color:var(--ink)}
+.kv dt,.kv dd{min-width:0;overflow-wrap:anywhere}
