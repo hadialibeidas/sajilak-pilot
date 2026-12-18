@@ -6,6 +6,18 @@ This document describes the project as it is **now**. Earlier designs that were 
 
 ---
 
+## 0. Pilot update (18 December 2026)
+
+The app now has a friends-and-family pilot layer. Read `PILOT-GUIDE.md` for publishing and tester instructions. In short:
+- **Real-data mode** (`st.mode = 'own'`): `own.js` loads before `app.js` and replaces the demo collections with the person's own record (`st.own`). The pilot block at the end of `app.js` adds the editors, wrappers and backup.
+- **Load order changed:** `index.html` loads `pilot-config.js → data.js → qr.js → own.js`; `own.js` loads `app.js` (after the PIN screen when a PIN is set).
+- **App PIN** encrypts `sajilak.v1` (stored as `sajilak.v1.enc`) and uploaded files. `localStorage.getItem('sajilak.v1')` still works inside the app because `own.js` shims it.
+- **New storage:** `sajilak.v1.enc`, `sajilak.ui` (language/theme only, for the lock screen), `sajilak.lock.fails`, IndexedDB `sajilak-files`. New state keys: `mode`, `own`, `consent`, `userVitals`, `lastBackup`.
+- **New routes:** `ownstart myprofile addlab addappt pinsetup`.
+- **Installable:** `manifest.webmanifest`, `sw.js`, `icons/`. Bump `VERSION` in `sw.js` on every release.
+- **Older iPhones:** after editing `app.css`, run `python3 tools/ld_fallback.py app.css app.compat.css`.
+- Some older statements in §10 were not accurate (overflow at 320 px with xxl text, invisible splash Skip button, Erase all data). See the audit report for what was found and fixed.
+
 ## 1. What SAJILAK is
 
 A bilingual (**Arabic RTL** and **English LTR**) personal and family health-records app, built as a prototype.
@@ -77,6 +89,7 @@ Internet is needed only for Google Fonts (IBM Plex Sans Arabic, Inter, Newsreade
 | `identity.html`, `brand.html`, `color.html` (+ `color-data.js`) | Brand identity / brand book / older colour study pages. | Reference only |
 | `research.md` | Accessibility and competitor research notes. | Reference |
 | `audit.js`, `sweep.js`, `qrtest.js` | **Dev-only test tools.** Not loaded by the app; see §10. | Keep, don't ship |
+| `own.js`, `pilot-config.js`, `sw.js`, `manifest.webmanifest`, `icons/`, `app.compat.css`, `tools/ld_fallback.py`, `PILOT-GUIDE.md` | Pilot layer (see §0 and `PILOT-GUIDE.md`). | Yes |
 
 ---
 
