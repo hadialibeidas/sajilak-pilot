@@ -308,7 +308,7 @@ const nextActions = () => {
   const p = me(), out = [], doses = can('meds') ? doseList() : [], now = Date.now();
   doses.filter(d => d.status === 'overdue').forEach(d => out.push({ k: 'dose', d, urgent: true }));
   doses.filter(d => d.status === 'pending' && d.at - now < 60 * 6e4 && d.at >= now - 15 * 6e4).forEach(d => out.push({ k: 'dose', d }));
-  if (p.id === 'me' && !st.seenLabs) out.push({ k: 'labs' });
+  if (p.id === 'me' && !st.seenLabs && st.mode !== 'own') out.push({ k: 'labs' });
   apptsOf().filter(a => a.status === 'upcoming' && a.when - now < 4 * 864e5 && a.when > now).forEach(a => out.push({ k: 'appt', a }));
   doses.filter(d => d.status === 'pending' && d.at - now >= 60 * 6e4).slice(0, 1).forEach(d => out.push({ k: 'dose', d, later: true }));
   medsOf().filter(m => m.left != null && m.left <= 7).forEach(m => out.push({ k: 'refill', m }));
@@ -335,15 +335,12 @@ R.home = () => {
   const nm = p.id === 'me' && st.account?.name ? st.account.name : L(p.short);
   const v = S.vitals;
   return { tab: 'home', bare: false, title: '', hideTop: true, body: `
-  <div class="masthead" aria-hidden="true"><span class="day-n num">${N(new Date().getDate())}</span><span class="day-t"><b>${esc(fd(Date.now(), { weekday: 'long' }))}</b>${esc(fd(Date.now(), { month: 'long', year: 'numeric' }))}</span></div>
+  <div class="masthead"><span class="day-n num" aria-hidden="true">${N(new Date().getDate())}</span><span class="day-t" aria-hidden="true"><b>${esc(fd(Date.now(), { weekday: 'long' }))}</b>${esc(fd(Date.now(), { month: 'long', year: 'numeric' }))}</span><a class="ib" href="#search" aria-label="${T('بحث', 'Search')}">${I('search')}</a><a class="ib" href="#a11y" aria-label="${T('إمكانية الوصول', 'Accessibility')}">${I('a11y')}</a></div>
   <div class="hello"><button class="ib" style="width:48px;height:48px;border:0;padding:0" data-act="switch" aria-label="${T('تبديل الملف — الحالي:', 'Switch profile — current:')} ${esc(L(p.name))}">${avatar(p)}</button>
-    <div class="hello-t"><span class="muted small">${p.id === 'me' ? greet : T('تعرض ملف', 'Viewing')} ${p.id === 'me' ? '' : `· ${esc(L(p.rel))}`}</span><h1>${p.id === 'me' ? esc(nm) : esc(L(p.short || p.name))}</h1></div>
-    <a class="ib" href="#search" aria-label="${T('بحث', 'Search')}">${I('search')}</a>
-    <a class="ib" href="#notifs" aria-label="${T(`الإشعارات، ${unread} غير مقروءة`, `Notifications, ${unread} unread`)}">${I('bell')}${unread ? `<span class="badge num">${N(unread)}</span>` : ''}</a>
-    <a class="ib" href="#a11y" aria-label="${T('إمكانية الوصول', 'Accessibility')}">${I('a11y')}</a><a class="ib" href="#prefs" aria-label="${T('الإعدادات', 'Settings')}">${I('gear')}</a></div>
+    <div class="hello-t"><span class="muted small">${p.id === 'me' ? greet : T('تعرض ملف', 'Viewing')} ${p.id === 'me' ? '' : `· ${esc(L(p.rel))}`}</span><h1>${p.id === 'me' ? esc(nm) : esc(L(p.short || p.name))}</h1></div><a class="ib" href="#notifs" aria-label="${T(`الإشعارات، ${unread} غير مقروءة`, `Notifications, ${unread} unread`)}">${I('bell')}${unread ? `<span class="badge num">${N(unread)}</span>` : ''}</a><a class="ib" href="#prefs" aria-label="${T('الإعدادات', 'Settings')}">${I('gear')}</a></div>
   ${p.id !== 'me' ? `<div class="note info">${I('family')}<span>${p.role === 'guardian' ? T('أنت وليّ أمر يوسف. ترى ملفه كاملاً.', 'You are Yousef’s guardian and can see his full profile.') : p.role === 'caregiver' ? T('أنت مقدّمة رعاية لسلمى: الأدوية والمواعيد فقط.', 'You are Salma’s caregiver: medicines and appointments only.') : T('عمر يشارك مواعيده فقط.', 'Omar shares his appointments only.')} <a href="#perms-${p.id}">${T('الأذونات', 'Permissions')}</a></span></div>` : ''}
   ${nextCard(first)}
-  ${rest.length ? `<details class="later"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600"><span class="cnt num" aria-hidden="true">${N(rest.length)}</span>${T(`ثم ${N(rest.length)} أمور أخرى اليوم`, `Then ${N(rest.length)} more thing${rest.length > 1 ? 's' : ''} today`)}</summary><div class="list" style="margin-top:8px;width:100%">${rest.map(a => a.k === 'dose' ? row('meds', 'pill', 'green', `${esc(a.d.med.name)} ${esc(a.d.med.strength)}`, `<span class="num">${fhm(a.d.t)}</span> · ${a.urgent ? T('متأخرة', 'Overdue') : T('قادمة', 'Upcoming')}`) : a.k === 'appt' ? row(`appt-${a.a.id}`, 'cal', 'blue', esc(L(doctor(a.a.doctor).name)), esc(rel(a.a.when))) : a.k === 'labs' ? row('rec-r1', 'flask', 'teal', T('نتائج تحاليل جديدة', 'New lab results'), T('مختبرات المدينة', 'City Laboratories')) : row(`med-${a.m.id}`, 'pill', 'amber', T(`قارب على النفاد: ${esc(a.m.name)}`, `Running low: ${esc(a.m.name)}`), T(`بقي ${N(a.m.left)}`, `${N(a.m.left)} left`))).join('')}</div></details>` : ''}
+  ${rest.length ? `<details class="later"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600"><span class="cnt num" aria-hidden="true">${N(rest.length)}</span>${T(`ثم ${arN(rest.length, 'أمر آخر', 'أمران آخران', 'أمور أخرى', 'أمراً آخر')} اليوم`, `Then ${N(rest.length)} more thing${rest.length > 1 ? 's' : ''} today`)}</summary><div class="list" style="margin-top:8px;width:100%">${rest.map(a => a.k === 'dose' ? row('meds', 'pill', 'green', `${esc(a.d.med.name)} ${esc(a.d.med.strength)}`, `<span class="num">${fhm(a.d.t)}</span> · ${a.urgent ? T('متأخرة', 'Overdue') : T('قادمة', 'Upcoming')}`) : a.k === 'appt' ? row(`appt-${a.a.id}`, 'cal', 'blue', esc(L(doctor(a.a.doctor).name)), esc(rel(a.a.when))) : a.k === 'labs' ? row('rec-r1', 'flask', 'teal', T('نتائج تحاليل جديدة', 'New lab results'), T('مختبرات المدينة', 'City Laboratories')) : row(`med-${a.m.id}`, 'pill', 'amber', T(`قارب على النفاد: ${esc(a.m.name)}`, `Running low: ${esc(a.m.name)}`), T(`بقي ${N(a.m.left)}`, `${N(a.m.left)} left`))).join('')}</div></details>` : ''}
   <div class="hgrid">
     <a class="card em-tile" href="#emergency"><span class="em-ic">${I('alert')}</span><span><b>${T('بطاقة الطوارئ', 'Emergency card')}</b><span class="meta">${T('فصيلة الدم', 'Blood type')} <bdi dir="ltr">${esc(p.blood || '—')}</bdi></span><span class="meta">${p.allergies.length ? T(`حساسية: ${N(p.allergies.length)}`, `Allergies: ${N(p.allergies.length)}`) : T('لا حساسية مسجّلة', 'No allergies recorded')}</span></span></a>
     ${(() => { const cm = can('meds') ? medsOf().find(m => m.end) : null; if (!cm) return `<a class="card opt" href="#history"><span class="ic blue">${I('history')}</span><b style="display:block;margin-top:8px">${T('التاريخ الطبي', 'Medical history')}</b><span class="meta">${T(arN(p.conditions.length, 'حالة واحدة', 'حالتان', 'حالات', 'حالة', 'لا حالات مسجّلة'), enN(p.conditions.length, 'condition', 'conditions'))}</span></a>`; const c = course(cm); return `<a class="card opt tp" href="#med-${cm.id}"><span class="meta">${T('تقدّم العلاج', 'Treatment progress')}</span><b>${esc(cm.name)}</b><span class="tpn num">${N(c.pct)}<small>%</small></span>${progressBar(c.pct, T(`تقدّم ${cm.name}`, `${cm.name} progress`))}<span class="meta">${T(`اليوم ${N(c.day)} من ${N(c.total)}`, `Day ${N(c.day)} of ${N(c.total)}`)}</span></a>`; })()}
@@ -3011,18 +3008,44 @@ Object.assign(A, {
       for (const x of b.files || []) { try { const bin = Uint8Array.from(atob(x.data), c => c.charCodeAt(0)); await window.SJ_FILES?.put(x.id, new File([bin], x.name || x.id, { type: x.type })); } catch {} }
       location.replace(location.pathname + '#home'); location.reload();
     }, true); }; i.click(); },
-  feedback: () => {
-    const c = window.SJ_PILOT || {}, body = `${T('ملاحظات على سجلّك', 'SAJILAK feedback')} (${c.version || ''}, ${navigator.userAgent.match(/(iPhone|Android|Windows|Mac)[^;)]*/)?.[0] || ''}):\n\n`;
+  feedback: () => go('feedback'),
+  fbAns: d => { const k = d.k, v = fbk.a[k] === d.v ? '' : d.v; fbk.a[k] = v; document.querySelectorAll(`[data-act=fbAns][data-k="${k}"]`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v))); const e = $('#fb-e'); if (e) e.hidden = true; },
+  fbSend: () => {
+    const c = window.SJ_PILOT || {}, note = fbk.note.trim();
+    if (!note && !Object.values(fbk.a).some(Boolean)) { const e = $('#fb-e'); e.hidden = false; e.innerHTML = I('alert') + T('أجب عن سؤال واحد على الأقل أو اكتب ملاحظة.', 'Answer at least one question or write a comment.'); return; }
+    const dev = navigator.userAgent.match(/(iPhone|iPad|Android|Windows|Mac)[^;)]*/)?.[0] || '';
+    const body = [`*${T('ملاحظاتي على سجلّك', 'My SAJILAK feedback')}*`, '',
+      ...fbQs().map(([k, q], n) => `${N(n + 1)}. ${q}\n${fbk.a[k] === 'y' ? '✅ ' + T('نعم', 'Yes') : fbk.a[k] === 'n' ? '❌ ' + T('لا', 'No') : '➖ ' + T('لم أجب', 'Not answered')}`),
+      '', `*${T('ملاحظتي', 'My comment')}:*`, note || T('لا يوجد', 'None'), '', [c.version, dev].filter(Boolean).join(' · ')].join('\n');
     const msg = encodeURIComponent(body), wa = [].concat(c.feedbackWhatsApp || []).map(x => typeof x === 'object' ? x : { number: x }).map(x => ({ ...x, number: String(x.number || '').replace(/\D/g, '') })).filter(x => x.number);
     const waUrl = x => `https://wa.me/${x.number}?text=${msg}`;
     if (wa.length === 1) return void window.open(waUrl(wa[0]), '_blank', 'noopener');
-    if (wa.length > 1) return void sheet(`<h2 id="sh-t">${T('لمن ترسل ملاحظاتك؟', 'Who should get your feedback?')}</h2><p class="muted">${T('يُفتح واتساب برسالة جاهزة لتكملها.', 'WhatsApp opens with a message ready for you to finish.')}</p><div class="list">${wa.map((x, i) => `<a class="row" href="${waUrl(x)}" target="_blank" rel="noopener"><span class="ic green">${I('send', 'flip')}</span><span class="grow"><b>${x.ar || x.en ? `<bdi>${esc(T(x.ar || x.en, x.en || x.ar))}</bdi>` : T(`واتساب ${N(i + 1)}`, `WhatsApp ${N(i + 1)}`)}</b><span class="meta"><bdi dir="ltr">+${x.number}</bdi></span></span>${CHEV}</a>`).join('')}</div><button type="button" class="btn ghost" style="margin-top:10px" data-act="close">${T('إلغاء', 'Cancel')}</button>`);
-    if (c.feedbackEmail) return void (location.href = `mailto:${encodeURIComponent(c.feedbackEmail)}?subject=${encodeURIComponent('SAJILAK pilot feedback')}&body=${encodeURIComponent(body)}`);
+    if (wa.length > 1) return void sheet(`<h2 id="sh-t">${T('لمن ترسل ملاحظاتك؟', 'Who should get your feedback?')}</h2><p class="muted">${T('يُفتح واتساب وإجاباتك مكتوبة. اضغط إرسال هناك.', 'WhatsApp opens with your answers filled in. Press send there.')}</p><div class="list">${wa.map((x, i) => `<a class="row" href="${waUrl(x)}" target="_blank" rel="noopener"><span class="ic green">${I('send', 'flip')}</span><span class="grow"><b>${x.ar || x.en ? `<bdi>${esc(T(x.ar || x.en, x.en || x.ar))}</bdi>` : T(`واتساب ${N(i + 1)}`, `WhatsApp ${N(i + 1)}`)}</b><span class="meta"><bdi dir="ltr">+${x.number}</bdi></span></span>${CHEV}</a>`).join('')}</div><button type="button" class="btn ghost" style="margin-top:10px" data-act="close">${T('إلغاء', 'Cancel')}</button>`);
+    if (c.feedbackEmail) return void (location.href = `mailto:${encodeURIComponent(c.feedbackEmail)}?subject=${encodeURIComponent(T('ملاحظات على سجلّك', 'SAJILAK pilot feedback'))}&body=${msg}`);
     if (navigator.share) return void navigator.share({ title: 'SAJILAK', text: body }).catch(() => {});
     toast(T('أرسل ملاحظاتك إلى الشخص الذي دعاك للتجربة.', 'Send your feedback to the person who invited you to the pilot.'));
   },
   lockNow: () => window.SJ_LOCK?.lockNow()
 });
+/* Feedback form: Yes/No answers and a comment become one WhatsApp message in the app's language. Kept in memory only; nothing is stored or sent by the app. */
+const fbk = { a: {}, note: '' };
+const fbQs = () => [
+  ['install', T('هل كان تثبيت التطبيق سهلاً؟', 'Was the app easy to install?')],
+  ['start', T('هل كان بدء سجلّك سهلاً؟', 'Was it easy to start your record?')],
+  ['add', T('هل كانت إضافة دواء أو نتيجة أو موعد سهلة؟', 'Was it easy to add a medicine, result or appointment?')],
+  ['find', T('هل وجدت ما تبحث عنه بسهولة؟', 'Did you easily find what you were looking for?')],
+  ['read', T('هل النصوص واضحة وسهلة القراءة؟', 'Was the text clear and easy to read?')],
+  ['works', T('هل عمل كل شيء دون أعطال؟', 'Did everything work without problems?')],
+  ['keep', T('هل ستستمر في استخدام التطبيق؟', 'Would you keep using the app?')]];
+R.feedback = () => ({ title: T('ملاحظاتك عن التجربة', 'Your pilot feedback'), back: 1, body: `
+  <p class="lead">${T('اختر نعم أو لا، واكتب ما تريد. ثم نجهّز لك رسالة واتساب.', 'Tap Yes or No and add a comment. We then prepare a WhatsApp message for you.')}</p>
+  <div class="list">${fbQs().map(([k, q], n) => `<div class="row" style="display:block"><b id="fb-${k}" style="display:block;margin-bottom:8px">${N(n + 1)}. ${q}</b><div class="seg" role="group" aria-labelledby="fb-${k}">${[['y', T('نعم', 'Yes'), 'check'], ['n', T('لا', 'No'), 'x']].map(o => `<button type="button" data-act="fbAns" data-k="${k}" data-v="${o[0]}" aria-pressed="${fbk.a[k] === o[0]}">${I(o[2])} ${o[1]}</button>`).join('')}</div></div>`).join('')}</div>
+  <label class="f" for="fb-note">${T('ما الذي أزعجك أو تقترح تحسينه؟ (اختياري)', 'What bothered you, or what should we improve? (optional)')}</label>
+  <textarea class="input" id="fb-note" rows="4" maxlength="500" dir="auto" aria-describedby="fb-h">${esc(fbk.note)}</textarea>
+  <p class="hint" id="fb-h">${T('من فضلك لا تكتب معلومات صحية هنا.', 'Please don’t include health information here.')}</p>
+  <p class="err" id="fb-e" role="alert" hidden></p>
+  <button type="button" class="btn primary" style="margin-top:12px" data-act="fbSend">${I('send', 'flip')} ${T('تابع إلى واتساب', 'Continue to WhatsApp')}</button>` });
+document.addEventListener('input', e => { if (e.target.id === 'fb-note') fbk.note = e.target.value; });
 
 /* ---------- 6 · Screen wrappers ---------- */
 const ownBanner = () => `<div class="note info">${I('info')}<span>${T('دليل الأطباء والحجز تجريبيان وخياليان في هذه النسخة. أضف مواعيدك الحقيقية من «أضف موعداً».', 'The doctor directory and booking are fictional in this pilot. Add your real appointments with “Add an appointment”.')}</span></div>`;
@@ -3034,8 +3057,10 @@ const startCard = () => { const p = me(), o = ownStore(); const todo = [
     [!st.userDocs.length, 'upload', 'upload', T('ارفع مستنداً أو صورة', 'Upload a document or photo')],
     [!window.SJ_LOCK?.enabled(), 'pinsetup', 'lock', T('اضبط رمزاً للتطبيق', 'Set an app PIN')]].filter(x => x[0]);
   const old = !st.lastBackup || Date.now() - st.lastBackup > 14 * 864e5;
-  return `${todo.length ? `<div class="card"><b>${T('ابدأ سجلّك', 'Build your record')}</b><div class="list" style="margin-top:8px">${todo.map(x => row(x[1], x[2], 'blue', x[3], '')).join('')}</div></div>` : ''}
+  return `${todo.length ? `<h2 class="sec">${T('ابدأ سجلّك', 'Build your record')}</h2><div class="list todo">${todo.map(x => row(x[1], x[2], 'blue', x[3], '')).join('')}</div>` : ''}
   ${old && (medsOf().length || S.labs.length || st.userDocs.length || o.profile.name) ? `<div class="note warn">${I('alert')}<span>${T('لم تحفظ نسخة احتياطية منذ مدة. ', 'You haven’t saved a backup recently. ')}<button type="button" class="linkbtn" data-act="backup">${T('احفظ الآن', 'Save one now')}</button></span></div>` : ''}`; };
+/* pilot feedback, easy to find on the home screen */
+{ const w = R.home; R.home = () => { const v = w(); if (st.active === 'me') v.body = v.body.replace('<div class="hgrid">', `<div class="list fbhome">${row('feedback', 'send', 'violet', T('أخبرنا برأيك', 'Tell us what you think'), T('أسئلة سريعة بنعم أو لا', 'Quick Yes or No questions'))}</div><div class="hgrid">`); return v; }; }
 { const w = R.home; R.home = () => { const v = w(); if (OWN() && st.active === 'me') v.body = v.body.replace('<div class="hgrid">', startCard() + '<div class="hgrid">'); return v; }; }
 { const w = R.profile; R.profile = () => { const v = w(); if (OWN()) v.actions = `<a class="ib" href="#myprofile" aria-label="${T('عدّل الملف', 'Edit profile')}">${I('edit')}</a>`; return v; }; }
 { const w = R.history; R.history = f => { const v = w(f); if (OWN() && st.active === 'me') v.actions = `<a class="ib" href="#myprofile" aria-label="${T('عدّل التاريخ الطبي', 'Edit medical history')}">${I('edit')}</a>`; return v; }; }

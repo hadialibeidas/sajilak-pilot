@@ -12,9 +12,9 @@ This folder is ready to publish as an installable web app (PWA) for a small frie
 | App PIN | Optional 4–12 digit PIN. When on, the saved state and uploaded files are encrypted (AES-GCM 256, key from PBKDF2-SHA-256, 310,000 rounds). Locks again after 5 minutes in the background. 5 wrong tries pause entry (30 s, then doubling). A forgotten PIN can only be fixed by erasing. | `own.js`, `#pinsetup` |
 | Files | Uploaded photos and PDFs are stored in IndexedDB (`sajilak-files`). Before, they were lost on reload. | `own.js` (`SJ_FILES`) |
 | Backup / restore | One `.json` file with everything, including files. On an installed iPhone app it opens the share sheet (Save to Files). | Settings → Your data |
-| Feedback | Settings → "Send pilot feedback". Set your WhatsApp number or email in `pilot-config.js`; otherwise the phone's share sheet opens. | `pilot-config.js` |
+| Feedback | Home → "Tell us what you think", or Settings → "Send pilot feedback" (`#feedback`): seven Yes/No questions and a comment, turned into one WhatsApp message in the app's language. Questions are in `fbQs` in `app.js`. Set your WhatsApp number or email in `pilot-config.js`; otherwise the phone's share sheet opens. | `pilot-config.js` |
 | Installable app | `manifest.webmanifest`, icons, `sw.js` (offline, caches only app files, never health data). | root, `icons/` |
-| Older iPhones | `app.compat.css` is a copy of `app.css` with fallbacks for CSS `light-dark()` (needs iOS 17.5+). `own.js` swaps it in automatically on older browsers. | `app.compat.css` |
+| Older iPhones | `app.compat.css` is a copy of `app.css` with CSS `light-dark()` replaced by variables (same rules, same order) (needs iOS 17.5+). `own.js` swaps it in automatically on older browsers. | `app.compat.css` |
 
 ## Before you publish
 

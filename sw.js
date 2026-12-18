@@ -2,7 +2,7 @@
    It caches only the app's own code, styles, icons and web fonts.
    It never caches or sees health data: that lives in the phone's local storage and IndexedDB.
    Bump VERSION on every release so phones pick up the new files. */
-const VERSION = 'sajilak-pilot-1';
+const VERSION = 'sajilak-pilot-2';
 const SHELL = ['./', './index.html', './app.css', './app.compat.css', './app.js', './data.js', './qr.js', './own.js', './pilot-config.js',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 

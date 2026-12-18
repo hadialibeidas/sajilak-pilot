@@ -1637,3 +1637,43 @@ html[data-mode=own] .demo-flag{display:none}
 .screen{overflow-x:clip}
 .device:has(.splash) .statusbar{background:transparent;color:var(--ink)}
 .kv dt,.kv dd{min-width:0;overflow-wrap:anywhere}
+
+/* ---------- v17 · real-phone fixes: header room, calm card, tablets and landscape ---------- */
+.masthead{align-items:center;justify-content:flex-start;gap:8px;padding-bottom:8px}
+.masthead .day-n{font-size:calc(40px*min(var(--fs),1.15))}
+.masthead .day-t{flex:1;min-width:0;text-align:start;overflow-wrap:break-word}
+.hello{padding-top:8px;gap:8px}
+.hello-t{padding-inline-start:4px}
+.hello-t>span{display:block}
+.hello-t h1{overflow-wrap:break-word}
+.fbhome,.list.todo{margin-top:12px}
+h2.sec+.list.todo{margin-top:0}
+.row .grow{min-width:0;overflow-wrap:break-word}
+.row .meta:empty{display:none}
+:root[data-calm=on][data-palette=sj] :is(.next,.findhero){background:var(--surface)!important}
+/* 16px or larger stops iPhone from zooming the page when a field is tapped */
+:is(input,select,textarea).input{font-size:max(16px,calc(16px*var(--fs)))}
+/* phones on their side and touch tablets get the app itself, not the desktop presentation */
+@media (min-width:760px) and (max-height:560px),(min-width:760px) and (pointer:coarse){
+  .stage{display:block;padding:0}
+  .rail{display:none!important}
+  .device{width:100%;max-width:none;height:100dvh;border:0;border-radius:0;box-shadow:none;margin:0;padding-top:env(safe-area-inset-top,0px)}
+  .device .statusbar{display:none}
+  .screen,.top{padding-inline:max(16px,calc((100% - 680px)/2))}
+  .tabbar{padding-inline:max(6px,calc((100% - 680px)/2))}
+}
+/* buttons sit side by side when they fit and stack when they don't; labels are never cut or broken word by word */
+.btns{flex-wrap:wrap}
+.btns>*,.btns>.btn{flex:1 1 auto;width:auto;min-width:min(100%,104px);max-width:100%}
+.next .btns .btn{white-space:normal}
+.btn{overflow-wrap:break-word}
+/* section links line up with the cards below them */
+h2.sec{column-gap:12px}
+:root h2.sec a{margin-inline-end:0;padding-inline-end:0;flex:none}
+/* tabs share the width by label length, so long words don't touch their neighbours */
+.tabbar{grid-template-columns:repeat(5,auto);justify-content:space-between}
+.tabbar a{min-width:48px;padding-inline:2px}
+@media (max-width:374px){.tabbar a{font-size:11px}.tabbar .ti{width:46px}}
+h2.sec{flex-wrap:wrap}
+/* cards side by side start on the same line */
+:is(.grid2,.md-links,.hgrid)>.card{margin-top:0}
