@@ -11,7 +11,8 @@ const DEF = { lang: 'ar', palette: 'sj', theme: 'light', text: 'm', contrast: 'n
   active: 'me', doses: {}, hapt: true, sound: true, flash: true, remindLead: 0, apptOv: {}, newAppts: [], userMeds: [], userDocs: [], shares: [],
   requests: [], read: [], perms: {}, stopped: [], times: {}, reviews: [], invites: [], seenLabs: false, ai: [], hiddenNext: [] };
 let st;
-try { st = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { st = { ...DEF }; } if (!st.pv9) { st.palette = 'sj'; if (st.theme === 'system') st.theme = 'light'; st.pv9 = 1; }
+const fresh = () => JSON.parse(JSON.stringify(DEF)); // deep copy: defaults must never share arrays/objects with live state
+try { st = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { st = fresh(); } if (!st.pv9) { st.palette = 'sj'; if (st.theme === 'system') st.theme = 'light'; st.pv9 = 1; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
 const blobs = {}; // in-memory only: uploaded images, scanned photo
 
@@ -75,7 +76,7 @@ const avatar = (p, cls = '') => `<span class="avatar ${cls}" style="background:$
 
 /* ---------- lookups ---------- */
 const person = id => S.people.find(p => p.id === id);
-const doctor = id => S.doctors.find(d => d.id === id);
+const doctor = id => S.doctors.find(d => d.id === id) || S.ownDoctors?.find(d => d.id === id);
 const me = () => person(st.active);
 const scopesOf = p => p.id === 'me' ? ['records', 'meds', 'appts', 'labs', 'docs'] : (st.perms[p.id] || p.scopes);
 const can = scope => scopesOf(me()).includes(scope);
@@ -180,8 +181,8 @@ const srcTag = r => r.src === 'user' ? `<span class="src">${I('upload')} ${T('ر
 const arN = (n, one, two, few, many, zero) => n === 0 && zero ? zero : n === 1 ? one : n === 2 ? two : (n % 100 >= 3 && n % 100 <= 10) ? `${N(n)} ${few}` : `${N(n)} ${many}`;
 const enN = (n, one, many) => `${N(n)} ${n === 1 ? one : many}`;
 const row = (href, ic, c, title, meta, end = '') => `<a class="row" href="#${href}"><span class="ic ${c}">${I(ic)}</span><span class="grow"><b>${title}</b><span class="meta">${meta}</span></span>${end}${CHEV}</a>`;
-const locked = (what) => `<div class="card empty">${I('lock')}<h3>${T(`${esc(L(me().short))} لم تشارك ${what} معك`, `${esc(L(me().short))} hasn’t shared ${what} with you`)}</h3><p class="small">${T('تحترم سجلك أذونات كل فرد في العائلة. يمكنك طلب الوصول، والقرار له/لها.', 'SAJILAK respects each family member’s permissions. You can ask for access; the decision is theirs.')}</p><button class="btn primary" data-act="reqAccess" data-scope="${esc(what)}">${T('اطلب الوصول', 'Request access')}</button></div>`;
-const labFlag = l => l.value > l.hi ? ['amber', T('أعلى من المدى المرجعي للمختبر', 'Above the lab’s reference range'), '▲'] : l.value < l.lo ? ['amber', T('أقل من المدى المرجعي للمختبر', 'Below the lab’s reference range'), '▼'] : ['green', T('ضمن المدى المرجعي للمختبر', 'Within the lab’s reference range'), '●'];
+const locked = (what) => `<div class="card empty">${I('lock')}<h2 class="t-lead" style="margin:8px 0 4px;font-weight:600">${T(`${esc(L(me().short))} لم تشارك ${what} معك`, `${esc(L(me().short))} hasn’t shared ${what} with you`)}</h2><p class="small">${T('تحترم سجلك أذونات كل فرد في العائلة. يمكنك طلب الوصول، والقرار له/لها.', 'SAJILAK respects each family member’s permissions. You can ask for access; the decision is theirs.')}</p><button class="btn primary" data-act="reqAccess" data-scope="${esc(what)}">${T('اطلب الوصول', 'Request access')}</button></div>`;
+const labFlag = l => l.noRange ? ['grey', T('لم يُكتب مدى مرجعي', 'No reference range given'), '–'] : l.value > l.hi ? ['amber', T('أعلى من المدى المرجعي للمختبر', 'Above the lab’s reference range'), '▲'] : l.value < l.lo ? ['amber', T('أقل من المدى المرجعي للمختبر', 'Below the lab’s reference range'), '▼'] : ['green', T('ضمن المدى المرجعي للمختبر', 'Within the lab’s reference range'), '●'];
 
 /* ---------- charts ---------- */
 const charts = [];
@@ -216,7 +217,7 @@ const drawCharts = () => {
     draw(); const ro = new ResizeObserver(draw); ro.observe(svg);
   });
 };
-const spark = (vals, c = 'var(--primary)') => { const lo = Math.min(...vals), hi = Math.max(...vals), w = 100, h = 30;
+const spark = (vals, c = 'var(--primary)') => { if (vals.length < 2) return ''; const lo = Math.min(...vals), hi = Math.max(...vals), w = 100, h = 30;
   const rtl = st.lang === 'ar'; const pts = vals.map((v, i) => `${(rtl ? w - i * w / (vals.length - 1) : i * w / (vals.length - 1)).toFixed(1)},${(h - 3 - (h - 6) * (v - lo) / ((hi - lo) || 1)).toFixed(1)}`).join(' ');
   return `<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`; };
 
@@ -342,7 +343,7 @@ R.home = () => {
     <a class="ib" href="#a11y" aria-label="${T('إمكانية الوصول', 'Accessibility')}">${I('a11y')}</a><a class="ib" href="#prefs" aria-label="${T('الإعدادات', 'Settings')}">${I('gear')}</a></div>
   ${p.id !== 'me' ? `<div class="note info">${I('family')}<span>${p.role === 'guardian' ? T('أنت وليّ أمر يوسف. ترى ملفه كاملاً.', 'You are Yousef’s guardian and can see his full profile.') : p.role === 'caregiver' ? T('أنت مقدّمة رعاية لسلمى: الأدوية والمواعيد فقط.', 'You are Salma’s caregiver: medicines and appointments only.') : T('عمر يشارك مواعيده فقط.', 'Omar shares his appointments only.')} <a href="#perms-${p.id}">${T('الأذونات', 'Permissions')}</a></span></div>` : ''}
   ${nextCard(first)}
-  ${rest.length ? `<details class="later"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600"><span class="cnt num" aria-hidden="true">${N(rest.length)}</span>${T(`ثم ${N(rest.length)} أمور أخرى اليوم`, `Then ${N(rest.length)} more thing${rest.length > 1 ? 's' : ''} today`)}</summary><div class="list" style="margin-top:8px;width:100%">${rest.map(a => a.k === 'dose' ? row('meds', 'pill', 'green', `${esc(a.d.med.name)} ${esc(a.d.med.strength)}`, `<span class="num">${fhm(a.d.t)}</span> · ${a.urgent ? T('متأخرة', 'Overdue') : T('قادمة', 'Upcoming')}`) : a.k === 'appt' ? row(`appt-${a.a.id}`, 'cal', 'blue', esc(L(doctor(a.a.doctor).name)), esc(rel(a.a.when))) : a.k === 'labs' ? row('rec-r1', 'flask', 'teal', T('نتائج تحاليل جديدة', 'New lab results'), T('مختبرات المدينة', 'City Laboratories')) : row(`med-${a.m.id}`, 'pill', 'amber', T(`قارب على النفاد: ${a.m.name}`, `Running low: ${a.m.name}`), T(`بقي ${N(a.m.left)}`, `${N(a.m.left)} left`))).join('')}</div></details>` : ''}
+  ${rest.length ? `<details class="later"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600"><span class="cnt num" aria-hidden="true">${N(rest.length)}</span>${T(`ثم ${N(rest.length)} أمور أخرى اليوم`, `Then ${N(rest.length)} more thing${rest.length > 1 ? 's' : ''} today`)}</summary><div class="list" style="margin-top:8px;width:100%">${rest.map(a => a.k === 'dose' ? row('meds', 'pill', 'green', `${esc(a.d.med.name)} ${esc(a.d.med.strength)}`, `<span class="num">${fhm(a.d.t)}</span> · ${a.urgent ? T('متأخرة', 'Overdue') : T('قادمة', 'Upcoming')}`) : a.k === 'appt' ? row(`appt-${a.a.id}`, 'cal', 'blue', esc(L(doctor(a.a.doctor).name)), esc(rel(a.a.when))) : a.k === 'labs' ? row('rec-r1', 'flask', 'teal', T('نتائج تحاليل جديدة', 'New lab results'), T('مختبرات المدينة', 'City Laboratories')) : row(`med-${a.m.id}`, 'pill', 'amber', T(`قارب على النفاد: ${esc(a.m.name)}`, `Running low: ${esc(a.m.name)}`), T(`بقي ${N(a.m.left)}`, `${N(a.m.left)} left`))).join('')}</div></details>` : ''}
   <div class="hgrid">
     <a class="card em-tile" href="#emergency"><span class="em-ic">${I('alert')}</span><span><b>${T('بطاقة الطوارئ', 'Emergency card')}</b><span class="meta">${T('فصيلة الدم', 'Blood type')} <bdi dir="ltr">${esc(p.blood || '—')}</bdi></span><span class="meta">${p.allergies.length ? T(`حساسية: ${N(p.allergies.length)}`, `Allergies: ${N(p.allergies.length)}`) : T('لا حساسية مسجّلة', 'No allergies recorded')}</span></span></a>
     ${(() => { const cm = can('meds') ? medsOf().find(m => m.end) : null; if (!cm) return `<a class="card opt" href="#history"><span class="ic blue">${I('history')}</span><b style="display:block;margin-top:8px">${T('التاريخ الطبي', 'Medical history')}</b><span class="meta">${T(arN(p.conditions.length, 'حالة واحدة', 'حالتان', 'حالات', 'حالة', 'لا حالات مسجّلة'), enN(p.conditions.length, 'condition', 'conditions'))}</span></a>`; const c = course(cm); return `<a class="card opt tp" href="#med-${cm.id}"><span class="meta">${T('تقدّم العلاج', 'Treatment progress')}</span><b>${esc(cm.name)}</b><span class="tpn num">${N(c.pct)}<small>%</small></span>${progressBar(c.pct, T(`تقدّم ${cm.name}`, `${cm.name} progress`))}<span class="meta">${T(`اليوم ${N(c.day)} من ${N(c.total)}`, `Day ${N(c.day)} of ${N(c.total)}`)}</span></a>`; })()}
@@ -352,7 +353,7 @@ R.home = () => {
   ${up && can('appts') ? `<h2 class="sec">${T('الموعد القادم', 'Next appointment')} <a href="#appts">${T('الكل', 'See all')}</a></h2>
   <a class="card doc" href="#appt-${up.id}" style="text-decoration:none;color:inherit">${portrait(doctor(up.doctor))}<div style="flex:1"><b>${esc(L(doctor(up.doctor).name))}</b><div class="muted small">${esc(L(S.specs[doctor(up.doctor).spec]))}</div><div class="small num" style="margin-top:4px;font-weight:600;color:var(--primary)">${esc(fd(up.when, { weekday: 'short', day: 'numeric', month: 'short' }))} · ${esc(ft(up.when))}</div></div>${CHEV}</a>` : ''}
   ${p.id === 'me' ? `<h2 class="sec opt">${T('قياساتك', 'Your measurements')} <a href="#health">${T('نظرة صحية', 'Health overview')}</a></h2>
-  <div class="grid2 opt">${['bp', 'hr'].map(k => { const last = v[k].data.at(-1); return `<a class="card metric" href="#vital-${k}"><span class="muted small" style="display:flex;gap:6px;align-items:center"><span style="width:18px;color:${VM[k].col}">${I(VM[k].ic)}</span>${T(VM[k].ar, VM[k].en)}</span><span><span class="v num">${VM[k].fmt(last[1])}</span> <span class="u">${esc(L(v[k].unit))}</span></span><span class="muted small num">${esc(fd(last[0], { day: 'numeric', month: 'short' }))} · ${esc(ft(last[0]))}</span>${spark(v[k].data.map(d => Array.isArray(d[1]) ? d[1][0] : d[1]), VM[k].col)}</a>`; }).join('')}</div>` : ''}
+  <div class="grid2 opt">${['bp', 'hr'].map(k => { const last = v[k].data.at(-1); if (!last) return `<a class="card metric" href="#vital-${k}"><span class="muted small" style="display:flex;gap:6px;align-items:center"><span style="width:18px;color:${VM[k].col}">${I(VM[k].ic)}</span>${T(VM[k].ar, VM[k].en)}</span><span class="muted small">${T('لا قراءات بعد', 'No readings yet')}</span><span class="small" style="color:var(--primary);font-weight:600">${I('plus')} ${T('أضف قراءة', 'Add a reading')}</span></a>`; return `<a class="card metric" href="#vital-${k}"><span class="muted small" style="display:flex;gap:6px;align-items:center"><span style="width:18px;color:${VM[k].col}">${I(VM[k].ic)}</span>${T(VM[k].ar, VM[k].en)}</span><span><span class="v num">${VM[k].fmt(last[1])}</span> <span class="u">${esc(L(v[k].unit))}</span></span><span class="muted small num">${esc(fd(last[0], { day: 'numeric', month: 'short' }))} · ${esc(ft(last[0]))}</span>${spark(v[k].data.map(d => Array.isArray(d[1]) ? d[1][0] : d[1]), VM[k].col)}</a>`; }).join('')}</div>` : ''}
   ${can('records') ? `<h2 class="sec opt">${T('أحدث السجلات', 'Recent records')} <a href="#records">${T('السجل', 'Record')}</a></h2><div class="list opt">${recordsOf().slice(0, 2).map(r => row(`rec-${r.id}`, recType[r.type].ic, recType[r.type].c, esc(L(r.title)), `${esc(fd(r.when))} · ${esc(L(r.from))}`, r.isNew && !st.seenLabs ? `<span class="pill blue">${T('جديد', 'New')}</span>` : '')).join('')}</div>` : ''}
   <h2 class="sec opt">${T('اختصارات', 'Quick actions')}</h2>
   <nav class="qidx opt" aria-label="${T('اختصارات', 'Quick actions')}">${[['scan', 'camera', T('امسح دواء', 'Scan pack')], ['care', 'care', T('احجز موعد', 'Book')], ['upload', 'upload', T('أضف مستند', 'Add doc')], ['ai', 'sparkle', T('المساعد', 'Assistant')]].map(q => `<a href="#${q[0]}"><span class="qi">${I(q[1])}</span>${q[2]}</a>`).join('')}</nav>
@@ -367,13 +368,14 @@ R.health = () => {
   const v = S.vitals;
   return { title: T('النظرة الصحية', 'Health overview'), back: 1, tab: 'home', actions: `<a class="ib" href="#insights" aria-label="${T('ملاحظات', 'Insights')}">${I('sparkle')}</a>`, body: `
   <p class="lead">${T('كل قياس يظهر بقيمته ووحدته ووقته ومصدره. لا نحسب "درجة صحة" واحدة؛ فلا رقم واحد يصف صحتك.', 'Every measurement shows its value, unit, time and source. We don’t compute a single “health score”: no one number describes your health.')}</p>
-  <div class="list">${Object.keys(v).map(k => { const last = v[k].data.at(-1); return `<a class="row" href="#vital-${k}"><span class="ic ${VM[k].c}">${I(VM[k].ic)}</span><span class="grow"><b>${T(VM[k].ar, VM[k].en)}</b><span class="meta num">${esc(fd(last[0], { day: 'numeric', month: 'short' }))} · ${esc(ft(last[0]))} · ${esc(L(v[k].src))}</span></span><span class="val">${VM[k].fmt(last[1])}<small>${esc(L(v[k].unit))}</small></span>${CHEV}</a>`; }).join('')}</div>
+  <div class="list">${Object.keys(v).map(k => { const last = v[k].data.at(-1); if (!last) return row(`vital-${k}`, VM[k].ic, VM[k].c, T(VM[k].ar, VM[k].en), T('لا قراءات بعد', 'No readings yet')); return `<a class="row" href="#vital-${k}"><span class="ic ${VM[k].c}">${I(VM[k].ic)}</span><span class="grow"><b>${T(VM[k].ar, VM[k].en)}</b><span class="meta num">${esc(fd(last[0], { day: 'numeric', month: 'short' }))} · ${esc(ft(last[0]))} · ${esc(L(v[k].src))}</span></span><span class="val">${VM[k].fmt(last[1])}<small>${esc(L(v[k].unit))}</small></span>${CHEV}</a>`; }).join('')}</div>
   <h2 class="sec">${T('السجل الطبي', 'Medical history')} <a href="#history">${T('عرض', 'View')}</a></h2>
   <div class="list">${row('history', 'history', 'blue', T('الحالات والحساسية والعمليات', 'Conditions, allergies, surgeries'), T(`${N(me().conditions.length)} حالات · ${N(me().allergies.length)} حساسية`, `${N(me().conditions.length)} conditions · ${N(me().allergies.length)} allergy`))}${row('labs', 'flask', 'teal', T('التحاليل المخبرية', 'Laboratory tests'), T('4 نتائج حديثة · 1 قيد الانتظار', '4 recent results · 1 pending'))}${row('profile', 'person', 'violet', T('الملف الصحي الشخصي', 'Personal health profile'), T('فصيلة الدم، الطول، جهة الطوارئ', 'Blood type, height, emergency contact'))}</div>
   <p style="margin-top:14px">${demoFlag()}</p>` };
 };
 R.vital = k => {
-  const m = VM[k], v = S.vitals[k]; if (!m) return R.notfound();
+  const m = VM[k], v = S.vitals[k]; if (!m || !v) return R.notfound();
+  if (!v.data.length) return { title: T(m.ar, m.en), back: 1, tab: 'home', body: `<div class="card empty">${I(m.ic)}<p>${T('لا توجد قراءات بعد.', 'No readings yet.')}</p><button class="btn primary" data-act="addReading" data-k="${k}">${I('plus')} ${T('أضف قراءة', 'Add a reading')}</button></div><div class="note info">${I('info')}<span>${esc(L(m.ref))}</span></div>` };
   const isBP = k === 'bp', last = v.data.at(-1);
   if (isBP) lineChart('ch', [{ pts: v.data.map(d => [d[0], d[1][0]]), c: 'var(--chart-1)' }, { pts: v.data.map(d => [d[0], d[1][1]]), c: 'var(--chart-2)', dash: '6 4', mk: 'sq' }]);
   else lineChart('ch', [{ pts: v.data, c: m.col }], { band: m.band });
@@ -395,18 +397,18 @@ R.vital = k => {
 };
 R.insights = () => {
   const l = S.labs.filter(x => x.who === 'me'), flagged = l.filter(x => x.value > x.hi || x.value < x.lo), up = apptsOf('me').find(a => a.status === 'upcoming');
-  const bp = S.vitals.bp.data, avgS = Math.round(bp.reduce((a, d) => a + d[1][0], 0) / bp.length), avgD = Math.round(bp.reduce((a, d) => a + d[1][1], 0) / bp.length);
+  const bp = S.vitals.bp.data, avgS = bp.length ? Math.round(bp.reduce((a, d) => a + d[1][0], 0) / bp.length) : 0, avgD = bp.length ? Math.round(bp.reduce((a, d) => a + d[1][1], 0) / bp.length) : 0;
   const h = history7('me'), tk = h.reduce((a, d) => a + d.taken, 0), tt = h.reduce((a, d) => a + d.total, 0);
   return { title: T('ملاحظات صحية', 'Health insights'), back: 1, tab: 'home', body: `
   <p class="lead">${T('ملخّصات محسوبة من بياناتك، دون تفسير طبي. القرار السريري لطبيبك.', 'Summaries calculated from your data, without medical interpretation. Clinical decisions belong to your doctor.')}</p>
   <div class="card"><b>${T('نتائج خارج المدى المرجعي للمختبر', 'Results outside the lab’s reference range')}</b><ul style="margin:8px 0 0;padding-inline-start:20px">${flagged.map(x => `<li><a href="#lab-${x.id}">${esc(L(x.name))}</a>: <span class="num">${N(x.value)} ${esc(x.unit)}</span></li>`).join('')}</ul>${up ? `<p class="small muted">${T(`يمكنك مناقشتها في موعدك مع ${L(doctor(up.doctor).name)} (${fd(up.when)}).`, `You could discuss them at your appointment with ${L(doctor(up.doctor).name)} (${fd(up.when)}).`)}</p>` : ''}</div>
-  <div class="card"><b>${T('ضغط الدم — آخر 14 يوماً', 'Blood pressure — last 14 days')}</b><p class="muted" style="margin:6px 0 0">${T(`المتوسط ${N(avgS)}/${N(avgD)} ملم زئبق من ${N(bp.length)} قراءات منزلية.`, `Average ${N(avgS)}/${N(avgD)} mmHg from ${N(bp.length)} home readings.`)}</p></div>
+  <div class="card"><b>${T('ضغط الدم — آخر 14 يوماً', 'Blood pressure — last 14 days')}</b><p class="muted" style="margin:6px 0 0">${bp.length ? T(`المتوسط ${N(avgS)}/${N(avgD)} ملم زئبق من ${arN(bp.length, 'قراءة منزلية واحدة', 'قراءتين منزليتين', 'قراءات منزلية', 'قراءة منزلية')}.`, `Average ${N(avgS)}/${N(avgD)} mmHg from ${enN(bp.length, 'home reading', 'home readings')}.`) : T('لا توجد قراءات ضغط بعد.', 'No blood pressure readings yet.')}</p></div>
   <div class="card"><b>${T('الالتزام بالأدوية — 7 أيام', 'Medicine adherence — 7 days')}</b><p class="muted" style="margin:6px 0 0">${T(`سُجّلت ${N(tk)} من ${N(tt)} جرعة كمأخوذة.`, `${N(tk)} of ${N(tt)} doses recorded as taken.`)}</p><a class="qa-more" href="#stats">${T('الإحصاءات', 'Statistics')}</a></div>
   <div class="card"><b>${T('معلومات ناقصة', 'Missing information')}</b><ul style="margin:8px 0 0;padding-inline-start:20px">${reconcile('me').map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` };
 };
 R.history = f => { const p = me(); if (f) setTimeout(() => { const h = document.getElementById('h-' + f); if (h) { h.scrollIntoView({ block: 'start' }); h.focus({ preventScroll: true }); } }, 60); if (!can('records')) return { title: T('السجل الطبي', 'Medical history'), back: 1, body: locked(T('السجل الطبي', 'medical history')) };
   return { title: T('السجل الطبي', 'Medical history'), back: 1, tab: 'records', body: `
-  <h2 class="sec" id="h-conditions" tabindex="-1">${T('الحالات المشخّصة', 'Diagnosed conditions')}</h2><div class="list">${p.conditions.map(c => `<div class="row"><span class="ic blue">${I('records')}</span><span class="grow"><b>${esc(L(c))}</b><span class="meta">${T('منذ', 'Since')} <span class="num">${c.since}</span> · ${T('وثّقها', 'Documented by')} ${esc(L(doctor(c.by)?.name))}</span></span></div>`).join('') || `<div class="row muted">${T('لا شيء مسجّل', 'Nothing recorded')}</div>`}</div>
+  <h2 class="sec" id="h-conditions" tabindex="-1">${T('الحالات المشخّصة', 'Diagnosed conditions')}</h2><div class="list">${p.conditions.map(c => `<div class="row"><span class="ic blue">${I('records')}</span><span class="grow"><b>${esc(L(c))}</b><span class="meta">${c.since ? `${T('منذ', 'Since')} <span class="num">${esc(c.since)}</span>` : ''}${c.since && c.by ? ' · ' : ''}${c.by ? `${T('وثّقها', 'Documented by')} ${esc(L(doctor(c.by)?.name))}` : (c.since ? '' : T('أدخلها المستخدم', 'Entered by user'))}</span></span></div>`).join('') || `<div class="row muted">${T('لا شيء مسجّل', 'Nothing recorded')}</div>`}</div>
   <h2 class="sec" id="h-allergies" tabindex="-1">${T('الحساسية', 'Allergies')}</h2><div class="list">${p.allergies.map(a => `<div class="row"><span class="ic red">${I('alert')}</span><span class="grow"><b>${esc(L(a))}</b><span class="meta">${T('أدخلها المستخدم', 'Entered by user')}</span></span></div>`).join('') || `<div class="row muted">${T('لا حساسية مسجّلة', 'No allergies recorded')}</div>`}</div>
   <h2 class="sec" id="h-procedures" tabindex="-1">${T('العمليات والإجراءات', 'Procedures')}</h2><div class="list">${p.surgeries.map(s => `<div class="row"><span class="ic blue">${I('visit')}</span><span class="grow"><b>${esc(L(s))}</b><span class="meta num">${s.year}</span></span></div>`).join('') || `<div class="row muted">${T('لا شيء مسجّل', 'Nothing recorded')}</div>`}</div>
   <h2 class="sec" id="h-vaccines" tabindex="-1">${T('التطعيمات', 'Vaccinations')}</h2><div class="list">${p.vaccines.map(s => `<div class="row"><span class="ic green">${I('shield')}</span><span class="grow"><b>${esc(L(s))}</b><span class="meta num">${esc(fd(s.when))}</span></span></div>`).join('') || `<div class="row muted">${T('لا شيء مسجّل', 'Nothing recorded')}</div>`}</div>
@@ -583,7 +585,7 @@ R.addmed = () => { const r = scanState.phase === 'result' ? scanState.result || 
   <label class="f" for="md-s">${T('التركيز', 'Strength')}</label><input class="input" id="md-s" value="${esc(r.strength || '')}" placeholder="500 mg">
   <label class="f" for="md-i">${T('طريقة الاستخدام (من الوصفة)', 'How to take it (from your prescription)')}</label><textarea class="input" id="md-i" rows="2" required placeholder="${T('مثال: قرص واحد بعد الفطور', 'e.g. 1 tablet after breakfast')}"></textarea>
   <label class="f" for="md-t1">${T('أوقات التذكير', 'Reminder times')}</label><div style="display:flex;gap:8px"><input class="input num" id="md-t1" type="time" value="08:00"><input class="input num" id="md-t2" type="time" aria-label="${T('وقت ثانٍ (اختياري)', 'Second time (optional)')}"></div>
-  <label class="f" for="md-d">${T('الطبيب الواصف (اختياري)', 'Prescriber (optional)')}</label><select class="input" id="md-d"><option value="">${T('غير معروف', 'Unknown')}</option>${S.doctors.map(d => `<option value="${d.id}">${esc(L(d.name))}</option>`).join('')}</select>
+  <label class="f" for="md-d">${T('الطبيب الواصف (اختياري)', 'Prescriber (optional)')}</label><select class="input" id="md-d"><option value="">${T('غير معروف', 'Unknown')}</option>${(st.mode === 'own' ? (S.ownDoctors || []) : S.doctors).map(d => `<option value="${d.id}">${esc(L(d.name))}</option>`).join('')}</select>
   <p class="err" id="md-e" hidden></p>
   <button class="btn primary" style="margin-top:16px">${I('check')} ${T('أضف إلى أدويتي', 'Add to my medicines')}</button>
   <p class="hint">${T('سيُعلَّم هذا الدواء "أدخله المستخدم" إلى أن يؤكده طبيب أو صيدلي.', 'This medicine will be marked “user-entered” until a doctor or pharmacist confirms it.')}</p></form>` }; };
@@ -801,7 +803,7 @@ R.emergency = () => { const p = me(); if (p.id !== 'me' && !can('records')) retu
     <div class="em-id"><div><h2 id="em-n">${esc(p.id === 'me' && st.account?.name ? st.account.name : L(p.name))}</h2><p>${esc(L(p.sex || { ar: '', en: '' }))} · ${T(`${N(p.age)} سنة`, `${N(p.age)} years`)}</p></div>
       <div class="em-blood" aria-label="${T(`فصيلة الدم ${p.blood}`, `Blood type ${p.blood}`)}"><span>${T('فصيلة الدم', 'Blood type')}</span><b class="num" dir="ltr">${esc(p.blood || '—')}</b></div></div>
     <section class="em-sec em-alert" aria-labelledby="em-a"><h3 id="em-a">${I('alert')} ${T('الحساسية', 'Allergies')}</h3>${p.allergies.length ? `<ul>${p.allergies.map(a => `<li><b>${esc(L(a))}</b></li>`).join('')}</ul>` : `<p>${T('لا حساسية مسجّلة', 'No allergies recorded')}</p>`}</section>
-    <section class="em-sec" aria-labelledby="em-c"><h3 id="em-c">${I('history')} ${T('الحالات الطبية', 'Medical conditions')}</h3>${p.conditions.length ? `<ul>${p.conditions.map(c => `<li>${esc(L(c))} <span class="muted num">${T(`منذ ${c.since}`, `since ${c.since}`)}</span></li>`).join('')}</ul>` : `<p>${T('لا حالات مسجّلة', 'None recorded')}</p>`}</section>
+    <section class="em-sec" aria-labelledby="em-c"><h3 id="em-c">${I('history')} ${T('الحالات الطبية', 'Medical conditions')}</h3>${p.conditions.length ? `<ul>${p.conditions.map(c => `<li>${esc(L(c))} ${c.since ? `<span class="muted num">${T(`منذ ${esc(c.since)}`, `since ${esc(c.since)}`)}</span>` : ''}</li>`).join('')}</ul>` : `<p>${T('لا حالات مسجّلة', 'None recorded')}</p>`}</section>
     <section class="em-sec" aria-labelledby="em-m"><h3 id="em-m">${I('pill')} ${T('الأدوية الحالية', 'Current medications')}</h3>${ms.length ? `<ul class="em-meds">${ms.map(m => `<li><b>${esc(m.name)} <span class="num">${esc(m.strength)}</span></b><span>${esc(L(m.instr))}</span><span class="muted num">${T('منذ', 'Since')} ${esc(fd(m.start, { day: 'numeric', month: 'short', year: 'numeric' }))}${m.end ? ` · ${T('حتى', 'until')} ${esc(fd(m.end, { day: 'numeric', month: 'short', year: 'numeric' }))}` : ` · ${T('مستمر', 'ongoing')}`}</span></li>`).join('')}</ul>` : `<p>${T('لا أدوية حالية', 'No current medications')}</p>`}</section>
     ${notes.length ? `<section class="em-sec" aria-labelledby="em-x"><h3 id="em-x">${I('info')} ${T('ملاحظات مهمة', 'Important notes')}</h3><ul>${notes.map(n => `<li>${esc(L(n))}</li>`).join('')}</ul></section>` : ''}
     ${ec ? `<section class="em-sec em-contact" aria-labelledby="em-e"><h3 id="em-e">${I('phone')} ${T('جهة اتصال الطوارئ', 'Emergency contact')}</h3><div class="em-ec"><span><b>${esc(L(ec.name))}</b><span class="muted">${esc(L(ec.rel || { ar: '', en: '' }))}</span><span class="num" dir="ltr">${esc(ec.phone)}</span></span><a class="btn primary" href="tel:${esc(ec.phone.replace(/\s/g, ''))}">${I('phone')} ${T('اتصل', 'Call')}</a></div></section>` : ''}
@@ -982,7 +984,7 @@ function render() {
   ${v.composer ? `<form class="composer" id="f-ai"><label class="sr" for="aiq">${T('اكتب سؤالك', 'Type your question')}</label><input class="input" id="aiq" autocomplete="off" placeholder="${T('اسأل عن سجلك…', 'Ask about your records…')}">${cap.dict ? `<button type="button" class="ib" data-act="dictate" data-target="aiq" aria-label="${T('تحدّث', 'Dictate')}">${I('mic')}</button>` : ''}<button class="ib" style="background:var(--primary);color:var(--on-primary);border:0" aria-label="${T('أرسل', 'Send')}" ${aiBusy ? 'disabled' : ''}>${I('send', 'flip')}</button></form>` : ''}
   ${v.noTab || v.composer ? '' : `<nav class="tabbar" aria-label="${T('التنقل الرئيسي', 'Main navigation')}">${TABS.map(t => `<a href="#${t[0]}" ${tabName === t[0] ? 'aria-current="page"' : ''}><span class="ti">${I(t[1])}</span>${t[2](T)}</a>`).join('')}</nav>`}`}
   ${st.tts && base !== 'splash' ? ttsFab() : ''}<div id="live" class="sr" aria-live="polite"></div>`;
-  if (lastBase !== base + param && !(window.frameElement && !lastBase)) { ($('#scr-t') || $('.hello h1') || $('.ob h1') || $('#main'))?.focus?.({ preventScroll: true }); if (!v.bare) live(typeof v.title === 'string' && v.title ? v.title.replace(/<[^>]+>/g, '') : T('الرئيسية', 'Home')); }
+  if (lastBase !== base + param && !(window.frameElement && !lastBase)) { ($('#scr-t') || $('.hello h1') || $('.ob h1') || $('#main'))?.focus?.({ preventScroll: true }); if (!v.bare) live(typeof v.title === 'string' && v.title ? (t => { const x = document.createElement('textarea'); x.innerHTML = t.replace(/<[^>]+>/g, ''); return x.value; })(v.title) : T('الرئيسية', 'Home')); }
   else if (keepScroll && $('.screen')) $('.screen').scrollTop = keepScroll;
   lastBase = base + param; v.after?.(); drawCharts(); mount(base);
   if (base === 'ai') { const s = $('.screen'); s.scrollTop = s.scrollHeight; }
@@ -1150,14 +1152,14 @@ const A = {
   leave: d => confirmSheet(T('هل أنت متأكد؟', 'Are you sure?'), T('في النسخة الإنتاجية يتطلب هذا تحققاً إضافياً من الهوية. في هذا النموذج لن يتغير شيء.', 'In production this needs extra identity verification. In this prototype nothing changes.'), T('فهمت', 'Got it'), () => {}),
   readN: d => { if (!st.read.includes(d.id)) st.read.push(d.id); save(); }, readAll: () => { st.read = S.notifs.map(n => n.id); save(); render(); },
   exportData: () => { const t = JSON.stringify({ note: 'SAJILAK prototype export — fictional demo data', exported: new Date().toString(), profile: person('me'), medicines: medsOf('me'), labs: labsOf('me'), appointments: apptsOf('me'), shares: st.shares }, null, 2); navigator.clipboard?.writeText(t).then(() => toast(T('نُسخت بياناتك بصيغة JSON', 'Your data was copied as JSON')), () => toast(T('تعذّر النسخ', 'Couldn’t copy'))); },
-  resetAll: () => confirmSheet(T('مسح كل البيانات على هذا الجهاز؟', 'Erase all data on this device?'), T('ستعود إلى شاشة الترحيب وتُحذف تأكيداتك ومستنداتك المرفوعة.', 'You’ll return to the welcome screen; your confirmations and uploads will be deleted.'), T('امسح', 'Erase'), () => { const lang = st.lang; st = { ...DEF, lang }; save(); go('welcome'); render(); }, true),
+  resetAll: () => confirmSheet(T('مسح كل البيانات على هذا الجهاز؟', 'Erase all data on this device?'), T('ستعود إلى شاشة الترحيب وتُحذف تأكيداتك ومستنداتك المرفوعة.', 'You’ll return to the welcome screen; your confirmations and uploads will be deleted.'), T('امسح', 'Erase'), () => { const lang = st.lang; st = Object.assign(fresh(), { lang, pv9: 1 }); save(); window.SJ_ERASE?.(); go('welcome'); render(); }, true),
   logout: () => confirmSheet(T('تسجيل الخروج؟', 'Log out?'), T('ستحتاج إلى التحقق من هويتك مجدداً للدخول.', 'You’ll need to verify your identity again to log in.'), T('سجّل الخروج', 'Log out'), () => { st.onboarded = false; st.active = 'me'; save(); go('welcome'); }),
   replayOb: () => { st.onboarded = false; save(); go('splash'); },
   addReading: d => { const k = d.k; sheet(`<h2 id="sh-t">${T('أضف قراءة', 'Add a reading')} — ${T(VM[k].ar, VM[k].en)}</h2><form id="f-rd" novalidate>${k === 'bp' ? `<div style="display:flex;gap:8px"><div style="flex:1"><label class="f" for="rd1">${T('الانقباضي', 'Systolic')}</label><input class="input num" id="rd1" inputmode="numeric"></div><div style="flex:1"><label class="f" for="rd2">${T('الانبساطي', 'Diastolic')}</label><input class="input num" id="rd2" inputmode="numeric"></div></div>` : `<label class="f" for="rd1">${T('القيمة', 'Value')} (${esc(L(S.vitals[k].unit))})</label><input class="input num" id="rd1" inputmode="decimal">`}<p class="err" id="rd-e" hidden></p><div class="btns"><button type="button" class="btn ghost" data-act="close">${T('إلغاء', 'Cancel')}</button><button class="btn primary">${T('احفظ', 'Save')}</button></div></form>`,
     s => s.querySelector('#f-rd').onsubmit = e => { e.preventDefault(); const a = parseFloat(s.querySelector('#rd1').value), b = k === 'bp' ? parseFloat(s.querySelector('#rd2').value) : 0;
       const bad = isNaN(a) || (k === 'bp' && (isNaN(b) || a < 50 || a > 260 || b < 30 || b > 160 || b >= a)) || (k === 'hr' && (a < 25 || a > 250)) || (k === 'spo2' && (a < 50 || a > 100)) || (k === 'weight' && (a < 2 || a > 350)) || a < 0;
       if (bad) { const er = s.querySelector('#rd-e'); er.hidden = false; er.innerHTML = I('alert') + T('تحقق من القيمة — تبدو خارج النطاق الممكن.', 'Check the value — it looks outside the possible range.'); return; }
-      S.vitals[k].data.push([Date.now(), k === 'bp' ? [a, b] : a]); S.vitals[k].data.shift(); closeSheet(); render(); toast(T('حُفظت القراءة (مصدرها: إدخال يدوي)', 'Reading saved (source: entered manually)')); }); }
+      const rd = [Date.now(), k === 'bp' ? [a, b] : a]; S.vitals[k].data.push(rd); (st.userVitals = st.userVitals || {}); (st.userVitals[k] = st.userVitals[k] || []).push(rd); save(); closeSheet(); render(); toast(T('حُفظت القراءة (مصدرها: إدخال يدوي)', 'Reading saved (source: entered manually)')); }); }
 };
 /* =====================================================================
    ACCESSIBILITY-FIRST ONBOARDING & PERSONALISATION (v9)
@@ -1421,9 +1423,9 @@ document.addEventListener('submit', e => { e.preventDefault(); const f = e.targe
     const id = 'ud' + Date.now().toString(36); if (file && file.type.startsWith('image/')) blobs[id] = URL.createObjectURL(file);
     st.userDocs.push({ id, who: st.active, type: $('#up-k').value, when: Date.now(), title: { ar: t, en: t }, src: 'user', from: { ar: 'رفعتها أنت', en: 'Uploaded by you' }, note: file ? { ar: `الملف: ${file.name}`, en: `File: ${file.name}` } : null }); save(); location.replace('#rec-' + id); toast(T('أُضيف المستند إلى سجلك', 'Document added to your record')); }
   if (f.id === 'f-med') { const n = $('#md-n').value.trim(), ins = $('#md-i').value.trim(); if (!n || !ins) { err('md-e', T('أدخل اسم الدواء وطريقة الاستخدام كما في الوصفة.', 'Enter the medicine name and instructions as on your prescription.')); (n ? $('#md-i') : $('#md-n')).focus(); return; }
-    const times = [$('#md-t1').value, $('#md-t2').value].filter(Boolean).sort(); const id = 'um' + Date.now().toString(36);
+    const times = [...new Set([$('#md-t1').value, $('#md-t2').value].filter(Boolean))].sort(); const id = 'um' + Date.now().toString(36);
     st.userMeds.push({ id, who: st.active, name: n, brand: '', strength: $('#md-s').value.trim(), form: { ar: '', en: '' }, color: '#E3ECE5', ink: '#2E5378', instr: { ar: ins, en: ins }, times, by: $('#md-d').value || null, start: Date.now(), end: null, left: null, ingredient: scanState.result?.ingredient || '', verified: false, userEntered: true, userAdded: true });
-    scanState = { phase: 'idle', result: null, img: null }; save(); location.replace('#med-' + id); toast(T('أُضيف الدواء وجُدولت التذكيرات', 'Medicine added and reminders scheduled')); }
+    scanState = { phase: 'idle', result: null, img: null }; save(); location.replace('#med-' + id); toast(T('أُضيف الدواء. تظهر التذكيرات داخل التطبيق', 'Medicine added. Reminders show inside the app')); }
   if (f.id === 'f-mem') { const n = $('#mm-n').value.trim(); if (!n) { err('mm-e', T('أدخل الاسم.', 'Enter a name.')); $('#mm-n').focus(); return; } st.invites.push({ name: n, kind: f.mk.value, ts: Date.now() }); save(); go('family'); toast(T('أُنشئت الدعوة (محاكاة — لم تُرسل رسالة)', 'Invite created (simulated — no message sent)')); }
   if (f.id === 'f-ai') { const i = $('#aiq'); const q = i.value; i.value = ''; askAI(q); }
 });
@@ -1644,7 +1646,7 @@ User question: ${q}`;
       const fig = isBP ? chart([{ pts: data.map(d => [d[0], d[1][0]]), c: 'var(--chart-1)' }, { pts: data.map(d => [d[0], d[1][1]]), c: 'var(--chart-2)', dash: '6 4', mk: 'sq' }], {}, T(`مخطط ${data.length} يوماً. أدنى انقباضي ${N(Math.min(...vals))}، أعلى ${N(Math.max(...vals))}`, `${data.length}-day chart. Systolic low ${N(Math.min(...vals))}, high ${N(Math.max(...vals))}`))
         : chart([{ pts: data, c: m.col }], { band: m.band }, T(`مخطط ${data.length} يوماً. الأدنى ${N(Math.min(...vals))}، الأعلى ${N(Math.max(...vals))}`, `${data.length}-day chart. Low ${N(Math.min(...vals))}, high ${N(Math.max(...vals))}`));
       return card(`<div class="ghead"><b>${T(m.ar, m.en)}</b><a class="btn text sm" href="#vital-${b.vital}">${T('التفاصيل', 'Details')}</a></div><div><span class="num gbig">${m.fmt(last[1])}</span> <span class="muted">${esc(L(v.unit))}</span></div><div class="small muted num">${T('آخر قراءة', 'Latest')} · ${esc(fd(last[0], { day: 'numeric', month: 'short' }))} · ${esc(L(v.src))}</div>${fig}${isBP ? `<div class="legend"><span><i class="lg-c" style="--c:var(--chart-1)"></i>${T('الانقباضي', 'Systolic')}</span><span><i class="lg-s" style="--c:var(--chart-2)"></i>${T('الانبساطي (متقطّع)', 'Diastolic (dashed)')}</span></div>` : ''}`); },
-    VitalLatest: b => { if (st.active !== 'me') return RENDER.EmptyState({ reason: T('لا توجد قياسات مسجّلة لهذا الملف.', 'No measurements are recorded for this profile.') }); const m = VM[b.vital], v = S.vitals[b.vital], last = v.data.at(-1);
+    VitalLatest: b => { if (st.active !== 'me') return RENDER.EmptyState({ reason: T('لا توجد قياسات مسجّلة لهذا الملف.', 'No measurements are recorded for this profile.') }); const m = VM[b.vital], v = S.vitals[b.vital], last = v?.data.at(-1); if (!last) return RENDER.EmptyState({ reason: T('لا توجد قراءات مسجّلة بعد.', 'No readings are recorded yet.') });
       return `<div class="list">${row('vital-' + b.vital, m.ic, m.c, T(m.ar, m.en), `<span class="num">${esc(fd(last[0], { day: 'numeric', month: 'short' }))}</span>`, `<b class="num">${m.fmt(last[1])}</b>&nbsp;<span class="meta">${esc(L(v.unit))}</span>`)}</div>`; },
     LabResult: b => { const l = lab(b.labId); return card(`<div class="ghead"><b>${esc(L(l.name))}</b><a class="btn text sm" href="#lab-${l.id}">${T('التفاصيل', 'Details')}</a></div><div><span class="num gbig">${N(l.value)}</span> <span class="muted">${esc(l.unit)}</span></div><div class="small muted num">${esc(L(l.lab))} · ${esc(fd(l.when))}</div>${pillFlag(l)}${rangeBar(l)}`); },
     LabHistory: b => { const l = lab(b.labId); return card(`<b>${T('النتائج السابقة', 'Previous results')} · ${esc(L(l.name))}</b>${chart([{ pts: l.hist.map(h => [S.D(h[0]), h[1]]), c: 'var(--chart-1)' }], { band: [l.lo, l.hi] }, T(`نتائج ${L(l.name)} عبر الزمن: ${l.hist.map(h => N(h[1])).join('، ')}`, `${L(l.name)} over time: ${l.hist.map(h => N(h[1])).join(', ')}`))}<div class="legend"><span><i style="background:var(--green-50);border:1px solid var(--line)"></i>${T('المدى المرجعي للمختبر', 'Lab reference range')}</span></div>`); },
@@ -2263,7 +2265,7 @@ R.health = () => { if (st.active !== 'me') return { title: T('لوحة القر�
   </div>
   <section class="card md-card" aria-labelledby="md-st"><div class="md-ch"><h2 id="md-st">${T('إحصاءات صحية', 'Health statistics')}</h2><span class="meta">${T('متوسط 7 أيام', '7-day average')}</span></div>
     <div class="rf-stats"><span><b class="num">${N(Math.round(gv.reduce((a, b) => a + b, 0) / 7))}</b><small>mg/dL</small>${T('سكر صائم', 'Fasting glucose')}</span><span><b class="num">${N(Math.round(hv.slice(-7).reduce((a, b) => a + b, 0) / 7))}</b><small>${T('نبضة/د', 'bpm')}</small>${T('نبض الراحة', 'Resting HR')}</span><span><b class="num">${N(Math.round(mdVals('steps', 7).reduce((a, b) => a + b, 0) / 7))}</b><small>${T('خطوة', 'steps')}</small>${T('النشاط', 'Activity')}</span><span><b class="num">${N(mdLast('weight'))}</b><small>kg</small>${T('الوزن', 'Weight')}</span></div></section>
-  <section class="card md-card" aria-labelledby="md-ad"><div class="md-ch"><h2 id="md-ad">${T('متابعة الأدوية', 'Medication tracking')}</h2><a class="meta" href="#meds">${T('الكل', 'All')}</a></div>
+  <section class="card md-card" aria-labelledby="md-ad"><div class="md-ch"><h2 id="md-ad">${T('متابعة الأدوية', 'Medication tracking')}</h2><a class="meta" href="#meds" style="display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:center">${T('الكل', 'All')}</a></div>
     <div class="rf-adw"><span class="rf-pct"><b class="num">${N(tot ? Math.round(tk / tot * 100) : 0)}%</b><small>${T(`${N(tk)} من ${tot >= 3 && tot <= 10 ? N(tot) + ' جرعات' : N(tot) + ' جرعة'} هذا الأسبوع`, `${N(tk)} of ${enN(tot, 'dose', 'doses')} this week`)}</small></span>${rfVBars(h7)}</div></section>
   <div class="md-links"><a class="card md-link" href="#heart"><span class="rf-ic">${I('hr')}</span><b>${T('نظرة على القلب', 'Heart overview')}</b>${CHEV}</a><a class="card md-link" href="#body"><span class="rf-ic">${I('person')}</span><b>${T('الجسم والحالات', 'Body & conditions')}</b>${CHEV}</a></div>
   <p class="hint">${T('قراءات تجريبية لشخص خيالي. هذه اللوحة لا تشخّص ولا تغني عن طبيبك.', 'Demo readings for a fictional person. This dashboard doesn’t diagnose and doesn’t replace your doctor.')}</p></div>` }; };
@@ -2361,7 +2363,7 @@ R.body = () => { const p = me(), items = mdItems(), keys = Object.keys(items); i
   <div class="rf-bstage" role="group" aria-label="${T('مناطق الجسم', 'Body areas')}">
     ${BODY_SVG}
     <svg class="rf-lines" viewBox="0 0 360 440" preserveAspectRatio="none" aria-hidden="true">${labs.map(([k, y, s]) => { const m = MD_AREAS[k]; return `<polyline points="${m.x + 80},${m.y} ${s === 'L' ? 112 : 248},${y} ${s === 'L' ? 104 : 256},${y}" vector-effect="non-scaling-stroke"/>`; }).join('')}</svg>
-    ${pins.map(([k, v]) => { const it = items[k] || [], has = it.length, pn = it.some(x => x.kind === 'pain'); return `<button class="rf-pin ${has ? 'has' : ''} ${pn ? 'pain' : ''}" style="left:${((v.x + 80) / 3.6).toFixed(2)}%;top:${(v.y / 4.4).toFixed(2)}%" data-act="mdArea" data-v="${k}" aria-pressed="${k === mdSel}" aria-label="${T(v.ar, v.en)}${has ? ` — ${N(it.length)} ${T('عنصر', 'items')}` : ''}"><span aria-hidden="true">${has ? '' : '+'}</span></button>`; }).join('')}
+    ${pins.map(([k, v]) => { const it = items[k] || [], has = it.length, pn = it.some(x => x.kind === 'pain'); return `<button class="rf-pin ${has ? 'has' : ''} ${pn ? 'pain' : ''}" style="left:${((v.x + 80) / 3.6).toFixed(2)}%;top:${(v.y / 4.4).toFixed(2)}%" data-act="mdArea" data-v="${k}" aria-pressed="${k === mdSel}" aria-label="${T(v.ar, v.en)}${has ? ` — ${T(arN(it.length, 'عنصر واحد', 'عنصران', 'عناصر', 'عنصراً'), enN(it.length, 'item', 'items'))}` : ''}"><span aria-hidden="true">${has ? '' : '+'}</span></button>`; }).join('')}
     ${labs.map(([k, y, s]) => `<button class="md-float rf-lab ${s}" style="top:${(y / 4.4).toFixed(2)}%" data-act="mdArea" data-v="${k}" aria-pressed="${k === mdSel}" dir="${dir}"><span class="md-fl">${T(MD_AREAS[k].ar, MD_AREAS[k].en)}</span><b>${esc(items[k] ? items[k][0].t : T('لا شيء مسجّل', 'Nothing recorded'))}</b>${items[k] && items[k].length > 1 ? `<span class="md-fs">+${N(items[k].length - 1)}</span>` : ''}</button>`).join('')}
   </div>
   <p class="small muted" style="margin:6px 0 0">${T('الدوائر الممتلئة مناطق فيها حالات أو فحوص؛ «+» لتسجيل ألم في منطقة أخرى.', 'Filled circles mark areas with conditions or checks; “+” lets you log pain somewhere else.')}</p>
@@ -2539,7 +2541,7 @@ const bUnlocked = () => !!BT.cfg.pinHash && sessionStorage.getItem('sajilak.beta
 const bGate = fn => {
   if (!window.crypto?.subtle) return { title: T('إدارة النسخة التجريبية', 'Beta admin'), back: 1, noTab: true, body: `<div class="note warn">${I('alert')}<span>${T('هذا المتصفح لا يدعم التشفير المطلوب.', 'This browser lacks the required cryptography.')}</span></div>` };
   if (bUnlocked()) return fn();
-  const setup = !BT.cfg.pinHash, lockUntil = +sessionStorage.getItem('sajilak.beta.lock') || 0;
+  const setup = !BT.cfg.pinHash, lockUntil = +localStorage.getItem('sajilak.beta.lock') || 0;
   return { title: T('إدارة النسخة التجريبية', 'Beta admin'), sub: setup ? T('أنشئ رمز الإدارة', 'Create an admin PIN') : T('أدخل رمز الإدارة', 'Enter the admin PIN'), back: 1, noTab: true, body: `
   <div class="card"><form id="${setup ? 'f-btpin' : 'f-btunlock'}" novalidate>
     <label class="f" for="bp-1">${setup ? T('رمز جديد (6 إلى 12 رقماً)', 'New PIN (6–12 digits)') : T('رمز الإدارة', 'Admin PIN')}</label>
@@ -2783,10 +2785,10 @@ const bErrMsg = (id, msg, focusId) => { const e = $('#' + id); e.hidden = false;
 document.addEventListener('submit', async e => { const f = e.target; if (!/^f-bt/.test(f.id)) return; e.preventDefault();
   if (f.id === 'f-btpin') { const a = $('#bp-1').value, b = $('#bp-2').value; if (!/^\d{6,12}$/.test(a)) return bErrMsg('bp-e', T('استخدم من 6 إلى 12 رقماً.', 'Use 6 to 12 digits.'), 'bp-1'); if (a !== b) return bErrMsg('bp-e', T('الرمزان غير متطابقين.', 'The PINs don’t match.'), 'bp-2');
     const salt = bRid(16); BT.cfg.pinSalt = salt; BT.cfg.pinHash = await bPinHash(a, salt); sessionStorage.setItem('sajilak.beta.admin', BT.cfg.pinHash.slice(0, 16)); bAudit('admin PIN set'); bSave(true); render(); }
-  if (f.id === 'f-btunlock') { const until = +sessionStorage.getItem('sajilak.beta.lock') || 0; if (until > Date.now()) return bErrMsg('bp-e', T('محاولات كثيرة. انتظر 30 ثانية.', 'Too many attempts. Wait 30 seconds.'), 'bp-1');
-    const h = await bPinHash($('#bp-1').value, BT.cfg.pinSalt); if (h !== BT.cfg.pinHash) { const n = (+sessionStorage.getItem('sajilak.beta.fails') || 0) + 1; sessionStorage.setItem('sajilak.beta.fails', n); if (n >= 5) { sessionStorage.setItem('sajilak.beta.lock', Date.now() + 30e3); sessionStorage.setItem('sajilak.beta.fails', 0); }
+  if (f.id === 'f-btunlock') { const until = +localStorage.getItem('sajilak.beta.lock') || 0; if (until > Date.now()) return bErrMsg('bp-e', T('محاولات كثيرة. انتظر 30 ثانية.', 'Too many attempts. Wait 30 seconds.'), 'bp-1');
+    const h = await bPinHash($('#bp-1').value, BT.cfg.pinSalt); if (h !== BT.cfg.pinHash) { const n = (+localStorage.getItem('sajilak.beta.fails') || 0) + 1; localStorage.setItem('sajilak.beta.fails', n); if (n >= 5) { localStorage.setItem('sajilak.beta.lock', Date.now() + 30e3); localStorage.setItem('sajilak.beta.fails', 0); }
       return bErrMsg('bp-e', T('الرمز غير صحيح.', 'That PIN isn’t right.'), 'bp-1'); }
-    sessionStorage.setItem('sajilak.beta.fails', 0); sessionStorage.setItem('sajilak.beta.admin', h.slice(0, 16)); bAudit('admin unlocked'); bSave(true); render(); }
+    localStorage.setItem('sajilak.beta.fails', 0); sessionStorage.setItem('sajilak.beta.admin', h.slice(0, 16)); bAudit('admin unlocked'); bSave(true); render(); }
   if (f.id === 'f-btnew') { const n = $('#bn-n').value.trim(); if (!n) return bErrMsg('bn-e', T('أدخل اسم المختبِر.', 'Enter the tester’s name.'), 'bn-n');
     let id; do { id = 'T-' + bRid(6); } while (BT.testers[id]);
     BT.testers[id] = { id, name: n.slice(0, 60), contact: $('#bn-c').value.trim().slice(0, 80), group: $('#bn-g').value.trim().slice(0, 40), status: 'invited', created: Date.now(), consent: null, last: null };
@@ -2816,5 +2818,291 @@ document.addEventListener('change', e => { const el = e.target;
 const bOldPrefs = R.prefs;
 R.prefs = () => { const v = bOldPrefs(); v.body += `<h2 class="sec">${T('للفريق', 'For the team')}</h2><div class="list">${row('beta', 'chart', 'blue', T('إدارة النسخة التجريبية', 'Beta testing admin'), T('المختبِرون، الدعوات، التحليلات، الملاحظات', 'Testers, invitations, analytics, feedback'))}</div>`; return v; };
 setTimeout(bOnView, 0);
+
+/* =====================================================================
+   v-pilot · Friends & family pilot: own data, backup, app PIN, files, fixes
+   Appended last so its wrappers are the final definitions.
+   ===================================================================== */
+const OWN = () => st.mode === 'own';
+const ownStore = () => (st.own = st.own || { profile: {}, labs: [], doctors: [] });
+document.documentElement.dataset.mode = OWN() ? 'own' : 'demo';
+if (!person(st.active)) { st.active = 'me'; save(); }
+st.userVitals = st.userVitals || {};
+const lines = v => String(v || '').split(/\n+/).map(x => x.trim()).filter(Boolean).slice(0, 40);
+const ymd = ts => { const d = new Date(ts); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+/* rebuild the in-memory record of "me" and the own lab list after an edit (no reload needed) */
+const ownSync = () => {
+  if (!OWN() || !window.SJ_OWN) return;
+  const o = ownStore(), p = window.SJ_OWN.toPerson(o.profile, st.account);
+  Object.keys(S.people[0]).forEach(k => delete S.people[0][k]); Object.assign(S.people[0], p);
+  S.labs.length = 0; S.labs.push(...window.SJ_OWN.labs(o.labs || []));
+};
+/* plain text for screen-reader announcements: titles are built as HTML, so decode entities too */
+const plain = h => { const t = document.createElement('textarea'); t.innerHTML = String(h).replace(/<[^>]+>/g, ''); return t.value; };
+
+/* ---------- 1 · Choosing real data: consent ---------- */
+R.ownstart = () => ({ title: T('ابدأ سجلّك الحقيقي', 'Start your real record'), back: 1, noTab: true, body: `
+  <p class="lead">${T('في هذه النسخة التجريبية تُحفظ بياناتك على هذا الهاتف فقط. اقرأ هذا قبل أن تبدأ.', 'In this pilot your data is saved on this phone only. Please read this before you start.')}</p>
+  <div class="card"><ul style="margin:0;padding-inline-start:20px;display:grid;gap:8px">
+    <li>${T('لا يوجد خادم. لا يرى بياناتك أحد غيرك، ولا نحن.', 'There is no server. Nobody but you can see your data, not even us.')}</li>
+    <li>${T('إذا مسحت بيانات المتصفح أو حذفت التطبيق أو فقدت هاتفك، تضيع بياناتك. احفظ نسخة احتياطية بانتظام من الإعدادات.', 'If you clear browser data, delete the app or lose your phone, your data is gone. Save a backup regularly from Settings.')}</li>
+    <li>${T('ننصح بضبط رمز للتطبيق: عندها تُشفَّر بياناتك على الهاتف.', 'We recommend setting an app PIN: your data is then encrypted on the phone.')}</li>
+    <li>${T('سجّلك لا يقدّم تشخيصاً أو نصيحة طبية. لا تغيّر علاجك بناءً عليه، واسأل طبيبك دائماً.', 'SAJILAK does not diagnose or give medical advice. Don’t change your treatment because of it; always ask your doctor.')}</li>
+    <li>${T('التذكيرات تظهر داخل التطبيق فقط وقد لا تصلك والتطبيق مغلق. لا تعتمد عليها وحدها لأدوية مهمة.', 'Reminders show inside the app only and may not reach you while it’s closed. Don’t rely on them alone for important medicines.')}</li>
+    <li>${T('دليل الأطباء والحجز ما زالا تجريبيين وخياليين.', 'The doctor directory and booking are still fictional demos.')}</li></ul></div>
+  <label class="row" style="cursor:pointer;margin-top:12px"><input type="checkbox" id="own-ok" style="width:24px;height:24px;flex:none"><span class="grow"><b>${T('فهمت وأوافق على استخدام بياناتي الحقيقية بهذه الشروط', 'I understand and agree to use my real data on these terms')}</b></span></label>
+  <p class="err" id="own-e" role="alert" hidden></p>
+  <button class="btn primary" style="margin-top:12px" data-act="ownBegin">${I('check')} ${T('ابدأ سجلّي', 'Start my record')}</button>
+  <button class="btn text" data-act="demo">${T('لا، أريد استكشاف البيانات التجريبية', 'No, explore demo data instead')}</button>` });
+
+Object.assign(A, {
+  ownBegin: () => {
+    if (!$('#own-ok')?.checked) { const e = $('#own-e'); e.hidden = false; e.textContent = T('ضع علامة على الموافقة للمتابعة.', 'Tick the agreement to continue.'); $('#own-ok').focus(); return; }
+    const keep = {}; ['lang', 'digits', 'pv9', 'account', 'secure', 'who', ...A11Y_KEYS].forEach(k => { if (st[k] !== undefined) keep[k] = st[k]; });
+    st = Object.assign(fresh(), keep, { onboarded: true, mode: 'own', consent: { v: 1, at: Date.now() }, own: { profile: { name: st.account?.full || st.account?.name || '', dob: st.account?.dob || '' }, labs: [], doctors: [] }, userVitals: {} });
+    save(); location.replace(location.pathname + location.search + '#myprofile-new'); location.reload();
+  },
+  ownLeave: () => confirmSheet(T('العودة إلى البيانات التجريبية؟', 'Go back to demo data?'), T('سيُمسح سجلّك الحقيقي من هذا الهاتف. احفظ نسخة احتياطية أولاً إن أردت الاحتفاظ به.', 'Your real record will be erased from this phone. Save a backup first if you want to keep it.'), T('امسح وانتقل', 'Erase and switch'),
+    async () => { const keep = { lang: st.lang, pv9: 1, onboarded: true }; st = Object.assign(fresh(), keep); save(); await window.SJ_ERASE?.(); location.replace(location.pathname + '#home'); location.reload(); }, true)
+});
+
+/* ---------- 2 · Editing the profile, history and emergency card ---------- */
+R.myprofile = flag => { if (!OWN()) return R.profile(); const pr = ownStore().profile, ec = pr.ec || {};
+  const ta = (id, label, hint, v) => `<label class="f" for="${id}">${label}</label><textarea class="input" id="${id}" rows="3" dir="auto" aria-describedby="${id}-h" style="min-height:96px;padding-block:10px">${esc(v)}</textarea><p class="hint" id="${id}-h">${hint}</p>`;
+  const one = T('عنصر في كل سطر.', 'One item per line.');
+  return { title: T('ملفي الصحي', 'My health profile'), back: flag !== 'new', noTab: flag === 'new', body: `<form id="f-own" novalidate>
+  ${flag === 'new' ? `<div class="note info">${I('info')}<span>${T('أضف ما تعرفه الآن؛ كل الحقول اختيارية ويمكنك تعديلها لاحقاً.', 'Add what you know now. Every field is optional and you can change it later.')}</span></div>` : ''}
+  <h2 class="sec">${T('الأساسيات', 'Basics')}</h2>
+  <label class="f" for="o-n">${T('الاسم الكامل', 'Full name')}</label><input class="input" id="o-n" dir="auto" autocomplete="name" maxlength="80" value="${esc(pr.name || '')}">
+  <label class="f" for="o-d">${T('تاريخ الميلاد', 'Date of birth')}</label><input class="input" id="o-d" type="date" max="${ymd(Date.now())}" value="${esc(pr.dob || '')}">
+  <div style="display:flex;gap:8px"><div style="flex:1"><label class="f" for="o-s">${T('الجنس', 'Sex')}</label><select class="input" id="o-s"><option value="">${T('—', '—')}</option><option value="f" ${pr.sex === 'f' ? 'selected' : ''}>${T('أنثى', 'Female')}</option><option value="m" ${pr.sex === 'm' ? 'selected' : ''}>${T('ذكر', 'Male')}</option></select></div>
+  <div style="flex:1"><label class="f" for="o-b">${T('فصيلة الدم', 'Blood type')}</label><select class="input" id="o-b" dir="ltr"><option value="">${T('لا أعرف', 'Not sure')}</option>${['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map(b => `<option ${pr.blood === b ? 'selected' : ''}>${b}</option>`).join('')}</select></div></div>
+  <label class="f" for="o-h">${T('الطول (سم)', 'Height (cm)')}</label><input class="input num" id="o-h" type="number" inputmode="numeric" min="40" max="250" value="${esc(pr.height || '')}">
+  <h2 class="sec">${T('التاريخ الطبي', 'Medical history')}</h2>
+  ${ta('o-al', T('الحساسية', 'Allergies'), one, (pr.allergies || []).join('\n'))}
+  ${ta('o-co', T('الحالات المشخّصة', 'Diagnosed conditions'), T('عنصر في كل سطر. يمكنك إضافة السنة بعد فاصلة، مثل: ربو، 2019', 'One per line. You can add the year after a comma, e.g. Asthma, 2019'), (pr.conditions || []).map(c => c.since ? `${c.t}, ${c.since}` : c.t).join('\n'))}
+  ${ta('o-su', T('العمليات والإجراءات', 'Operations and procedures'), T('عنصر في كل سطر، مع السنة بعد فاصلة إن أردت.', 'One per line, with the year after a comma if you like.'), (pr.surgeries || []).map(c => c.year ? `${c.t}, ${c.year}` : c.t).join('\n'))}
+  ${ta('o-va', T('التطعيمات', 'Vaccinations'), T('عنصر في كل سطر، مع التاريخ بعد فاصلة إن أردت، مثل: إنفلونزا، 2026-10-01', 'One per line, with the date after a comma if you like, e.g. Flu, 2026-10-01'), (pr.vaccines || []).map(c => c.when ? `${c.t}, ${ymd(c.when)}` : c.t).join('\n'))}
+  <h2 class="sec">${T('بطاقة الطوارئ', 'Emergency card')}</h2>
+  <label class="f" for="o-en">${T('اسم جهة الاتصال للطوارئ', 'Emergency contact name')}</label><input class="input" id="o-en" dir="auto" maxlength="60" value="${esc(ec.name || '')}">
+  <div style="display:flex;gap:8px"><div style="flex:1"><label class="f" for="o-er">${T('صلة القرابة', 'Relationship')}</label><input class="input" id="o-er" dir="auto" maxlength="30" value="${esc(ec.rel || '')}"></div>
+  <div style="flex:1"><label class="f" for="o-ep">${T('الهاتف', 'Phone')}</label><input class="input num" id="o-ep" type="tel" inputmode="tel" dir="ltr" maxlength="20" value="${esc(ec.phone || '')}"></div></div>
+  ${ta('o-no', T('ملاحظات للمسعفين', 'Notes for first responders'), T('عنصر في كل سطر. تظهر على بطاقة الطوارئ.', 'One per line. They show on your emergency card.'), (pr.notes || []).join('\n'))}
+  <p class="err" id="o-e" role="alert" hidden></p>
+  <button class="btn primary" style="margin-top:14px">${I('check')} ${T('احفظ', 'Save')}</button>
+  ${flag === 'new' ? `<button type="button" class="btn text" data-act="go" data-to="pinsetup-new">${T('تخطَّ الآن', 'Skip for now')}</button>` : ''}</form>` };
+};
+const splitYear = (line, key, parse) => { const m = line.match(/^(.*?)[,،]\s*([^,،]+)$/); if (!m) return { t: line }; const v = parse(m[2].trim()); return v == null ? { t: line } : { t: m[1].trim(), [key]: v }; };
+const yearOf = s => /^\d{4}$/.test(s) && +s > 1900 && +s <= new Date().getFullYear() ? +s : null;
+const dateOf = s => { if (/^\d{4}$/.test(s)) return yearOf(s) ? new Date(+s, 0, 1).getTime() : null; const d = new Date(s); return isNaN(d) || d > Date.now() ? null : d.getTime(); };
+document.addEventListener('submit', e => {
+  const f = e.target; if (f.id !== 'f-own' && f.id !== 'f-lab' && f.id !== 'f-appt' && f.id !== 'f-pin') return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const bad = (id, msg) => { const el = $(id); el.hidden = false; el.textContent = msg; };
+  if (f.id === 'f-own') {
+    const h = $('#o-h').value.trim(); if (h && (!(+h >= 40 && +h <= 250))) return bad('#o-e', T('الطول بين 40 و250 سم.', 'Height must be between 40 and 250 cm.'));
+    const dob = $('#o-d').value; if (dob && (isNaN(new Date(dob)) || new Date(dob) > new Date())) return bad('#o-e', T('تاريخ الميلاد غير صحيح.', 'The date of birth isn’t valid.'));
+    const pr = ownStore().profile;
+    Object.assign(pr, { name: $('#o-n').value.trim(), dob, sex: $('#o-s').value, blood: $('#o-b').value, height: h ? +h : null,
+      allergies: lines($('#o-al').value), conditions: lines($('#o-co').value).map(l => splitYear(l, 'since', yearOf)),
+      surgeries: lines($('#o-su').value).map(l => splitYear(l, 'year', yearOf)), vaccines: lines($('#o-va').value).map(l => splitYear(l, 'when', dateOf)),
+      ec: { name: $('#o-en').value.trim(), rel: $('#o-er').value.trim(), phone: $('#o-ep').value.trim() }, notes: lines($('#o-no').value) });
+    if (pr.name) st.account = { ...(st.account || {}), full: pr.name, name: pr.name.split(/\s+/)[0] };
+    save(); ownSync(); toast(T('حُفظ ملفك الصحي', 'Your health profile is saved'));
+    go(route().param === 'new' ? 'pinsetup-new' : 'profile');
+  }
+  if (f.id === 'f-lab') {
+    const n = $('#lb-n').value.trim(), v = parseFloat($('#lb-v').value), lo = $('#lb-lo').value.trim(), hi = $('#lb-hi').value.trim(), w = $('#lb-d').value;
+    if (!n || isNaN(v)) return bad('#lb-e', T('أدخل اسم التحليل والنتيجة كرقم.', 'Enter the test name and the result as a number.'));
+    if ((lo && isNaN(+lo)) || (hi && isNaN(+hi)) || (lo && hi && +lo > +hi)) return bad('#lb-e', T('تحقق من المدى المرجعي: الحد الأدنى أصغر من الأعلى.', 'Check the reference range: the low limit must be below the high limit.'));
+    const when = w ? new Date(w + 'T09:00').getTime() : Date.now(); if (when > Date.now() + 864e5) return bad('#lb-e', T('التاريخ في المستقبل.', 'The date is in the future.'));
+    const id = 'ol' + Date.now().toString(36);
+    ownStore().labs.push({ id, name: n, value: v, unit: $('#lb-u').value.trim(), lo: lo === '' ? null : +lo, hi: hi === '' ? null : +hi, when, lab: $('#lb-l').value.trim() });
+    save(); ownSync(); location.replace('#lab-' + id); toast(T('أُضيفت النتيجة إلى سجلك', 'Result added to your record'));
+  }
+  if (f.id === 'f-appt') {
+    const dn = $('#ap-n').value.trim(), d = $('#ap-d').value, t = $('#ap-t').value || '09:00';
+    if (!dn || !d) return bad('#ap-e', T('أدخل اسم الطبيب وتاريخ الموعد.', 'Enter the doctor’s name and the date.'));
+    const when = new Date(`${d}T${t}`).getTime(); if (isNaN(when)) return bad('#ap-e', T('التاريخ أو الوقت غير صحيح.', 'The date or time isn’t valid.'));
+    const o = ownStore(); let doc = o.doctors.find(x => x.name.toLowerCase() === dn.toLowerCase() && (x.clinic || '') === $('#ap-c').value.trim());
+    if (!doc) { doc = { id: 'od' + Date.now().toString(36), name: dn, clinic: $('#ap-c').value.trim(), city: '' }; o.doctors.push(doc); (S.ownDoctors = S.ownDoctors || []).push(window.SJ_OWN.toDoctor(doc)); }
+    const r = $('#ap-r').value.trim(), eid = $('#ap-id')?.value, id = eid || 'oa' + Date.now().toString(36);
+    const rec = { id, who: 'me', doctor: doc.id, when, kind: r ? { ar: r, en: r } : { ar: 'موعد', en: 'Appointment' }, status: when > Date.now() ? 'upcoming' : 'done', mode: $('#ap-m').value, own: true };
+    if (eid) { const i = st.newAppts.findIndex(x => x.id === eid); if (i >= 0) st.newAppts[i] = rec; delete st.apptOv[eid]; } else st.newAppts.push(rec);
+    save(); location.replace('#appt-' + id); toast(T('أُضيف الموعد', 'Appointment added'));
+  }
+  if (f.id === 'f-pin') pinSubmit();
+}, true);
+
+/* ---------- 3 · Lab results and appointments the person already has ---------- */
+R.addlab = () => ({ title: T('أضف نتيجة تحليل', 'Add a lab result'), back: 1, tab: 'records', body: `<form id="f-lab" novalidate>
+  <p class="lead">${T('انسخها كما هي في ورقة المختبر.', 'Copy it exactly as it appears on the lab report.')}</p>
+  <label class="f" for="lb-n">${T('اسم التحليل', 'Test name')}</label><input class="input" id="lb-n" dir="auto" maxlength="80" list="lb-list" autocomplete="off"><datalist id="lb-list">${[...new Set(S.labs.map(l => L(l.name)).concat(['HbA1c', 'LDL', 'HDL', 'Vitamin D', 'TSH', 'Hemoglobin', 'Ferritin', 'Creatinine', 'Glucose (fasting)']))].map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+  <div style="display:flex;gap:8px"><div style="flex:2"><label class="f" for="lb-v">${T('النتيجة', 'Result')}</label><input class="input num" id="lb-v" inputmode="decimal" dir="ltr"></div>
+  <div style="flex:1"><label class="f" for="lb-u">${T('الوحدة', 'Unit')}</label><input class="input" id="lb-u" dir="ltr" maxlength="15" placeholder="mg/dL"></div></div>
+  <fieldset class="fs" style="border:0;padding:0;margin:0"><legend class="f">${T('المدى المرجعي للمختبر (اختياري)', 'Lab’s reference range (optional)')}</legend>
+  <div style="display:flex;gap:8px"><div style="flex:1"><label class="f" for="lb-lo">${T('من', 'From')}</label><input class="input num" id="lb-lo" inputmode="decimal" dir="ltr"></div><div style="flex:1"><label class="f" for="lb-hi">${T('إلى', 'To')}</label><input class="input num" id="lb-hi" inputmode="decimal" dir="ltr"></div></div></fieldset>
+  <label class="f" for="lb-d">${T('تاريخ الفحص', 'Test date')}</label><input class="input" id="lb-d" type="date" max="${ymd(Date.now())}" value="${ymd(Date.now())}">
+  <label class="f" for="lb-l">${T('المختبر (اختياري)', 'Laboratory (optional)')}</label><input class="input" id="lb-l" dir="auto" maxlength="60">
+  <p class="err" id="lb-e" role="alert" hidden></p>
+  <div class="note info">${I('info')}<span>${T('لن نفسّر النتيجة. نعرض فقط إن كانت داخل المدى الذي كتبته. اسأل طبيبك عن معناها.', 'We don’t interpret results. We only show whether it is inside the range you typed. Ask your doctor what it means.')}</span></div>
+  <button class="btn primary" style="margin-top:12px">${I('check')} ${T('احفظ النتيجة', 'Save result')}</button></form>` });
+R.addappt = eid => { const ea = eid && st.newAppts.find(x => x.id === eid && x.own), ed = ea && doctor(ea.doctor), dt = ea ? new Date(ea.when) : null;
+  return { title: ea ? T('عدّل الموعد', 'Edit appointment') : T('أضف موعداً', 'Add an appointment'), back: 1, tab: 'care', after: () => { if (!ea) return; $('#ap-n').value = L(ed?.name); $('#ap-c').value = L(ed?.clinic); $('#ap-d').value = ymd(ea.when); $('#ap-t').value = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`; $('#ap-m').value = ea.mode; $('#ap-r').value = ['موعد', 'Appointment'].includes(L(ea.kind)) ? '' : L(ea.kind); }, body: `<form id="f-appt" novalidate>${ea ? `<input type="hidden" id="ap-id" value="${esc(ea.id)}">` : ''}
+  <p class="lead">${T('موعد حجزته بنفسك مع طبيبك.', 'An appointment you booked yourself with your doctor.')}</p>
+  <label class="f" for="ap-n">${T('اسم الطبيب', 'Doctor’s name')}</label><input class="input" id="ap-n" dir="auto" maxlength="60" list="ap-list" autocomplete="off"><datalist id="ap-list">${ownStore().doctors.map(d => `<option value="${esc(d.name)}">`).join('')}</datalist>
+  <label class="f" for="ap-c">${T('العيادة أو المستشفى (اختياري)', 'Clinic or hospital (optional)')}</label><input class="input" id="ap-c" dir="auto" maxlength="60">
+  <div style="display:flex;gap:8px"><div style="flex:1"><label class="f" for="ap-d">${T('التاريخ', 'Date')}</label><input class="input" id="ap-d" type="date"></div><div style="flex:1"><label class="f" for="ap-t">${T('الوقت', 'Time')}</label><input class="input" id="ap-t" type="time" value="09:00"></div></div>
+  <label class="f" for="ap-m">${T('نوع الزيارة', 'Type of visit')}</label><select class="input" id="ap-m"><option value="clinic">${T('في العيادة', 'In person')}</option><option value="video">${T('مكالمة فيديو', 'Video call')}</option></select>
+  <label class="f" for="ap-r">${T('سبب الزيارة (اختياري)', 'Reason (optional)')}</label><input class="input" id="ap-r" dir="auto" maxlength="80">
+  <p class="err" id="ap-e" role="alert" hidden></p>
+  <button class="btn primary" style="margin-top:12px">${I('check')} ${T('احفظ الموعد', 'Save appointment')}</button></form>` }; };
+
+/* ---------- 4 · App PIN ---------- */
+R.pinsetup = flag => { const on = window.SJ_LOCK?.enabled();
+  if (!window.SJ_LOCK?.available) return { title: T('رمز التطبيق', 'App PIN'), back: 1, body: `<div class="note warn">${I('alert')}<span>${T('هذا المتصفح لا يدعم التشفير. افتح التطبيق عبر https.', 'This browser can’t encrypt. Open the app over https.')}</span></div>` };
+  return { title: T('رمز التطبيق', 'App PIN'), back: flag !== 'new', noTab: flag === 'new', body: `
+  <p class="lead">${on ? T('رمز التطبيق مفعّل وبياناتك مشفّرة على هذا الهاتف.', 'Your app PIN is on and your data is encrypted on this phone.') : T('بالرمز تُشفَّر بياناتك على هذا الهاتف ويُطلب الرمز عند كل فتح.', 'With a PIN your data is encrypted on this phone and the PIN is asked each time you open the app.')}</p>
+  <div class="note warn">${I('alert')}<span>${T('لا يمكن استعادة الرمز إن نسيته. احتفظ بنسخة احتياطية.', 'A forgotten PIN can’t be recovered. Keep a backup.')}</span></div>
+  <form id="f-pin" novalidate>
+  ${on ? `<label class="f" for="pn-o">${T('الرمز الحالي', 'Current PIN')}</label><input class="input num" id="pn-o" type="password" inputmode="numeric" dir="ltr" maxlength="12" autocomplete="current-password">` : ''}
+  <label class="f" for="pn-1">${on ? T('الرمز الجديد (اتركه فارغاً لإيقاف الرمز)', 'New PIN (leave empty to turn the PIN off)') : T('رمز جديد من 4 إلى 12 رقماً', 'New PIN, 4 to 12 digits')}</label><input class="input num" id="pn-1" type="password" inputmode="numeric" dir="ltr" maxlength="12" autocomplete="new-password">
+  <label class="f" for="pn-2">${T('أعد كتابة الرمز', 'Type the PIN again')}</label><input class="input num" id="pn-2" type="password" inputmode="numeric" dir="ltr" maxlength="12" autocomplete="new-password">
+  <p class="err" id="pn-e" role="alert" hidden></p>
+  <button class="btn primary" style="margin-top:12px" id="pn-go">${I('lock')} ${on ? T('احفظ', 'Save') : T('فعّل الرمز', 'Turn on PIN')}</button>
+  ${flag === 'new' ? `<button type="button" class="btn text" data-act="go" data-to="home">${T('لاحقاً', 'Later')}</button>` : ''}</form>` };
+};
+const pinSubmit = async () => {
+  const on = window.SJ_LOCK.enabled(), p1 = $('#pn-1').value.trim(), p2 = $('#pn-2').value.trim(), e = $('#pn-e');
+  const bad = m => { e.hidden = false; e.textContent = m; };
+  if (p1 && !/^\d{4,12}$/.test(p1)) return bad(T('الرمز من 4 إلى 12 رقماً.', 'The PIN must be 4 to 12 digits.'));
+  if (p1 !== p2) return bad(T('الرمزان غير متطابقين.', 'The two PINs don’t match.'));
+  if (!on && !p1) return bad(T('أدخل رمزاً.', 'Enter a PIN.'));
+  if (p1 && /^(\d)\1+$/.test(p1)) return bad(T('اختر رمزاً أصعب من أرقام مكررة.', 'Choose something harder than one repeated digit.'));
+  const btn = $('#pn-go'); btn.disabled = true;
+  try {
+    if (!on) { await window.SJ_LOCK.enable(p1); }
+    else { const old = $('#pn-o').value.trim(); const ok = p1 ? await window.SJ_LOCK.change(old, p1) : await window.SJ_LOCK.disable(old); if (!ok) { btn.disabled = false; return bad(T('الرمز الحالي غير صحيح.', 'The current PIN is wrong.')); } }
+  } catch { btn.disabled = false; return bad(T('تعذّر الحفظ. حاول مجدداً.', 'Couldn’t save. Try again.')); }
+  toast(p1 ? T('رمز التطبيق مفعّل وبياناتك مشفّرة', 'App PIN on: your data is encrypted') : T('أُوقف رمز التطبيق', 'App PIN turned off'));
+  go(route().param === 'new' ? 'home' : 'prefs');
+};
+
+/* ---------- 5 · Backup, restore, feedback ---------- */
+/* iPhone home-screen apps can't always download: offer the share sheet (Save to Files, AirDrop, WhatsApp…) when files can be shared */
+const download = async (name, text, type = 'application/json') => { try { const f = new File([text], name, { type }); if (navigator.canShare?.({ files: [f] }) && matchMedia('(display-mode: standalone)').matches) { await navigator.share({ files: [f], title: name }); return; } } catch (e) { if (e?.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); };
+const ab2b64 = buf => { let s = ''; const b = new Uint8Array(buf); for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768)); return btoa(s); };
+Object.assign(A, {
+  backup: async () => {
+    const files = [];
+    for (const d of st.userDocs) { try { const f = await window.SJ_FILES?.get(d.id); if (f) files.push({ id: d.id, type: f.type, name: f.name, data: ab2b64(await f.blob.arrayBuffer()) }); } catch {} }
+    const out = { app: 'SAJILAK', kind: 'backup', v: 1, at: new Date().toISOString(), mode: st.mode || 'demo', state: st, files };
+    await download(`sajilak-backup-${ymd(Date.now())}.json`, JSON.stringify(out));
+    st.lastBackup = Date.now(); save(); render(); toast(T('حُفظت النسخة الاحتياطية في التنزيلات. احتفظ بها في مكان آمن؛ فيها بياناتك الصحية.', 'Backup saved to Downloads. Keep it somewhere safe: it contains your health data.'));
+  },
+  restore: () => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'application/json,.json'; i.onchange = async () => {
+    const f = i.files[0]; if (!f) return; let b; try { b = JSON.parse(await f.text()); } catch { return toast(T('الملف ليس نسخة احتياطية صالحة', 'That file isn’t a valid backup')); }
+    if (b?.app !== 'SAJILAK' || b.kind !== 'backup' || typeof b.state !== 'object' || !b.state) return toast(T('الملف ليس نسخة احتياطية من سجلّك', 'That file isn’t a SAJILAK backup'));
+    confirmSheet(T('استعادة النسخة الاحتياطية؟', 'Restore this backup?'), T(`ستحل بيانات ${fd(b.at)} محل كل ما على هذا الهاتف الآن.`, `Data from ${fd(b.at)} will replace everything on this phone now.`), T('استعد', 'Restore'), async () => {
+      const allowed = Object.keys(DEF).concat(['mode', 'own', 'consent', 'userVitals', 'left', 'pv9', 'lastBackup', 'reading', 'simple', ...A11Y_KEYS, 'profiles', 'secure', 'who']);
+      const ns = fresh(); allowed.forEach(k => { if (b.state[k] !== undefined) ns[k] = b.state[k]; });
+      st = ns; save();
+      for (const x of b.files || []) { try { const bin = Uint8Array.from(atob(x.data), c => c.charCodeAt(0)); await window.SJ_FILES?.put(x.id, new File([bin], x.name || x.id, { type: x.type })); } catch {} }
+      location.replace(location.pathname + '#home'); location.reload();
+    }, true); }; i.click(); },
+  feedback: () => {
+    const c = window.SJ_PILOT || {}, body = `${T('ملاحظات على سجلّك', 'SAJILAK feedback')} (${c.version || ''}, ${navigator.userAgent.match(/(iPhone|Android|Windows|Mac)[^;)]*/)?.[0] || ''}):\n\n`;
+    if (c.feedbackWhatsApp) return void window.open(`https://wa.me/${encodeURIComponent(c.feedbackWhatsApp)}?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
+    if (c.feedbackEmail) return void (location.href = `mailto:${encodeURIComponent(c.feedbackEmail)}?subject=${encodeURIComponent('SAJILAK pilot feedback')}&body=${encodeURIComponent(body)}`);
+    if (navigator.share) return void navigator.share({ title: 'SAJILAK', text: body }).catch(() => {});
+    toast(T('أرسل ملاحظاتك إلى الشخص الذي دعاك للتجربة.', 'Send your feedback to the person who invited you to the pilot.'));
+  },
+  lockNow: () => window.SJ_LOCK?.lockNow()
+});
+
+/* ---------- 6 · Screen wrappers ---------- */
+const ownBanner = () => `<div class="note info">${I('info')}<span>${T('دليل الأطباء والحجز تجريبيان وخياليان في هذه النسخة. أضف مواعيدك الحقيقية من «أضف موعداً».', 'The doctor directory and booking are fictional in this pilot. Add your real appointments with “Add an appointment”.')}</span></div>`;
+const startCard = () => { const p = me(), o = ownStore(); const todo = [
+    [!o.profile.name && !o.profile.dob && !p.allergies.length, 'myprofile', 'person', T('أكمل ملفك الصحي', 'Complete your health profile')],
+    [!medsOf().length, 'addmed', 'pill', T('أضف أدويتك', 'Add your medicines')],
+    [!S.labs.length, 'addlab', 'flask', T('أضف نتيجة تحليل', 'Add a lab result')],
+    [!apptsOf().length, 'addappt', 'cal', T('أضف موعداً', 'Add an appointment')],
+    [!st.userDocs.length, 'upload', 'upload', T('ارفع مستنداً أو صورة', 'Upload a document or photo')],
+    [!window.SJ_LOCK?.enabled(), 'pinsetup', 'lock', T('اضبط رمزاً للتطبيق', 'Set an app PIN')]].filter(x => x[0]);
+  const old = !st.lastBackup || Date.now() - st.lastBackup > 14 * 864e5;
+  return `${todo.length ? `<div class="card"><b>${T('ابدأ سجلّك', 'Build your record')}</b><div class="list" style="margin-top:8px">${todo.map(x => row(x[1], x[2], 'blue', x[3], '')).join('')}</div></div>` : ''}
+  ${old && (medsOf().length || S.labs.length || st.userDocs.length || o.profile.name) ? `<div class="note warn">${I('alert')}<span>${T('لم تحفظ نسخة احتياطية منذ مدة. ', 'You haven’t saved a backup recently. ')}<button type="button" class="linkbtn" data-act="backup">${T('احفظ الآن', 'Save one now')}</button></span></div>` : ''}`; };
+{ const w = R.home; R.home = () => { const v = w(); if (OWN() && st.active === 'me') v.body = v.body.replace('<div class="hgrid">', startCard() + '<div class="hgrid">'); return v; }; }
+{ const w = R.profile; R.profile = () => { const v = w(); if (OWN()) v.actions = `<a class="ib" href="#myprofile" aria-label="${T('عدّل الملف', 'Edit profile')}">${I('edit')}</a>`; return v; }; }
+{ const w = R.history; R.history = f => { const v = w(f); if (OWN() && st.active === 'me') v.actions = `<a class="ib" href="#myprofile" aria-label="${T('عدّل التاريخ الطبي', 'Edit medical history')}">${I('edit')}</a>`; return v; }; }
+{ const w = R.emergency; R.emergency = p => { const v = w(p); if (OWN() && st.active === 'me') { v.actions = (v.actions || '') + `<a class="ib" href="#myprofile" aria-label="${T('عدّل بطاقة الطوارئ', 'Edit emergency card')}">${I('edit')}</a>`; if (!me().emergency) v.body = `<div class="note warn">${I('alert')}<span>${T('لم تضف جهة اتصال للطوارئ بعد.', 'You haven’t added an emergency contact yet.')} <a href="#myprofile">${T('أضفها', 'Add one')}</a></span></div>` + v.body; } return v; }; }
+{ const w = R.labs; R.labs = () => { const v = w(); if (OWN() && st.active === 'me') v.body = `<a class="btn primary" href="#addlab" style="margin-bottom:12px">${I('plus')} ${T('أضف نتيجة تحليل', 'Add a lab result')}</a>` + v.body; return v; }; }
+{ const w = R.care; R.care = () => { const v = w(); if (OWN()) v.body = `<a class="btn primary" href="#addappt" style="margin-bottom:10px">${I('plus')} ${T('أضف موعداً حجزته', 'Add an appointment you booked')}</a>${ownBanner()}` + v.body; return v; }; }
+for (const k of ['find', 'map', 'doctor', 'book']) { const w = R[k]; if (w) R[k] = p => { const v = w(p); if (OWN() && !(k === 'doctor' && p && p.startsWith('od'))) v.body = ownBanner() + v.body; return v; }; }
+{ const w = R.family; R.family = () => { const v = w(); if (OWN()) v.body = `<div class="note info">${I('family')}<span>${T('مشاركة السجل مع العائلة تحتاج النسخة السحابية القادمة. الدعوات هنا لا تُرسل شيئاً.', 'Sharing with family needs the upcoming cloud version. Invites here don’t send anything.')}</span></div>` + v.body; return v; }; }
+{ const w = R.rec; R.rec = id => { const v = w(id); const r = allRecords().find(x => x.id === id);
+  if (r && r.src === 'user') { v.body = v.body.replace(/<img src="blob:[^"]*"[^>]*>/, '').replace(/<p class="hint">[^<]*<\/p>\s*$/, '') + ''; v.body = v.body.replace('<div class="btns" style="margin-top:14px">', `<div id="docview" style="margin-top:12px"></div><div class="btns" style="margin-top:14px">`);
+    const prev = v.after; v.after = () => { prev?.(); window.SJ_FILES?.get(id).then(f => { const box = $('#docview'); if (!f || !box) return; const url = URL.createObjectURL(f.blob);
+      box.innerHTML = `${f.type.startsWith('image/') ? `<img src="${url}" alt="${esc(L(r.title))}" style="border-radius:14px;width:100%">` : ''}<a class="btn ghost" style="margin-top:8px" href="${url}" download="${esc(f.name || 'document')}" target="_blank" rel="noopener">${I('upload', 'flip')} ${T('افتح الملف', 'Open the file')}</a>`; }).catch(() => {}); }; }
+  return v; }; }
+/* settings: the person's data */
+{ const w = R.prefs; R.prefs = () => { const v = w(); const lock = window.SJ_LOCK?.enabled();
+  v.body = `<h2 class="sec">${T('بياناتك', 'Your data')}</h2>
+  <div class="note ${OWN() ? 'info' : ''}">${I(OWN() ? 'shield' : 'info')}<span>${OWN() ? T('تستخدم بياناتك الحقيقية، محفوظة على هذا الهاتف فقط.', 'You’re using your real data, saved on this phone only.') : T('تستكشف بيانات تجريبية خيالية.', 'You’re exploring fictional demo data.')}</span></div>
+  <div class="list" style="margin-top:10px">
+  ${OWN() ? '' : row('ownstart', 'person', 'blue', T('ابدأ سجلّي الحقيقي', 'Start my real record'), T('بيانات تجريبية تُستبدل ببياناتك', 'Replaces the demo with your own data'))}
+  ${OWN() ? row('myprofile', 'person', 'blue', T('ملفي الصحي', 'My health profile'), T('الأساسيات، الحساسية، الحالات، الطوارئ', 'Basics, allergies, conditions, emergency')) : ''}
+  ${row('pinsetup', 'lock', 'green', T('رمز التطبيق', 'App PIN'), lock ? T('مفعّل · البيانات مشفّرة', 'On · data encrypted') : T('غير مفعّل', 'Off'))}
+  <button class="row" data-act="backup"><span class="ic blue">${I('upload', 'flip')}</span><span class="grow"><b>${T('احفظ نسخة احتياطية', 'Save a backup')}</b><span class="meta">${st.lastBackup ? T(`آخر نسخة: ${fd(st.lastBackup)}`, `Last backup: ${fd(st.lastBackup)}`) : T('لم تُحفظ أي نسخة بعد', 'No backup yet')}</span></span></button>
+  <button class="row" data-act="restore"><span class="ic blue">${I('upload')}</span><span class="grow"><b>${T('استعد من نسخة احتياطية', 'Restore from a backup')}</b><span class="meta">${T('ملف ‎.json‎ حفظته سابقاً', 'A .json file you saved earlier')}</span></span></button>
+  ${lock ? `<button class="row" data-act="lockNow"><span class="ic grey">${I('lock')}</span><span class="grow"><b>${T('اقفل الآن', 'Lock now')}</b></span></button>` : ''}
+  <button class="row" data-act="feedback"><span class="ic violet">${I('send', 'flip')}</span><span class="grow"><b>${T('أرسل ملاحظاتك عن التجربة', 'Send pilot feedback')}</b><span class="meta">${T('ما الذي أعجبك وما الذي أزعجك', 'What worked and what didn’t')}</span></span></button>
+  ${OWN() ? `<button class="row" data-act="ownLeave"><span class="ic red">${I('trash')}</span><span class="grow"><b>${T('امسح بياناتي وعد إلى التجريبية', 'Erase my data and go back to demo')}</b></span></button>` : ''}
+  </div>` + v.body; return v; }; }
+/* onboarding end: choose demo or real data */
+{ const w = R.done; R.done = () => { const v = w(); v.body = v.body.replace(/<div class="note info">[^]*?<\/div>\s*(<div style="flex:1"><\/div>)/, '$1').replace(`<button class="btn primary" data-act="finishOb">`, `<a class="btn primary" href="#ownstart">${I('person')} ${T('ابدأ سجلّي الحقيقي', 'Start my real record')}</a><button class="btn ghost" data-act="finishOb">${I('eye')} `); return v; }; R.access = R.done; }
+OB.push('ownstart', 'myprofile', 'pinsetup');
+/* uploads are kept in IndexedDB so they survive a reload */
+document.addEventListener('submit', e => { if (e.target.id !== 'f-up') return; const file = $('#up-f')?.files?.[0]; if (!file || file.size > 15e6) return;
+  const before = new Set(st.userDocs.map(d => d.id)); setTimeout(() => { const d = st.userDocs.find(x => !before.has(x.id)); if (d) window.SJ_FILES?.put(d.id, file).catch(() => toast(T('تعذّر حفظ الملف على الهاتف (المساحة ممتلئة؟)', 'Couldn’t save the file on this phone (storage full?)'))); }, 0); }, true);
+{ const del = A.delDoc; A.delDoc = d => { del(d); const ok = $('#sh-ok'); if (ok) { const run = ok.onclick; ok.onclick = () => { window.SJ_FILES?.del(d.id).catch(() => {}); run(); }; } }; }
+/* readings for the two series created in this file (glucose, active calories) are merged here; the others are merged in own.js */
+if (!OWN()) ['glu', 'kcal'].forEach(k => { const u = st.userVitals[k]; if (u?.length && S.vitals[k]) S.vitals[k].data = S.vitals[k].data.concat(u).sort((a, b) => a[0] - b[0]); });
+/* dashboard, heart overview: until the key series have readings, show a plain list that invites the first reading */
+const vitalsEmpty = ks => ks.some(k => !S.vitals[k]?.data.length);
+const vitalsList = () => `<div class="list">${Object.keys(S.vitals).filter(k => VM[k]).map(k => { const last = S.vitals[k].data.at(-1);
+  return row(`vital-${k}`, VM[k].ic, VM[k].c, T(VM[k].ar, VM[k].en), last ? `<span class="num">${VM[k].fmt(last[1])} ${esc(L(S.vitals[k].unit))} · ${esc(fd(last[0], { day: 'numeric', month: 'short' }))}</span>` : T('لا قراءات بعد · أضف قراءة', 'No readings yet · add one')); }).join('')}</div>`;
+{ const w = R.health; R.health = () => { if (st.active === 'me' && vitalsEmpty(['glu', 'hr', 'bp', 'kcal'])) return { title: T('لوحة القراءات', 'Health dashboard'), back: 1, tab: 'home', body: `<p class="lead">${T('سجّل قراءاتك من جهاز الضغط أو السكر أو الميزان. تظهر هنا مع تاريخها ومصدرها.', 'Log readings from your blood pressure monitor, glucose meter or scale. They show here with their date and source.')}</p>${vitalsList()}<h2 class="sec">${T('السجل الطبي', 'Medical history')}</h2><div class="list">${row('history', 'history', 'blue', T('الحالات والحساسية والعمليات', 'Conditions, allergies, surgeries'), '')}${row('labs', 'flask', 'teal', T('نتائج التحاليل', 'Lab results'), '')}</div>` }; return w(); }; }
+{ const w = R.heart; R.heart = () => { if (st.active === 'me' && vitalsEmpty(['hr', 'bp', 'glu', 'kcal', 'spo2'])) return { title: T('نظرة على القلب', 'Heart overview'), back: 1, tab: 'home', body: `<div class="note info">${I('info')}<span>${T('تظهر نظرة القلب بعد تسجيل قراءات النبض والضغط والسكر والأكسجين.', 'The heart overview appears once you have pulse, blood pressure, glucose and oxygen readings.')}</span></div>${vitalsList()}` }; return w(); }; }
+/* Privacy → export: hand over a real file with everything, not a partial clipboard copy */
+A.exportData = () => A.backup();
+/* Log out never protected anything (any #home link re-entered). With real data it locks the app instead. */
+{ const lo = A.logout; A.logout = d => { if (!OWN()) return lo(d); if (window.SJ_LOCK?.enabled()) return window.SJ_LOCK.lockNow();
+  sheet(`<h2 id="sh-t">${T('اقفل سجلّك برمز', 'Lock SAJILAK with a PIN')}</h2><p class="muted">${T('بياناتك محفوظة على هذا الهاتف. لحمايتها عند ترك الهاتف، اضبط رمزاً للتطبيق؛ عندها يقفل التطبيق ويُشفَّر.', 'Your data is saved on this phone. To protect it when you put the phone down, set an app PIN: the app then locks and is encrypted.')}</p><div class="btns"><button class="btn ghost" data-act="close">${T('إلغاء', 'Cancel')}</button><a class="btn primary" href="#pinsetup">${I('lock')} ${T('اضبط رمزاً', 'Set a PIN')}</a></div>`); }; }
+/* own lab result page: value, the range the person typed, earlier results with the same name; no interpretation */
+{ const w = R.lab; R.lab = id => { const l = S.labs.find(x => x.id === id); if (!l || !l.own) return w(id); const f = labFlag(l);
+  const prev = S.labs.filter(x => L(x.name).trim().toLowerCase() === L(l.name).trim().toLowerCase()).sort((a, b) => b.when - a.when);
+  const both = Number.isFinite(l.lo) && Number.isFinite(l.hi), rng = both ? `${N(l.lo)}–${N(l.hi)}` : Number.isFinite(l.hi) ? `≤ ${N(l.hi)}` : Number.isFinite(l.lo) ? `≥ ${N(l.lo)}` : '';
+  if (prev.length > 1) lineChart('ch', [{ pts: prev.map(x => [x.when, x.value]).sort((a, b) => a[0] - b[0]), c: 'var(--chart-1)' }], both ? { band: [l.lo, l.hi] } : {});
+  return { title: esc(L(l.name)), back: 1, tab: 'records', body: `
+  <div class="card"><div class="muted small">${L(l.lab) ? esc(L(l.lab)) + ' · ' : ''}<span class="num">${esc(fd(l.when))}</span></div><div><span class="num t-display">${N(l.value)}</span> <span class="muted">${esc(l.unit)}</span></div>
+  <span class="pill ${f[0]}"><span aria-hidden="true">${f[2]}</span> ${f[1]}</span>${rng ? `<p class="small muted num" style="margin:8px 0 0">${T('المدى المرجعي الذي كتبته', 'Reference range you entered')}: <bdi dir="ltr">${rng} ${esc(l.unit)}</bdi></p>` : ''}</div>
+  ${prev.length > 1 ? `<div class="card"><b>${T('النتائج السابقة', 'Previous results')}</b><div class="fig" id="ch" role="img" aria-label="${esc(T('النتائج السابقة: ', 'Previous results: ') + prev.map(x => `${fd(x.when)} ${N(x.value)} ${x.unit}`).join(T('، ', '; ')))}"><svg aria-hidden="true"></svg></div></div>` : ''}
+  <div class="list">${prev.map(x => `<a class="row" href="#lab-${x.id}"><span class="grow"><b class="num">${N(x.value)} ${esc(x.unit)}</b><span class="meta num">${esc(fd(x.when))}</span></span>${x.id === l.id ? `<span class="pill blue">${T('هذه', 'This one')}</span>` : CHEV}</a>`).join('')}</div>
+  <div class="note info">${I('info')}<span>${T('أدخلتَ هذه النتيجة بنفسك. المدى المرجعي يحدده المختبر، وطبيبك يفسّر النتيجة.', 'You entered this result yourself. The lab sets the reference range and your doctor interprets the result.')}</span></div>
+  <button class="btn danger" style="margin-top:12px" data-act="delLab" data-id="${l.id}">${I('trash')} ${T('احذف هذه النتيجة', 'Delete this result')}</button>` }; }; }
+A.delLab = d => confirmSheet(T('حذف النتيجة؟', 'Delete this result?'), T('ستُحذف من هذا الهاتف.', 'It will be removed from this phone.'), T('احذف', 'Delete'), () => { const o = ownStore(); o.labs = o.labs.filter(x => x.id !== d.id); save(); ownSync(); go('labs'); toast(T('حُذفت النتيجة', 'Result deleted')); }, true);
+/* the person's own doctor: a plain page with their appointments, no fictional ratings, fees or slots */
+{ const w = R.doctor; R.doctor = id => { const d = doctor(id); if (!d || !d.own) return w(id); const ap = allAppts().filter(a => a.doctor === id).sort((a, b) => b.when - a.when);
+  return { title: esc(L(d.name)), back: 1, tab: 'care', body: `<div class="card"><b>${esc(L(d.name))}</b>${L(d.clinic) ? `<div class="muted">${esc(L(d.clinic))}</div>` : ''}</div>
+  <h2 class="sec">${T('المواعيد', 'Appointments')}</h2><div class="list">${ap.map(a => row(`appt-${a.id}`, 'cal', 'blue', esc(fd(a.when, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })), `${esc(ft(a.when))} · ${esc(L(a.kind))}`)).join('') || `<div class="row muted">${T('لا مواعيد', 'No appointments')}</div>`}</div>
+  <a class="btn ghost" style="margin-top:12px" href="#addappt">${I('plus')} ${T('أضف موعداً', 'Add an appointment')}</a>` }; }; }
+{ const w = R.appt; R.appt = id => { const v = w(id); if (OWN()) v.body = v.body.replace(T('مؤكَّد (تجريبي)', 'Confirmed (demo)'), T('قادم', 'Upcoming')); return v; }; }
+{ const rs = A.resched; A.resched = d => { const a = st.newAppts.find(x => x.id === d.id && x.own); if (a) return go('addappt-' + a.id); rs(d); }; }
+{ const w = R.book; R.book = id => { const d = doctor(id); if (d?.own) return R.addappt(); return w(id); }; }
+/* ask the browser to keep this site's storage even when space is low */
+if (OWN() && navigator.storage?.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()).catch(() => {});
+
 render();
 }

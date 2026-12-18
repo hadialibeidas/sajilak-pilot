@@ -1619,3 +1619,20 @@ textarea.input{min-height:88px;padding-block:10px;resize:vertical}
 .screen .recidx a{text-decoration:none}
 :root[data-cvd]:not([data-cvd=""]) .screen .recidx a:not(.x),:root[data-contrast=high] .screen .recidx a:not(.x){text-decoration:none}
 .linkbtn{min-height:44px;display:inline-flex;align-items:center}
+
+/* v17 · pilot (installable app, real-data mode) */
+html[data-mode=own] .demo-flag{display:none}
+@media (max-width:759px),(display-mode:standalone){
+  /* the phone already shows its own status bar: hide the mock one and respect the notch */
+  .statusbar{display:none}
+  .device{padding-top:env(safe-area-inset-top,0px);height:100dvh}
+}
+@media (display-mode:standalone){
+  .stage{display:block;padding:0}
+  .rail{display:none!important}
+  .device{width:100%;max-width:none;border:0;border-radius:0;box-shadow:none;margin:0}
+}
+#f-own textarea.input,#f-lab .input,#f-appt .input{width:100%}
+.splash .sp-skip{color:var(--ink-2);border-color:var(--line)}
+.screen{overflow-x:clip}
+.device:has(.splash) .statusbar{background:transparent;color:var(--ink)}
