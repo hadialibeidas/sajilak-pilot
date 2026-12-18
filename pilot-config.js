@@ -1,6 +1,6 @@
 /* Pilot settings. Edit these before you publish the pilot. */
 window.SJ_PILOT = {
-  version: 'pilot-2',
+  version: 'pilot-3',
   // Where testers send feedback. Leave empty to let the phone's share sheet choose (WhatsApp, Mail, etc.).
   feedbackEmail: '',          // for example 'name@example.com'
   // WhatsApp numbers: international, digits only. One number opens WhatsApp directly; with two or more, testers choose.

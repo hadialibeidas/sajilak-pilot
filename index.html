@@ -14,11 +14,24 @@
 <meta name="apple-mobile-web-app-title" content="سجلّك">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
+<meta name="description" content="سجلّك: سجلك الصحي على هاتفك. SAJILAK keeps your health record on your phone, in Arabic and English.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script>
+/* a file that fails to download (weak signal on the first visit) must never leave a blank screen: retry twice, then say so in both languages */
+addEventListener('error', function (e) {
+  if (!e.target || e.target.tagName !== 'SCRIPT' || window.SJ_FAIL) return; window.SJ_FAIL = 1;
+  var n = 0; try { n = +sessionStorage.getItem('sj.retry') || 0; sessionStorage.setItem('sj.retry', n + 1); } catch (x) { n = 2; }
+  if (n < 2) return setTimeout(function () { location.reload(); }, 700 * (n + 1));
+  addEventListener('load', show); if (document.readyState === 'complete') show();
+  function show() { var d = document.querySelector('.device'); if (d) d.innerHTML = '<main style="padding:32px 24px;text-align:center"><h1 style="font-size:22px">تعذّر تحميل التطبيق</h1><p>تحقق من الإنترنت ثم حاول مجدداً.</p><p lang="en" dir="ltr">The app couldn’t load. Check your connection and try again.</p><button class="btn primary" onclick="sessionStorage.removeItem(\'sj.retry\');location.reload()">حاول مجدداً · Try again</button></main>'; }
+}, true);
+addEventListener('load', function () { setTimeout(function () { if (!window.SJ_FAIL) try { sessionStorage.removeItem('sj.retry'); } catch (x) {} }, 1500); });
+</script>
 <link rel="stylesheet" href="app.css">
+<link rel="preload" href="app.js" as="script">
 </head>
 <body>
 <div class="stage">

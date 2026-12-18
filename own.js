@@ -199,14 +199,16 @@
   /* ---------- boot ---------- */
   const loadApp = () => { applyOwn(); const s = document.createElement('script'); s.src = 'app.js'; document.body.appendChild(s); };
   const boot = async () => {
+    // language, theme and palette before the app draws, so dark mode never flashes light
+    { const ui = uiPrefs(), r = document.documentElement; r.dataset.palette = 'sj'; if (ui.theme && ui.theme !== 'system') r.dataset.theme = ui.theme; if (ui.lang) { r.lang = ui.lang; r.dir = ui.lang === 'en' ? 'ltr' : 'rtl'; } }
+    // auto-lock after time in the background; also covers a PIN that was set after the app opened
+    let hiddenAt = 0; document.addEventListener('visibilitychange', () => {
+      if (document.hidden) hiddenAt = Date.now();
+      else if (hiddenAt && Date.now() - hiddenAt > (window.SJ_PILOT?.autoLockMinutes ?? 5) * 60000 && window.SJ_LOCK?.enabled()) location.reload();
+    });
     if (rawGet.call(ls, ENC)) {
       if (!hasCrypto) { document.querySelector('.device').innerHTML = '<p style="padding:24px">This browser cannot open encrypted data. Open the app over https.</p>'; return; }
       await lockScreen();
-      // auto-lock after time in the background
-      let hiddenAt = 0; document.addEventListener('visibilitychange', () => {
-        if (document.hidden) hiddenAt = Date.now();
-        else if (hiddenAt && Date.now() - hiddenAt > (window.SJ_PILOT?.autoLockMinutes ?? 5) * 60000 && window.SJ_LOCK.enabled()) location.reload();
-      });
     }
     loadApp();
   };

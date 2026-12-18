@@ -1681,3 +1681,11 @@ h2.sec{column-gap:12px}
 h2.sec{flex-wrap:wrap}
 /* cards side by side start on the same line */
 :is(.grid2,.md-links,.hgrid)>.card{margin-top:0}
+/* home: language, dark mode and a full-width search */
+.langb{font:600 15px/1 var(--font)}
+.homebar{display:flex;gap:8px;margin-top:10px}
+.homesearch{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:22px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-2);text-decoration:none;font-size:calc(15px*var(--fs))}
+.homesearch .i,.homesearch svg{width:20px;height:20px;flex:none}
+.note+.emcard{margin-top:12px}
+.note+.grid2{margin-top:12px}
+:root[data-palette=sj] .findhero b{color:var(--ink)}
