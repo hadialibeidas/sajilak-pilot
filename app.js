@@ -3013,7 +3013,10 @@ Object.assign(A, {
     }, true); }; i.click(); },
   feedback: () => {
     const c = window.SJ_PILOT || {}, body = `${T('ملاحظات على سجلّك', 'SAJILAK feedback')} (${c.version || ''}, ${navigator.userAgent.match(/(iPhone|Android|Windows|Mac)[^;)]*/)?.[0] || ''}):\n\n`;
-    if (c.feedbackWhatsApp) return void window.open(`https://wa.me/${encodeURIComponent(c.feedbackWhatsApp)}?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
+    const msg = encodeURIComponent(body), wa = [].concat(c.feedbackWhatsApp || []).map(x => typeof x === 'object' ? x : { number: x }).map(x => ({ ...x, number: String(x.number || '').replace(/\D/g, '') })).filter(x => x.number);
+    const waUrl = x => `https://wa.me/${x.number}?text=${msg}`;
+    if (wa.length === 1) return void window.open(waUrl(wa[0]), '_blank', 'noopener');
+    if (wa.length > 1) return void sheet(`<h2 id="sh-t">${T('لمن ترسل ملاحظاتك؟', 'Who should get your feedback?')}</h2><p class="muted">${T('يُفتح واتساب برسالة جاهزة لتكملها.', 'WhatsApp opens with a message ready for you to finish.')}</p><div class="list">${wa.map((x, i) => `<a class="row" href="${waUrl(x)}" target="_blank" rel="noopener"><span class="ic green">${I('send', 'flip')}</span><span class="grow"><b>${x.ar || x.en ? `<bdi>${esc(T(x.ar || x.en, x.en || x.ar))}</bdi>` : T(`واتساب ${N(i + 1)}`, `WhatsApp ${N(i + 1)}`)}</b><span class="meta"><bdi dir="ltr">+${x.number}</bdi></span></span>${CHEV}</a>`).join('')}</div><button type="button" class="btn ghost" style="margin-top:10px" data-act="close">${T('إلغاء', 'Cancel')}</button>`);
     if (c.feedbackEmail) return void (location.href = `mailto:${encodeURIComponent(c.feedbackEmail)}?subject=${encodeURIComponent('SAJILAK pilot feedback')}&body=${encodeURIComponent(body)}`);
     if (navigator.share) return void navigator.share({ title: 'SAJILAK', text: body }).catch(() => {});
     toast(T('أرسل ملاحظاتك إلى الشخص الذي دعاك للتجربة.', 'Send your feedback to the person who invited you to the pilot.'));

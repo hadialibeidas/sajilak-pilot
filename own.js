@@ -160,7 +160,7 @@
   const uiPrefs = () => { try { return JSON.parse(rawGet.call(ls, UI)) || {}; } catch { return {}; } };
   const lockScreen = () => new Promise(resolve => {
     const ui = uiPrefs(), ar = ui.lang !== 'en', T = (a, e) => ar ? a : e;
-    const root = document.documentElement; root.lang = ar ? 'ar' : 'en'; root.dir = ar ? 'rtl' : 'ltr'; if (ui.theme && ui.theme !== 'system') root.dataset.theme = ui.theme; root.dataset.text = ui.text || 'm';
+    const root = document.documentElement; root.lang = ar ? 'ar' : 'en'; root.dir = ar ? 'rtl' : 'ltr'; if (ui.theme && ui.theme !== 'system') root.dataset.theme = ui.theme; root.dataset.text = ui.text || 'm'; root.dataset.palette = 'sj';
     const dev = document.querySelector('.device');
     dev.innerHTML = `<main class="screen noTab" id="main" style="display:flex;flex-direction:column;justify-content:center;gap:14px;padding:28px">
       <h1 id="scr-t" tabindex="-1" class="t-h" style="margin:0">${T('سجلّك مقفل', 'SAJILAK is locked')}</h1>

@@ -18,7 +18,7 @@ This folder is ready to publish as an installable web app (PWA) for a small frie
 
 ## Before you publish
 
-1. Open `pilot-config.js` and set `feedbackWhatsApp` or `feedbackEmail`.
+1. Open `pilot-config.js` and set `feedbackWhatsApp` or `feedbackEmail`. `feedbackWhatsApp` takes one or more numbers with optional names; with two or more, testers choose who to message. The repository is public, so the numbers are too.
 2. If you changed `app.css`, rebuild the older-iPhone stylesheet:
    `pip install tinycss2` then `python3 tools/ld_fallback.py app.css app.compat.css`
 3. Bump `VERSION` in `sw.js` (for example `sajilak-pilot-2`) on every release, so phones fetch the new files.
